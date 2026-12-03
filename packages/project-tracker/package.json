@@ -2,18 +2,6 @@
 	"name": "@cyber-uni/project-tracker",
 	"version": "0.0.0",
 	"description": "Agent skills to file issues and plan epics and initiatives on your project tracker",
-	"repository": {
-		"type": "git",
-		"url": "https://github.com/cyber-uni/project-tracker.git",
-		"directory": "packages/project-tracker"
-	},
-	"homepage": "https://cyber-uni.github.io/project-tracker/",
-	"author": "unional <homawong@gmail.com>",
-	"license": "MIT",
-	"publishConfig": {
-		"access": "public",
-		"provenance": true
-	},
 	"keywords": [
 		"project-tracker",
 		"issues",
@@ -26,6 +14,15 @@
 		"cursor",
 		"copilot"
 	],
+	"homepage": "https://cyber-uni.github.io/project-tracker/",
+	"repository": {
+		"type": "git",
+		"url": "https://github.com/cyber-uni/project-tracker.git",
+		"directory": "packages/project-tracker"
+	},
+	"license": "MIT",
+	"author": "unional <homawong@gmail.com>",
+	"type": "module",
 	"files": [
 		"skills",
 		"references",
@@ -35,7 +32,6 @@
 		".codex-plugin",
 		"CHANGELOG.md"
 	],
-	"type": "module",
 	"scripts": {
 		"prepack": "node -e \"require('node:fs').copyFileSync('../../readme.md', 'readme.md')\"",
 		"test": "vitest run",
@@ -50,5 +46,9 @@
 	},
 	"engines": {
 		"node": ">=22"
+	},
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
 	}
 }
