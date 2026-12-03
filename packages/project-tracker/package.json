@@ -1,5 +1,5 @@
 {
-	"name": "cyber-project-tracker",
+	"name": "@cyber-uni/project-tracker",
 	"version": "0.0.0",
 	"description": "Agent skills to file issues and plan epics and initiatives on your project tracker",
 	"repository": {
@@ -10,6 +10,10 @@
 	"homepage": "https://cyber-uni.github.io/project-tracker/",
 	"author": "unional <homawong@gmail.com>",
 	"license": "MIT",
+	"publishConfig": {
+		"access": "public",
+		"provenance": true
+	},
 	"keywords": [
 		"project-tracker",
 		"issues",

@@ -18,9 +18,9 @@ function frontmatter(file: string): Record<string, unknown> {
 }
 
 describe('the shipped plugin', () => {
-	it('is named project-tracker and published as cyber-project-tracker', () => {
+	it('is named project-tracker and published as @cyber-uni/project-tracker', () => {
 		expect(readJson('plugin.json').name).toBe('project-tracker')
-		expect(readJson('package.json').name).toBe('cyber-project-tracker')
+		expect(readJson('package.json').name).toBe('@cyber-uni/project-tracker')
 	})
 
 	it.skipIf(skills.length === 0).each(skills)(

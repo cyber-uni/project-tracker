@@ -1,7 +1,7 @@
 # project-tracker
 
 Agent skills to file issues and plan epics and initiatives on your project tracker, such as GitHub
-Issues or Jira. Published to npm as `cyber-project-tracker`.
+Issues or Jira. Published to npm as `@cyber-uni/project-tracker`.
 
 Documentation: <https://cyber-uni.github.io/project-tracker/>
 

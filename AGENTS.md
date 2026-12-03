@@ -3,7 +3,7 @@
 ## What this repo is
 
 `project-tracker` is an agent plugin for project trackers, published to npm as
-`cyber-project-tracker`. It ships skills only. The skills file issues and plan epics and
+`@cyber-uni/project-tracker`. It ships skills only. The skills file issues and plan epics and
 initiatives on the tracker a project routes each kind of work to, such as GitHub Issues or Jira.
 
 The plugin ships the tracker suite: the `project-tracker`, `issue`, `epic`, and `initiative`
@@ -14,7 +14,7 @@ skill's `scripts/epic-plan.mjs`, built from `src/skills/epic-plan.ts`. It moved 
 
 | Where | What |
 | --- | --- |
-| `packages/project-tracker` | The plugin, and the npm package `cyber-project-tracker` that ships it |
+| `packages/project-tracker` | The plugin, and the npm package `@cyber-uni/project-tracker` that ships it |
 | `apps/web` | The Astro + Starlight docs site, deployed to GitHub Pages |
 
 ## Plugin layout
