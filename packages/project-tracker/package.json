@@ -1,6 +1,6 @@
 {
 	"name": "@cyber-uni/project-tracker",
-	"version": "0.0.0",
+	"version": "0.1.0",
 	"description": "Agent skills to file issues and plan epics and initiatives on your project tracker",
 	"keywords": [
 		"project-tracker",
