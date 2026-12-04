@@ -225,8 +225,8 @@ importers:
         specifier: ^26.0.0
         version: 26.6.6
       cyber-agentkit:
-        specifier: ^2.12.0
-        version: 2.12.0
+        specifier: ^2.17.0
+        version: 2.17.0
       typescript:
         specifier: ^7.0.2
         version: 7.0.2
@@ -1996,9 +1996,9 @@ packages:
       clibuilder:
         optional: true
 
-  cyber-agentkit@2.12.0:
-    resolution: {integrity: sha512-gyuxdPVL7MAhKBlbr3u9zbsLJXUjq5NkGbRYUHYWr0ie7r99ci6aq8FSB/WTawI/uFvgpYZfEW/jmyPgAyOPFQ==}
-    engines: {node: '>=22'}
+  cyber-agentkit@2.17.0:
+    resolution: {integrity: sha512-uZUPfcNii5PMLXyO+E+uTXBwFiJe3531oAENVhz8F9zngNUDABBuaL5za4/nApIniKaLPeOby5K1oqoWI7TN4A==}
+    engines: {node: ^22.12 || >=24}
     hasBin: true
     peerDependencies:
       clibuilder: ^12.2.0
@@ -4604,7 +4604,7 @@ snapshots:
 
   cyber-agentkit@1.2.0: {}
 
-  cyber-agentkit@2.12.0: {}
+  cyber-agentkit@2.17.0: {}
 
   debug@4.4.3:
     dependencies:
