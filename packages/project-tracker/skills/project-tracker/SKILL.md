@@ -11,7 +11,7 @@ Use when asked to set up where issues go, route bugs and features to different t
 
 ## References
 
-Each `reference <subcommand> ...` here is the `reference` command of `cyber-agentkit`, not a program on PATH. Run it as the `Run the command` section of that plugin's `reference` skill (`cyber-agentkit:reference` in Claude Code) says: `node <reference skill folder>/scripts/reference.mjs <subcommand> ...`, or the `npx -y cyber-agentkit@<version> reference` form it gives when the script cannot start. The command **cannot run** when neither starts.
+Each `reference <subcommand> ...` here is the `reference` command of `cyber-agentkit`, not a program on PATH. Run it as the `Run the command` section of that plugin's `reference` skill (`cyber-agentkit:reference` in Claude Code) says: `node <reference skill folder>/scripts/reference.mjs <subcommand> ...`, or the pinned `npx` fallback it gives when the script cannot start. The command **cannot run** when neither starts.
 
 Load `project-tracker.capabilities.interface` and `project-tracker.routing` with the `reference` skill of `cyber-agentkit`:
 
