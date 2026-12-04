@@ -1,6 +1,6 @@
 {
 	"name": "project-tracker",
-	"version": "0.1.0",
+	"version": "0.1.1",
 	"description": "Agent skills to file issues and plan epics and initiatives on your project tracker",
 	"author": {
 		"name": "unional"
