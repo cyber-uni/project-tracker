@@ -33,6 +33,7 @@ Each reference below loads through the `reference` skill, so a project's own ove
 - Before any mode: Load `project-tracker.levels` (the level checks), `project-tracker.capabilities.interface` (what a capabilities reference holds, and the routing's format), and `project-tracker.template.epic` (the epic's body) with the `reference` skill of `cyber-agentkit`.
 - For Create, Revise, Review, Handoff, and Promote: Load `project-tracker.criteria.epic` (the planning criteria, EP1 to EP14) and `project-tracker.executors` (what a person and an agent can do on this tracker, and which steps are irreversible) with the `reference` skill of `cyber-agentkit`.
 - For Create and Revise: Load `research.method` (how the research step runs, and where its artifact lives) with the `reference` skill of `cyber-agentkit`.
+- For Handoff: Load `delegation.contract` (how the run order's brief is written, and how a report is checked) with the `reference` skill of `cyber-agentkit`.
 - For Demote: Load `project-tracker.template.initiative` with the `reference` skill of `cyber-agentkit`, to find the initiative's `Metric`.
 - For a child filed without the `issue` skill: Load its category's template, `project-tracker.template.bug`, `project-tracker.template.feature`, or `project-tracker.template.task`, with the `reference` skill of `cyber-agentkit`.
 
