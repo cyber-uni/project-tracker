@@ -1,5 +1,11 @@
 # @cyber-uni/project-tracker
 
+## 0.2.0
+
+### Minor Changes
+
+- 4cb3da3: The `epic` Handoff run order and the `issue --as-prompt` prompt now load `delegation.contract` and copy its version line and `Delegatee` section into the brief. The plugin needs `cyber-agentkit` 2.17.0 or later.
+
 ## 0.1.1
 
 ### Patch Changes
