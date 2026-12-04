@@ -1,18 +1,24 @@
 // Fails when a file `pnpm plugin:build` derives from the canonical plugin.json differs from what
-// the build writes now — a hand-edit, or a manifest/skill/command change committed without
-// rebuilding. Compares before and after the build rather than diffing against git, so it holds
+// the build writes now — a hand-edit, or a manifest, skill, command, script source, or build
+// config change committed without rebuilding. The derived files are the vendor manifests, the
+// marketplace catalog, and every script output plugin.json declares under `scripts`. Compares before and after the build rather than diffing against git, so it holds
 // on a dirty working tree too.
 import { execSync } from 'node:child_process'
 import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
+const PLUGIN_ROOT = 'packages/project-tracker'
+const manifest = JSON.parse(readFileSync(path.join(PLUGIN_ROOT, 'plugin.json'), 'utf8'))
+const scripts = Object.keys(manifest.extensions?.['org.cyberuni.universal-plugin']?.scripts ?? {})
+
 const DERIVED = [
-	'packages/project-tracker/.claude-plugin',
-	'packages/project-tracker/.cursor-plugin',
-	'packages/project-tracker/.codex-plugin',
-	'packages/project-tracker/com.github.copilot',
+	`${PLUGIN_ROOT}/.claude-plugin`,
+	`${PLUGIN_ROOT}/.cursor-plugin`,
+	`${PLUGIN_ROOT}/.codex-plugin`,
+	`${PLUGIN_ROOT}/com.github.copilot`,
 	'.claude-plugin/marketplace.json',
+	...scripts.map((output) => path.join(PLUGIN_ROOT, output)),
 ]
 
 function snapshot() {
