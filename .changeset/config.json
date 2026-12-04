@@ -6,5 +6,6 @@
 	"commit": false,
 	"fixed": [],
 	"linked": [],
-	"updateInternalDependencies": "patch"
+	"updateInternalDependencies": "patch",
+	"format": false
 }
