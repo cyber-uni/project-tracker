@@ -28,11 +28,13 @@ package's `files`, or it will not reach consumers.
 | `skills/<name>/SKILL.md` and files beside it | yes |
 | `references/` | yes, the plugin's references, which skills load by name through `cyber-agentkit` |
 | `src/` | yes, script sources and the reference tests; not shipped |
-| `skills/epic/scripts/epic-plan.mjs` | derived by `pnpm plugin:build` from `src/skills/epic-plan.ts` |
+| `skills/epic/scripts/epic-plan.mjs` | derived by `pnpm plugin:build` from `src/skills/epic-plan.ts`, as each output under `scripts` in `plugin.json` is |
 | `.claude-plugin/`, `.cursor-plugin/`, `.codex-plugin/` | derived by `pnpm plugin:build`, never hand-edited |
 
-After editing `plugin.json` or `skills/`, run `pnpm plugin:build` and commit the derived files with
-the change. `pnpm plugin:check` (part of `pnpm verify`) fails when a derived file drifted.
+After editing `plugin.json`, `skills/`, a script source in `src/`, or `.agents/universal-plugin.json`
+(its `packagePath` sets the package name the scripts embed), run `pnpm plugin:build` and commit the
+derived files with the change. `pnpm plugin:check` (part of `pnpm verify`) fails when a derived
+file, vendor manifest or script output, drifted.
 
 Versions flow from `packages/project-tracker/package.json` on `pnpm version`: `changeset version`,
 then `universal-plugin publish sync-version` carries the number into `plugin.json`, then
