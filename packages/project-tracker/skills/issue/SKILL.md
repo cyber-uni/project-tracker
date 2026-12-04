@@ -17,7 +17,7 @@ This skill files a **single issue**. It is not for an epic or an initiative, and
 - **File** (the default): file the issue on the tracker.
 - **`--as-prompt`**: hand the filing to another agent. Take it when the request passes `--as-prompt`, or asks for a prompt, a hand-off, or a request to file the issue from another agent or session. Run every step as in File mode, then reply with the prompt from step 5 in place of the create. Nothing is written to the tracker, so the `Ownership` operation does not run. The security check and the level check still run: a security vulnerability never becomes a prompt; send it to the private channel and stop. Several issues from one request each get their own prompt.
 
-  Where File mode would stop because this session cannot reach the tracker (Trackers step 7 finds the tool missing, older, or logged out, or the user has no permission to create there), go on: note why, and in step 3 record the search as not run. For a dependency with no intake document (What the issue is about, step 4), go on with the dependency's own tracker as the target, using this skill's templates and, for a `github.com` or GitLab address, the bundled reference for that host with that repository as the destination.
+  Where File mode would stop because this session cannot reach the tracker (Trackers step 7 finds the tool missing, older, or logged out, or the user has no permission to create there), go on: note why, and in step 3 record the search as not run.
 
 ## Categories
 
@@ -38,7 +38,7 @@ For a dependency, work out its npm package name, then:
 1. Load `project-tracker.intake.interface` (what an intake document holds) with the `reference` skill of `cyber-agentkit`, as [References](#references) says.
 2. List the intake documents: `reference search project-tracker.intake`, run as [References](#references) says. Keep only hits whose `match` is `prefix`, and drop the interface itself, `project-tracker.intake.interface`. The list includes a document a plugin ships to only one package of a monorepo. When the command cannot run, no intake document can be read: go to step 4.
 3. Load each kept document and keep the one whose `Applies to` names the package exactly. A document that arrives only as a project section (`projectSections` in the JSON, with a `folder` and a `plugin`) is the document for that folder: use it when the working folder is inside `folder`, else treat it as no match. Two matches, or a name ambiguous between plugins: report both qualified names, ask which to use, and load neither until answered. A document whose version (`implements`) is missing or not one the interface declares: name the document and the version, and stop.
-4. No match: do not file in this repository. Read the dependency's own tracker, the `bugs` field of its `package.json` (in `node_modules`, else `npm view <package> bugs repository --json`), or else its `repository`. Give the user that address, say the dependency ships no intake document, and stop.
+4. No match: do not file in this repository. Read the dependency's own tracker, the `bugs` field of its `package.json` (in `node_modules`, else `npm view <package> bugs repository --json`), or else its `repository`. On `github.com` or GitLab (as Trackers step 3 tells them), that repository is the target: see Trackers. No address: say so, and stop. Any other host: give the user the address, say this skill cannot file there, and stop.
 
 With a match, that document takes the routing's place for this one filing: its `Tracker` replaces Trackers steps 1 to 5 (see Trackers), its `Before filing` steps run before the summary, its `Criteria` are checked before the create, and its `Template` sections go into the body. The project's own routing and the repository's `origin` host play no part.
 
@@ -59,6 +59,8 @@ When a load warns `reference-legacy-format` or `reference-renamed`, a file is in
 ## Trackers
 
 **With an intake document**, skip steps 1 to 5. Read `Pin` and `Destination` from its `Tracker` section, run `reference load <pin> --format json --metadata` on the pin, and handle a `missing` or `ambiguous` status as in step 2: name the pin and the problem, suggest the dependency's author check the document, and stop. When the command cannot run, name the pin, say so, and stop. Go on with step 6 and step 7, and give the tracker's reference the `Destination` as its scope in place of the one `Detect` resolves from the repository. Where the document and the reference disagree on `Visibility`, the document's applies.
+
+**For a dependency with no intake document**, skip steps 1 to 5: load the bundled reference for the address's host as step 5 does, go on with step 6 and step 7, and give it the dependency's repository as its scope.
 
 A tracker's operations live in a capabilities reference named `project-tracker.capabilities.<tracker>`. This skill owns the workflow; the reference owns the commands.
 
@@ -101,7 +103,7 @@ In `--as-prompt` mode, show the summary, ask only when the level check found the
 
 - **`owned`**, and the level check found nothing: show the summary and go to step 5 in the same turn. Do not wait for a reply.
 - **`owned`**, and the level check found the item too big or too small: show the summary with the suggestion and ask, as for a tracker the user does not own.
-- **`not owned`**, or unknown (no `Ownership` section, a section marked unsupported, a failed command, or an answer the section does not map): ask for confirmation. Do not proceed without it.
+- **`not owned`**, or unknown (no `Ownership` section, a section marked unsupported, a failed command, or an answer the section does not map): ask for confirmation. Do not proceed without it. For a dependency with no intake document, say in the question that it ships none, so no process of its own was checked.
 
 ### 5. Create
 
@@ -153,7 +155,7 @@ Read the issue level's `Too big` and `Too small` sections in `project-tracker.le
 - [ ] The levels, the contract, and the category's template were loaded, and the capabilities reference's `contract:` was checked
 - [ ] The request was checked for a security vulnerability before any step ran
 - [ ] The tracker's capabilities were loaded (the pinned one when a routing or an intake document exists)
-- [ ] For a dependency, the intake documents were listed and matched by `Applies to`; with none, nothing was filed in this repository and the dependency's own tracker was named
+- [ ] For a dependency, the intake documents were listed and matched by `Applies to`; with none, nothing was filed in this repository, and a `github.com` or GitLab address was filed on; the skill stopped only for no address or another host
 - [ ] With an intake document, no routing or host detection ran, its `Before filing` steps ran before the summary, and every `Criteria` item was met or waived by name before the create
 - [ ] With a routing, no host detection ran, and a missing or ambiguous pin or an unmatched route stopped the skill before any search
 - [ ] At least two searches with different keywords ran before any create command
