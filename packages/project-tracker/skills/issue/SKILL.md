@@ -50,6 +50,7 @@ Each reference below loads through the `reference` skill, so a project's own ove
 
 - Before step 1: Load `project-tracker.levels` (the level checks) and `project-tracker.capabilities.interface` (what a capabilities reference holds) with the `reference` skill of `cyber-agentkit`.
 - For a dependency, after the intake document is chosen: the document itself, by its name. A team may override it with `reference customize`; load it through the `reference` skill so the override applies.
+- For `--as-prompt`: Load `delegation.contract` (how the prompt is written as a brief) with the `reference` skill of `cyber-agentkit`.
 - When the category is known: Load the template reference for it from the table above, `project-tracker.template.bug`, `project-tracker.template.feature`, or `project-tracker.template.task`, with the `reference` skill of `cyber-agentkit`. Keep every section it has, in order; write `None` under one you have nothing for. For a task, never leave `Done when` or `Out of scope` as `None`: propose a check and a boundary from the request, and show them in the summary. A section a team adds or rewords is part of the template. Its headings are the only fixed part: a team may reword the text under them or add a section.
 
 When the command cannot run, the `reference` skill reads each name's `references/<name>.default.md` in this skill's folder instead; say which names have none.
@@ -123,7 +124,7 @@ In `--as-prompt` mode, reply with the prompt and one line above it that names th
 
 ## Hand off as prompt
 
-The prompt is one fenced block the user copies whole; use a fence longer than any run of backticks in the body. The receiving agent has none of this session's context, so the block states, in this order:
+The prompt is one fenced block the user copies whole; use a fence longer than any run of backticks in the body. The receiving agent has none of this session's context. Follow the `Delegator` section of `delegation.contract`: the block opens with the output of `reference excerpt delegation.contract Delegatee`, word for word (the version line, then the `Delegatee` section), never a link to the contract. Then it states, in this order:
 
 1. **Target**: the tracker (GitHub or GitLab), the host, and the destination (`<owner>/<repo>`, or the GitLab project), with its visibility.
 2. **Kind**: the type or label `Kinds` returned; when it did not run, the category, for the receiver to map with its own `Kinds`.
@@ -131,7 +132,7 @@ The prompt is one fenced block the user copies whole; use a fence longer than an
 4. **Searches run**: each query, each hit (number, title, state, URL), and that the user judged none a match; or that no search ran, and why.
 5. **Before filing**: run the search again with those queries and one of the receiver's own, since time has passed. A hit that is the same issue: file nothing, and report its URL. With an intake document, check each of its `Criteria` and file only when all are met.
 6. **How to file**: write the body to a file and pass the file to the tracker's `Create` command (for GitHub, `gh issue create --repo <owner>/<repo> --title "<title>" --body-file <file>` with `--type` or `--label`); never pass the body through the shell. On a failed create, check for an issue left behind before any retry. Filing is approved: change the title or body only to fit the tracker.
-7. **Report back**: the URL of the new issue, or of the duplicate found.
+7. **Report back**: the URL of the new issue, or of the duplicate found, in the report shape the `Delegatee` section gives.
 
 Keep out of the block what step 5 keeps out of the body, and any detail from this session the target's visibility does not allow.
 

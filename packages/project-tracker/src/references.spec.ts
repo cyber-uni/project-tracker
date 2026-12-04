@@ -74,7 +74,15 @@ describe('project-tracker.capabilities.interface', () => {
 			'project-tracker.capabilities.gitlab',
 			'project-tracker.capabilities.jira',
 		])
-		expect(entries.filter((entry) => entry.status !== 'passed' || entry.warnings.length > 0)).toEqual([])
+		// cyber-agentkit 2.17 asks for the capabilities interface to be renamed to
+		// project-tracker.blueprints; tolerated until cyber-uni/project-tracker#16 does the rename.
+		const pendingRename = (entry: (typeof entries)[number]) =>
+			entry.name === 'project-tracker.capabilities.interface' &&
+			entry.warnings.length === 1 &&
+			entry.warnings[0]?.code === 'reference-renamed'
+		expect(
+			entries.filter((entry) => entry.status !== 'passed' || (entry.warnings.length > 0 && !pendingRename(entry))),
+		).toEqual([])
 		expect(
 			referenceImplementations('project-tracker.capabilities', layers).implementations.map(({ pin }) => pin),
 		).toEqual([
