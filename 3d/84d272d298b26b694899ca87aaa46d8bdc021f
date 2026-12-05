@@ -1,0 +1,30 @@
+packages/project-tracker/references/project-tracker.levels.md
+  s_13ee982f43074a::t_3bcb329c12e436 26
+  s_13ee982f43074a::t_e66fc570b22301 80
+  s_13ee982f43074a::t_8f91f6d6517578 8-17
+  s_13ee982f43074a::t_167e80e9f2cfa6 58
+.changeset/done-terms.md
+  s_13ee982f43074a::t_05e3c5038691f4 1-5
+packages/project-tracker/skills/epic/references/project-tracker.levels.default.md
+  s_13ee982f43074a::t_b9b47c9f56a792 6-15,24,56,78
+packages/project-tracker/skills/initiative/references/project-tracker.levels.default.md
+  s_13ee982f43074a::t_67aad368c4999e 6-15,24,56,78
+packages/project-tracker/skills/issue/references/project-tracker.levels.default.md
+  s_13ee982f43074a::t_769c16431bd0e5 6-15,24,56,78
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3d84d272d298b26b694899ca87aaa46d8bdc021f",
+  "prompts": {},
+  "sessions": {
+    "s_13ee982f43074a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "535599af-edb8-4006-b7e2-8cfb1488a9b0",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
