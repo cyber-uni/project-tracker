@@ -3,6 +3,16 @@ description: The checks that define an issue, an epic, and an initiative, and wh
 tags: [work-levels, issue, epic, initiative]
 aliases: [repobuddy.work-levels]
 ---
+## Done terms
+
+Each level is done at a higher bar than the one below it:
+
+- **Releasable:** shipping it breaks nothing that worked before. It may be partial, and unfinished parts may be unreachable or flagged off.
+- **Usable:** a user can complete the main task end to end, and no experience got worse.
+- **Effective:** the metric moved to its target.
+
+Releasable is not deployed: deploying installs the build, and releasing exposes it to users.
+
 ## Issue
 
 ### Is
@@ -11,7 +21,7 @@ One deliverable, one owner, shipped in one or a few PRs within an iteration.
 
 ### Done when
 
-It ships.
+It ships and is releasable. It need not work end to end on its own.
 
 ### Too big
 
@@ -43,7 +53,7 @@ Several independently shippable issues that together deliver one outcome.
 
 ### Done when
 
-Its children are done.
+Its children are done, and the outcome is usable: a user can complete it end to end.
 
 ### Too big
 
@@ -65,7 +75,7 @@ Several epics aimed at a measurable goal, across teams or quarters.
 
 ### Done when
 
-The goal's metric is met.
+The goal's metric is met, so the work is effective.
 
 ### Too big
 
