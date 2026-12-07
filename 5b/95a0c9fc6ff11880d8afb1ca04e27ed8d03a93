@@ -1,0 +1,19 @@
+packages/project-tracker/src/references.spec.ts
+  s_70d9ce48e5a97c::t_ed021ba2a4c537 49-60
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "5b95a0c9fc6ff11880d8afb1ca04e27ed8d03a93",
+  "prompts": {},
+  "sessions": {
+    "s_70d9ce48e5a97c": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "5f8686a5-c421-401e-89aa-8e3e85d29c9d",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
