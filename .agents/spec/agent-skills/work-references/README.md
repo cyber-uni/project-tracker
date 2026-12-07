@@ -21,7 +21,7 @@ ship in `packages/project-tracker/references/`, the plugin tier cyber-agentkit r
 | `project-tracker.levels` | the level checks | one `##` per level (Issue, Epic, Initiative), each with `### Is`, `### Done when`, `### Too big`, `### Too small` |
 | `project-tracker.template.bug`, `.feature`, `.task` | a body template for a category | the `##` sections of the template |
 | `project-tracker.template.epic`, `.initiative` | a body template for a level | the `##` sections of the template |
-| `project-tracker.capabilities.interface` | the interface a capabilities reference implements: its sections, the `**Unsupported.**` marker, the item ref, the version, and the format of `project-tracker.routing` (its `Routes` and `Moves` tables) | `Version`, `Sections`, `Unsupported`, `Item ref`, `Overrides`, `Routing` |
+| `project-tracker.blueprints.interface` | the interface a capabilities reference implements: its sections, the `**Unsupported.**` marker, the item ref, the version, and the format of `project-tracker.routing` (its `Routes` and `Moves` tables) | `Version`, `Sections`, `Unsupported`, `Item ref`, `Overrides`, `Routing` |
 
 **Headings are API.** A team overrides text with `merge: patch` (cyber-agentkit's default), so renaming a heading breaks
 every override of it and needs a changeset. The resolver matches and replaces a whole `##` section
@@ -43,12 +43,12 @@ misnamed, or no longer named. An interface document follows the same rule: its c
 The command and `verify` own that rule; no scenario repeats it.
 The GitHub capabilities reference belongs to the [issue](../issue/README.md) unit, which names it.
 
-**Interface versions.** `project-tracker.capabilities.interface` is the `project-tracker.capabilities` interface, version 1;
+**Interface versions.** `project-tracker.blueprints.interface` is the `project-tracker.blueprints` interface, version 1;
 it was `project-tracker.contract`, which the interface lists in its `aliases`, so
 `reference load project-tracker.contract` still loads it, with a `reference-renamed` warning
-(cyber-agentkit 2.1 lets a `many` interface keep the name of the plain reference it replaces). The same `aliases` drive `reference migrate`, which renames a repository's or a user's `project-tracker.contract` file to the interface's name, so repobuddy ships no `_renames.yaml`. A capabilities reference declares `implements: project-tracker.capabilities@1`,
+(cyber-agentkit 2.1 lets a `many` interface keep the name of the plain reference it replaces). The same `aliases` drive `reference migrate`, which renames a repository's or a user's `project-tracker.contract` file to the interface's name, so repobuddy ships no `_renames.yaml`. A blueprints reference declares `implements: project-tracker.blueprints@1`,
 which `reference check` verifies against the interface's sections, with `Tracker` and `Detect`
-required; repobuddy's references also keep `contract: 1` for skills older than the interface. A skill
+required; the shipped references no longer carry `contract: 1`, since only a team's older override can lack `implements`. A skill
 reads `implements`, or `contract` when there is none, and stops on a missing or unknown value. Adding a section or an optional field keeps
 the number; renaming or removing a section, or changing the item ref, raises it.
 

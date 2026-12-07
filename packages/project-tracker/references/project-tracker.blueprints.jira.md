@@ -1,8 +1,8 @@
 ---
 description: What the Jira Cloud tracker can do for issue, epic, and initiative skills; operations, levels, categories, scope, and visibility.
 tags: [project-tracker, jira, issue]
-implements: project-tracker.capabilities@1
-contract: 1
+implements: project-tracker.blueprints@1
+aliases: [project-tracker.capabilities.jira]
 extends: [default]
 ---
 
@@ -25,7 +25,7 @@ jira() { printf 'user = "%s:%s"\n' "$JIRA_EMAIL" "$JIRA_API_TOKEN" \
 ## Detect
 
 - No host selects Jira. A repository's `origin`, on Bitbucket, GitHub, GitLab, or anywhere else, never makes this tracker apply: a skill uses Jira only through a `project-tracker.routing` pin the user chose in `project-tracker` set-up. Where a skill with no routing looks for the tracker whose `Detect` matches the host or the repository, this reference matches neither.
-- The scope is a site and a project key, recorded by the team. Read the `Site:` and `Project:` bullets at the end of this section; a project adds them with an override, `.agents/references/project-tracker.capabilities.jira.md`:
+- The scope is a site and a project key, recorded by the team. Read the `Site:` and `Project:` bullets at the end of this section; a project adds them with an override, `.agents/references/project-tracker.blueprints.jira.md`:
 
   ```md
   ---
@@ -39,11 +39,13 @@ jira() { printf 'user = "%s:%s"\n' "$JIRA_EMAIL" "$JIRA_API_TOKEN" \
   - Project: ACME
   ```
 
-  When either bullet is missing, the scope is not resolved: ask the user for the site and the project key, use them for this run, and suggest recording them with `reference customize project-tracker.capabilities.jira --extends project-tracker`. Never guess a site from the repository's host or workspace.
+  When either bullet is missing, the scope is not resolved: ask the user for the site and the project key, use them for this run, and suggest recording them with `reference customize project-tracker.blueprints.jira --extends project-tracker`. Never guess a site from the repository's host or workspace.
 - Logged in: `JIRA_EMAIL` and `JIRA_API_TOKEN` are set, and `jira "https://<site>/rest/api/3/myself" | jq -r .accountId` prints an id. When a variable is unset or the call fails with `401`, tell the user to create an API token and export both variables, and stop. *(untested)*
 - The project exists and the user can see it: `jira "https://<site>/rest/api/3/project/<KEY>" | jq -r .key` prints `<KEY>`. *(untested)*
 
 ## Kinds
+
+Needs: Hierarchy levels
 
 Read the project's issue types and their hierarchy levels *(untested)*:
 
@@ -75,6 +77,8 @@ jira -G "https://<site>/rest/api/3/search/jql" \
 
 ## Create
 
+Needs: Hierarchy levels
+
 Write the body to a temporary file; never inline user text in the shell beyond the title. Jira renders wiki markup, not Markdown: convert the body before the create (`## Heading` to `h2. Heading`, `**bold**` to `*bold*`, `[text](url)` to `[text|url]`, a code fence to `{code}` … `{code}`, `- [ ] item` to `* item`). The REST API version 2 takes the description as that text; version 3 would need Atlassian Document Format.
 
 ```bash
@@ -92,6 +96,8 @@ jira -X POST --data @<request.json> "https://<site>/rest/api/2/issue" | jq -r '{
 - When a create exits non-zero, list the newest items before any retry: the Search call with the JQL `project = "<KEY>" AND reporter = currentUser() ORDER BY created DESC` and `maxResults=3`. A timeout after the item was written can leave it behind.
 
 ## Link
+
+Needs: Hierarchy levels, Issue links
 
 - Child of: set the parent on the child *(untested)*:
 
@@ -120,6 +126,8 @@ jira -X POST --data @<request.json> "https://<site>/rest/api/2/issue" | jq -r '{
   ```
 
 ## Retype
+
+Needs: Hierarchy levels, Custom hierarchy
 
 The REST API does not change an item's level: an issue type at another hierarchy level is a Move in the Jira UI, which the API does not offer. Every change is a new item, created with Create at the new level with the old item's title and body, then linked; the old item closes as moved after the user confirms. A level the routing puts on another tracker is a move, not a retype.
 

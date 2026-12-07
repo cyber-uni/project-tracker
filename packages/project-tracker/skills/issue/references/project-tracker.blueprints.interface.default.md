@@ -1,7 +1,7 @@
 ---
-description: The interface a project-tracker.capabilities.<tracker> reference implements, the version skills check, and the format of project-tracker.routing.
+description: The interface a project-tracker.blueprints.<tracker> reference implements, the version skills check, and the format of project-tracker.routing.
 tags: [project-tracker, interface]
-aliases: [project-tracker.contract]
+aliases: [project-tracker.capabilities.interface, project-tracker.contract]
 interface:
   cardinality: many
   version: 1
@@ -21,15 +21,16 @@ interface:
     - {heading: Depend, holds: "How to add and remove blocked-by links in a batch, and read them back"}
     - {heading: Sync body, holds: "How to rewrite a parent's child list in its body from the native child tree"}
 ---
+
 ## Version
 
-This is the `project-tracker.capabilities` interface, version **1**. It was named `project-tracker.contract` before, and that name still loads it, with a `reference-renamed` warning. A capabilities reference is named `project-tracker.capabilities.<tracker>` and declares the version it follows in its frontmatter as `implements: project-tracker.capabilities@1`. A reference written before the interface declares `contract: 1` instead; project-tracker's own references declare both, so skills older than the interface still read them. A skill reads the version from `implements`, or from `contract` when there is no `implements`, loads a reference with version 1, and stops on any other value or on none, saying which tracker and which version. A change that adds a section or an optional field keeps the number; a change that renames or removes a section, or changes the item ref, raises it.
+This is the `project-tracker.blueprints` interface, version **1**. It was named `project-tracker.capabilities.interface`, and before that `project-tracker.contract`; both names still load it, with a `reference-renamed` warning. A blueprints reference is named `project-tracker.blueprints.<tracker>` and declares the version it follows in its frontmatter as `implements: project-tracker.blueprints@1`. A reference written before the interface declares `contract: 1` instead, and a team's override of one may still do so; project-tracker's own references declare `implements` only. A skill reads the version from `implements`, or from `contract` when there is no `implements`, loads a reference with version 1, and stops on any other value or on none, saying which tracker and which version. A change that adds a section or an optional field keeps the number; a change that renames or removes a section, or changes the item ref, raises it.
 
-`reference check project-tracker.capabilities.<tracker>` verifies a reference that declares `implements` against this interface: its sections, their order, and that `Tracker` and `Detect` are present and not `**Unsupported.**`.
+`reference check project-tracker.blueprints.<tracker>` verifies a reference that declares `implements` against this interface: its sections, their order, and that `Tracker` and `Detect` are present and not `**Unsupported.**`.
 
 ## Sections
 
-A capabilities reference has these `##` sections, in this order. Heading text is API. The `interface` block in this document's frontmatter lists the same sections for `reference check`; `Tracker` and `Detect` are required, since a skill cannot pick or use a tracker without them.
+A blueprints reference has these `##` sections, in this order. Heading text is API. The `interface` block in this document's frontmatter lists the same sections for `reference check`; `Tracker` and `Detect` are required, since a skill cannot pick or use a tracker without them.
 
 | Section | Holds | Writes |
 |---|---|---|
@@ -47,6 +48,8 @@ A capabilities reference has these `##` sections, in this order. Heading text is
 | `Transfer` | Optional. How to move an item to another repository or project, what happens to its number, URL, and links, and how to re-link it from its parent's body | yes |
 | `Depend` | Optional. How to add and remove blocked-by links for many items from one list, without a shell loop, and read the result back | yes |
 | `Sync body` | Optional. How to rewrite a parent's `Child Issues` list in its body from the native child tree | yes |
+
+A section that relies on a feature of the tracker opens with a `Needs:` line naming the feature sections of the tracker's capability reference (`<tracker>.capabilities`), comma-separated, as their headings read: `Needs: Sub-issues, Issue dependencies`. A repository that marks a needed feature `**Unsupported.**` in its own copy of that reference gets a `feature-unsupported` warning from `reference check`, naming the section and the feature.
 
 A skill confirms with the user before any section marked as writing. The one exception is a create that the skill's own workflow lets run without a confirmation turn because `Ownership` answered `owned`. A skill with no such rule always confirms.
 
@@ -72,7 +75,7 @@ Every operation that returns an item gives the skill this record, read from what
 
 ## Overrides
 
-This interface is never composed: a contribution over `project-tracker.capabilities.interface` is ignored with a warning. A team changes one section of a capabilities reference by writing a reference with the tracker's name, such as `project-tracker.capabilities.github`, in `.agents/references/`. Its sections replace the sections they match by heading path, since `patch` is the default `merge`; `merge: combine` adds to a section instead, `replace` swaps the whole document, and `remove` turns the name off. Over a tracker two plugins ship, the override names the one it builds on in frontmatter `extends`, such as `extends: [<plugin>]`; `reference customize <name> --extends <plugin>` writes that pick.
+This interface is never composed: a contribution over `project-tracker.blueprints.interface` is ignored with a warning. A team changes one section of a blueprints reference by writing a reference with the tracker's name, such as `project-tracker.blueprints.github`, in `.agents/references/`. Its sections replace the sections they match by heading path, since `patch` is the default `merge`; `merge: combine` adds to a section instead, `replace` swaps the whole document, and `remove` turns the name off. Over a tracker two plugins ship, the override names the one it builds on in frontmatter `extends`, such as `extends: [<plugin>]`; `reference customize <name> --extends <plugin>` writes that pick.
 
 ## Routing
 
@@ -84,7 +87,7 @@ This interface is never composed: a contribution over `project-tracker.capabilit
 |---|---|
 | `Level` | `issue`, `epic`, `initiative`, or `any` |
 | `Category` | `bug`, `feature`, `task`, or `any` |
-| `Tracker` | the pin: `<plugin>/project-tracker.capabilities.<tracker>`, or the bare `project-tracker.capabilities.<tracker>` when the project itself defines the tracker |
+| `Tracker` | the pin: `<plugin>/project-tracker.blueprints.<tracker>`, or the bare `project-tracker.blueprints.<tracker>` when the project itself defines the tracker |
 
 The first row that matches the level and category wins; `any` matches everything. A level and category that no row matches have no route, and a level skill stops instead of guessing. Put specific rows first and a catch-all last.
 

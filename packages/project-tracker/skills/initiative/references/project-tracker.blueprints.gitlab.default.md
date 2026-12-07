@@ -1,8 +1,8 @@
 ---
 description: What the GitLab tracker can do for issue, epic, and initiative skills; operations, levels, categories, tiers, and visibility.
 tags: [project-tracker, gitlab, issue]
-implements: project-tracker.capabilities@1
-contract: 1
+implements: project-tracker.blueprints@1
+aliases: [project-tracker.capabilities.gitlab]
 ---
 ## Tracker
 
@@ -23,6 +23,8 @@ Placeholders used below: `<host>` is the remote's host; `<project>` is the proje
 - The tier: `glab api "namespaces/<group-enc>" | jq -r .plan` gives `free`, `premium`, or `ultimate` (a trial may print another name, and the field may be missing on some instances). When it is missing or not one of those three, read the work item types (Kinds) instead: an `Epic` type that is listed and `enabled` means Premium or better. Child epics need Ultimate, and only `plan` tells Premium from Ultimate; when it cannot be read, treat the tier as Premium. *(untested)*
 
 ## Kinds
+
+Needs: Group epics
 
 Read the labels the project can use, its own and its groups':
 
@@ -49,6 +51,8 @@ An epic takes only group labels, so read its label ids with the `group` query; a
 
 ## Search
 
+Needs: Group epics
+
 Run at least two passes over issues, open and closed:
 
 ```bash
@@ -66,6 +70,8 @@ glab api graphql -f query='{namespace(fullPath:"<group>"){workItems(search:"<key
 Use the full title for the first pass and the core noun and verb for the second. Each hit is an iid, title, state (`opened` reads as open, `closed` as closed), and URL. *(untested)*
 
 ## Create
+
+Needs: Group epics, Child tasks
 
 Write the body to a temporary file; never inline user text in the shell beyond the title.
 
@@ -100,6 +106,8 @@ glab api graphql --input <request.json> | jq -r '.data.workItemCreate'
 
 ## Link
 
+Needs: Group epics, Nested epics, Child tasks, Issue links
+
 Writes use the work item's global ID. Read it from an iid *(untested)*:
 
 ```bash
@@ -130,6 +138,8 @@ glab api graphql -f query='{namespace(fullPath:"<project or group>"){workItem(ii
 
 ## Retype
 
+Needs: Group epics, Nested epics
+
 Free changes level in place with a label. Premium and Ultimate change between an issue and an epic by making a new item, because an epic lives in the group and an issue in the project. A level the routing puts on another tracker is a move, not a retype.
 
 Rewrite a body from a file: an issue with `glab api --method PUT "projects/<project-enc>/issues/<iid>" -F description=@<file>`; an epic with `workItemUpdate` `descriptionWidget:{description:…}`, sent with `--input` as in Create. *(untested)*
@@ -147,6 +157,8 @@ Rewrite a body from a file: an issue with `glab api --method PUT "projects/<proj
 Limits: 5000 children per epic, epics nested 7 levels (Ultimate). The level label must exist: `glab api "projects/<project-enc>/labels?include_ancestor_groups=true&search=<label>" | jq -r '.[].name'` for an issue's, `groups/<group-enc>/labels?search=<label>` for an epic's. When it does not, ask before creating it: `glab api --method POST "projects/<project-enc>/labels" -f name=<label> -f color=#6699cc` (on Free), or `groups/<group-enc>/labels` for an epic's. *(untested)* Before a promote, list the issue's tasks and the epic's children so the user sees every item the change touches.
 
 ## Close
+
+Needs: Group epics
 
 GitLab has no close reason. Say the reason in a comment, then close.
 

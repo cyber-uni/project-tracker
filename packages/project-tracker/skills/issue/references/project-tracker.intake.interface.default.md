@@ -24,7 +24,7 @@ An intake document has these `##` sections, in this order. Heading text is API. 
 | Section | Holds | Writes |
 |---|---|---|
 | `Applies to` | A bullet per npm package name the document covers, such as `x` and `@x/react` | no |
-| `Tracker` | Bullets: `Pin` (the tracker to file in, `<plugin>/project-tracker.capabilities.<tracker>`) and `Destination` (where within that tracker, in the words the tracker's reference takes: for Asana, the workspace and the project ID or URL). A `Visibility` bullet (public or private) is optional and wins over the reference's own | no |
+| `Tracker` | Bullets: `Pin` (the tracker to file in, `<plugin>/project-tracker.blueprints.<tracker>`) and `Destination` (where within that tracker, in the words the tracker's reference takes: for Asana, the workspace and the project ID or URL). A `Visibility` bullet (public or private) is optional and wins over the reference's own | no |
 | `Before filing` | Numbered steps the reporter's agent runs before it writes the summary, such as building a minimal reproduction in a fresh git repository | yes |
 | `Criteria` | A checklist of what must be true before the issue is created, such as "reproduced on the latest version" or "reproduction linked" | no |
 | `Template` | A `###` heading per category (`bug`, `feature`, `task`), or `any`, holding the sections to add to the body | no |

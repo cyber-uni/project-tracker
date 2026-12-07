@@ -58,8 +58,8 @@ describe('each skill default, against its canonical reference', () => {
 	})
 })
 
-describe('project-tracker.capabilities.interface', () => {
-	const name = 'project-tracker.capabilities.interface'
+describe('project-tracker.blueprints.interface', () => {
+	const name = 'project-tracker.blueprints.interface'
 
 	it('loads from the plugin with no warning', async () => {
 		const resolved = await loadReference(name, { ...base, plugin })
@@ -78,38 +78,71 @@ describe('project-tracker.capabilities.interface', () => {
 		expect(declared).toEqual(table)
 	})
 
-	it('is implemented by the GitHub, GitLab, and Jira capabilities references, and every shipped reference checks clean', async () => {
+	it('is implemented by the GitHub, GitLab, and Jira blueprints references, and every shipped reference checks clean', async () => {
 		const layers = await referenceLayers({ ...base, plugin, platform: process.platform })
 		const entries = checkReferences(layers)
 		expect(entries.filter((entry) => entry.kind === 'implementation').map((entry) => entry.name)).toEqual([
-			'project-tracker.capabilities.github',
-			'project-tracker.capabilities.gitlab',
-			'project-tracker.capabilities.jira',
+			'project-tracker.blueprints.github',
+			'project-tracker.blueprints.gitlab',
+			'project-tracker.blueprints.jira',
 		])
-		// cyber-agentkit 2.17 asks for the capabilities interface to be renamed to
-		// project-tracker.blueprints; tolerated until cyber-uni/project-tracker#16 does the rename.
-		const pendingRename = (entry: (typeof entries)[number]) =>
-			entry.name === 'project-tracker.capabilities.interface' &&
-			entry.warnings.length === 1 &&
-			entry.warnings[0]?.code === 'reference-renamed'
+		expect(entries.filter((entry) => entry.status !== 'passed' || entry.warnings.length > 0)).toEqual([])
 		expect(
-			entries.filter((entry) => entry.status !== 'passed' || (entry.warnings.length > 0 && !pendingRename(entry))),
-		).toEqual([])
-		expect(
-			referenceImplementations('project-tracker.capabilities', layers).implementations.map(({ pin }) => pin),
+			referenceImplementations('project-tracker.blueprints', layers).implementations.map(({ pin }) => pin),
 		).toEqual([
-			'project-tracker/project-tracker.capabilities.github',
-			'project-tracker/project-tracker.capabilities.gitlab',
-			'project-tracker/project-tracker.capabilities.jira',
+			'project-tracker/project-tracker.blueprints.github',
+			'project-tracker/project-tracker.blueprints.gitlab',
+			'project-tracker/project-tracker.blueprints.jira',
 		])
 	})
 
-	it('still loads under its old name, project-tracker.contract, with a reference-renamed warning', async () => {
-		const resolved = await loadReference('project-tracker.contract', { ...base, plugin })
-		const current = await loadReference(name, { ...base, plugin })
+	it.each([
+		['project-tracker.contract', name],
+		['project-tracker.capabilities.interface', name],
+		['project-tracker.capabilities.github', 'project-tracker.blueprints.github'],
+		['project-tracker.capabilities.gitlab', 'project-tracker.blueprints.gitlab'],
+		['project-tracker.capabilities.jira', 'project-tracker.blueprints.jira'],
+	])('still loads %s as %s, with a reference-renamed warning', async (old, current) => {
+		const resolved = await loadReference(old, { ...base, plugin })
+		const target = await loadReference(current, { ...base, plugin })
 		expect(resolved.status).toBe('found')
-		expect(resolved.content).toBe(current.content)
+		expect(resolved.content).toBe(target.content)
 		expect(resolved.warnings.map(({ code }) => code)).toEqual(['reference-renamed'])
+	})
+})
+
+describe('a feature a repository marks Unsupported', () => {
+	// A repository's own capability reference patches one feature section; the blueprints that
+	// need the feature then warn on check, one warning per section that names it. A warning never fails.
+	const unsupported = async (system: string, feature: string, sentence: string) => {
+		const repo = mkdtempSync(join(tmpdir(), 'project-tracker-references-repo-'))
+		try {
+			mkdirSync(join(repo, '.agents', 'references'), { recursive: true })
+			writeFileSync(
+				join(repo, '.agents', 'references', `${system}.capabilities.md`),
+				`---\ndescription: ${system} in this repository.\nextends: [project-tracker]\n---\n\n## ${feature}\n\n**Unsupported.** ${sentence}\n`,
+			)
+			const layers = await referenceLayers({ ...base, root: repo, plugin, platform: process.platform })
+			const entry = checkReferences(layers).find(({ name }) => name === `project-tracker.blueprints.${system}`)
+			return { status: entry?.status, warnings: entry?.warnings ?? [] }
+		} finally {
+			rmSync(repo, { recursive: true, force: true })
+		}
+	}
+
+	it.each([
+		['github', 'Sub-issues', ['Create', 'Link', 'Retype', 'Sync body']],
+		['github', 'Issue dependencies', ['Link', 'Depend']],
+		['gitlab', 'Group epics', ['Kinds', 'Search', 'Create', 'Link', 'Retype', 'Close']],
+		['jira', 'Custom hierarchy', ['Retype']],
+	])('warns %s blueprints that need %s, in %j', async (system, feature, sections) => {
+		const resolved = await unsupported(system, feature, 'This repository has none.')
+		expect(resolved.status).toBe('passed')
+		const warnings = resolved.warnings.filter(({ code }) => code === 'feature-unsupported')
+		for (const section of sections) {
+			expect(warnings.some(({ message }) => message.includes(section) && message.includes(feature))).toBe(true)
+		}
+		expect(warnings).toHaveLength(sections.length)
 	})
 })
 
@@ -179,7 +212,7 @@ describe('reference migrate', () => {
 					name: 'project-tracker.contract',
 					tier: 'repo',
 					form: 'renamed',
-					to: 'project-tracker.capabilities.interface.md',
+					to: 'project-tracker.blueprints.interface.md',
 					by: 'the aliases of plugin project-tracker',
 				},
 				{

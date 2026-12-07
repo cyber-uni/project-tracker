@@ -21,7 +21,7 @@ Run `/initiative`, or ask in plain words. It has two modes: create and promote.
 1. **Create** asks for the goal, then the metric: the measure, today's value and when it was read, the target, and where it is read. Then the time horizon, the owners, and the epics as shells in your priority order. It asks whether finishing every epic reaches the target, searches for duplicates, and files the initiative and each shell after you confirm the whole plan.
 2. **Promote** creates the initiative as a new parent above an epic. The epic becomes its first shell and keeps its URL, body, and child issues.
 
-Without a measure and a target there is no initiative: the skill suggests an epic instead. An unknown baseline is written `unmeasured`, and measuring it becomes the first shell. On GitHub an initiative is an issue labelled `initiative` with its epics as sub-issues; GitLab holds one on Ultimate only, and the Asana capabilities hold none. Each tracker's `project-tracker.capabilities.<tracker>` reference says how, and your team can override it in `.agents/references/`.
+Without a measure and a target there is no initiative: the skill suggests an epic instead. An unknown baseline is written `unmeasured`, and measuring it becomes the first shell. On GitHub an initiative is an issue labelled `initiative` with its epics as sub-issues; GitLab holds one on Ultimate only, and the Asana blueprints hold none. Each tracker's `project-tracker.blueprints.<tracker>` reference says how, and your team can override it in `.agents/references/`.
 
 ## Asks before acting
 

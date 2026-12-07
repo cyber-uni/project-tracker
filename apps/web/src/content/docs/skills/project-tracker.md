@@ -18,15 +18,15 @@ Run `/project-tracker`, or ask in plain words. It has four modes: set up, show, 
 
 ## What it does
 
-1. **Set up** lists the installed `project-tracker.capabilities.<tracker>` references, keeps the ones on a contract version it knows, and asks which tracker holds each level (issue, epic, initiative) and category (bug, feature, task). When the only signal is the host's tracker, it says that tracker is already used by default and writes nothing.
-2. It pins each choice as `<plugin>/project-tracker.capabilities.<tracker>`. A tracker your project defines itself is pinned by its bare name.
+1. **Set up** lists the installed `project-tracker.blueprints.<tracker>` references, keeps the ones on a contract version it knows, and asks which tracker holds each level (issue, epic, initiative) and category (bug, feature, task). When the only signal is the host's tracker, it says that tracker is already used by default and writes nothing.
+2. It pins each choice as `<plugin>/project-tracker.blueprints.<tracker>`. A tracker your project defines itself is pinned by its bare name.
 3. For each pair of trackers it asks what a move does to the source: `moved` (close it as moved, the default) or `mirror` (keep it open). It refuses a move from a private tracker to a public one, because a private tracker's details never go into a public one.
 4. It shows the result in plain words and writes the routing only after you confirm.
 5. **Show** and **Change** read and edit the routing. **Check** reports each route that is missing, ambiguous (a bare name two plugins ship), on an unknown contract version, or a level and category that no route covers. With no routing, show and check name the host's tracker in use, for example "GitHub, from the origin host".
 
 ## Jira
 
-project-tracker ships `project-tracker.capabilities.jira` for Jira Cloud, beside GitHub and GitLab. Jira is never picked from the host: set-up lists it, and work goes there only when you route it, which is how a Bitbucket repository tracks work. Record the site and project key with an override in `.agents/references/project-tracker.capabilities.jira.md`:
+project-tracker ships `project-tracker.blueprints.jira` for Jira Cloud, beside GitHub and GitLab. Jira is never picked from the host: set-up lists it, and work goes there only when you route it, which is how a Bitbucket repository tracks work. Record the site and project key with an override in `.agents/references/project-tracker.blueprints.jira.md`:
 
 ```md
 ---
@@ -51,17 +51,17 @@ Each user exports `JIRA_EMAIL` and an Atlassian API token as `JIRA_API_TOKEN`. T
 
 | Level | Category | Tracker |
 |---|---|---|
-| issue | bug | project-tracker/project-tracker.capabilities.github |
-| any | any | acme-tools/project-tracker.capabilities.acme |
+| issue | bug | project-tracker/project-tracker.blueprints.github |
+| any | any | acme-tools/project-tracker.blueprints.acme |
 
 ## Moves
 
 | From | To | Source after the move |
 |---|---|---|
-| project-tracker/project-tracker.capabilities.github | acme-tools/project-tracker.capabilities.acme | mirror |
+| project-tracker/project-tracker.blueprints.github | acme-tools/project-tracker.blueprints.acme | mirror |
 ```
 
-A pair with no `Moves` row means `moved`. The formats are defined in `project-tracker.capabilities.interface`.
+A pair with no `Moves` row means `moved`. The formats are defined in `project-tracker.blueprints.interface`.
 
 ## Asks before acting
 
