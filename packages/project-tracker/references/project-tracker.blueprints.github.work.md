@@ -2,7 +2,6 @@
 description: What the GitHub tracker can do for issue, epic, and initiative skills; operations, levels, categories, and visibility.
 tags: [project-tracker, github, issue]
 implements: project-tracker.blueprints@1
-contract: 1
 aliases: [project-tracker.capabilities.github]
 extends: [default]
 ---
@@ -22,6 +21,8 @@ extends: [default]
 - The repository is `<owner>/<repo>` from the remote; pass it as `--repo` on every call.
 
 ## Kinds
+
+Needs: Issue types
 
 Read the issue types of the repository:
 
@@ -50,6 +51,8 @@ Use the full title for the first pass and the core noun and verb for the second.
 
 ## Create
 
+Needs: Issue types, Sub-issues
+
 ```bash
 gh issue create --repo <owner>/<repo> --title "<title>" --body-file <file> \
   [--type "<Bug|Feature|Task>"] [--label "<label>"...] [--parent <number|url>]
@@ -64,12 +67,16 @@ gh issue create --repo <owner>/<repo> --title "<title>" --body-file <file> \
 
 ## Link
 
+Needs: Sub-issues, Issue dependencies
+
 - Child of: `--parent <number|url>` at create, or `gh issue edit <parent> --add-sub-issue <child>[,<child>...]` for existing issues. A child in another repository, even under another owner, attaches by its URL. Limits: 100 sub-issues per parent, 8 levels deep; read `subIssuesSummary` before attaching.
 - Detach: `gh issue edit <parent> --remove-sub-issue <child>`.
 - Blocked by or blocking, and related items: `gh issue edit <n> --add-blocked-by <other>`, or a line in the body (`Related to #12`) when the host does not support relationships (GitHub Enterprise Server before 3.19).
 - Read the tree: `gh issue view <n> --json subIssues,subIssuesSummary,parent`.
 
 ## Retype
+
+Needs: Sub-issues
 
 A level change on GitHub is in place, except epic → initiative: the item keeps its number, URL, comments, and type. Only the label changes, so the item stays in this repository; a level the routing puts on another tracker is a move, not a retype. Epic → initiative makes a new parent, because an initiative's body is a goal and a metric, not an outcome.
 
@@ -107,6 +114,8 @@ gh repo view <owner>/<repo> --json viewerPermission --jq .viewerPermission
 
 ## Board
 
+Needs: Projects
+
 A board is a GitHub Projects board, named in the routing or by the user as `<owner>` and a project number. The token needs the `project` scope: `gh auth status` lists it, and `gh auth refresh -s project` adds it.
 
 ```bash
@@ -120,6 +129,8 @@ gh project item-edit <number> --owner <owner> --url <issue-url> --field "<field>
 
 ## Transfer
 
+Needs: Issue transfer
+
 ```bash
 gh issue transfer <n> <owner>/<destination-repo> --repo <owner>/<repo>
 ```
@@ -130,6 +141,8 @@ gh issue transfer <n> <owner>/<destination-repo> --repo <owner>/<repo>
 - A transfer is irreversible in the sense of `project-tracker.executors`: it waits for a confirmation on the issue.
 
 ## Depend
+
+Needs: Issue dependencies
 
 Use the `epic-plan.mjs` script in the `epic` skill's `scripts/` folder, not a shell loop:
 
@@ -143,6 +156,8 @@ node <epic skill folder>/scripts/epic-plan.mjs graph --repo <owner>/<repo> --epi
 - One link by hand: `gh issue edit <n> --repo <owner>/<repo> --add-blocked-by <other>`. Read them with `gh issue view <n> --json blockedBy,blocking`.
 
 ## Sync body
+
+Needs: Sub-issues
 
 ```bash
 node <epic skill folder>/scripts/epic-plan.mjs sync-body --repo <owner>/<repo> --epic <n> [--write]

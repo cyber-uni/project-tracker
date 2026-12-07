@@ -16,3 +16,25 @@ GitLab, reached through `glab`, logged in to the host. General behavior is in th
 ## Verified
 
 - None: no command in `project-tracker.blueprints.gitlab.work` has run against a GitLab instance yet; it follows GitLab's documentation.
+
+## Group epics
+
+**Partial.** A group epic is a work item of type `Epic`, on Premium and Ultimate only. Free has no epics; an issue labelled `epic` stands in.
+
+Mark this **Unsupported.** in a repository's own copy for a Free or user-namespace project.
+
+## Nested epics
+
+**Partial.** Only Ultimate nests epics, so a Free or Premium project cannot hold an initiative as an epic of epics.
+
+Mark this **Unsupported.** in a repository's own copy below Ultimate.
+
+Since: Ultimate
+
+## Child tasks
+
+A task is a work item that sits under an issue, in the same project, on every tier. It is how a Free project gives an epic children.
+
+## Issue links
+
+**Partial.** Related links work on every tier; blocking and blocked-by links may need Premium.

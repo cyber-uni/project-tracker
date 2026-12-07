@@ -2,7 +2,6 @@
 description: What the Jira Cloud tracker can do for issue, epic, and initiative skills; operations, levels, categories, scope, and visibility.
 tags: [project-tracker, jira, issue]
 implements: project-tracker.blueprints@1
-contract: 1
 aliases: [project-tracker.capabilities.jira]
 extends: [default]
 ---
@@ -46,6 +45,8 @@ jira() { printf 'user = "%s:%s"\n' "$JIRA_EMAIL" "$JIRA_API_TOKEN" \
 
 ## Kinds
 
+Needs: Hierarchy levels
+
 Read the project's issue types and their hierarchy levels *(untested)*:
 
 ```bash
@@ -76,6 +77,8 @@ jira -G "https://<site>/rest/api/3/search/jql" \
 
 ## Create
 
+Needs: Hierarchy levels
+
 Write the body to a temporary file; never inline user text in the shell beyond the title. Jira renders wiki markup, not Markdown: convert the body before the create (`## Heading` to `h2. Heading`, `**bold**` to `*bold*`, `[text](url)` to `[text|url]`, a code fence to `{code}` … `{code}`, `- [ ] item` to `* item`). The REST API version 2 takes the description as that text; version 3 would need Atlassian Document Format.
 
 ```bash
@@ -93,6 +96,8 @@ jira -X POST --data @<request.json> "https://<site>/rest/api/2/issue" | jq -r '{
 - When a create exits non-zero, list the newest items before any retry: the Search call with the JQL `project = "<KEY>" AND reporter = currentUser() ORDER BY created DESC` and `maxResults=3`. A timeout after the item was written can leave it behind.
 
 ## Link
+
+Needs: Hierarchy levels, Issue links
 
 - Child of: set the parent on the child *(untested)*:
 
@@ -121,6 +126,8 @@ jira -X POST --data @<request.json> "https://<site>/rest/api/2/issue" | jq -r '{
   ```
 
 ## Retype
+
+Needs: Hierarchy levels, Custom hierarchy
 
 The REST API does not change an item's level: an issue type at another hierarchy level is a Move in the Jira UI, which the API does not offer. Every change is a new item, created with Create at the new level with the old item's title and body, then linked; the old item closes as moved after the user confirms. A level the routing puts on another tracker is a move, not a retype.
 

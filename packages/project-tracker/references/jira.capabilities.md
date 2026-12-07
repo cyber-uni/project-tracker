@@ -16,3 +16,17 @@ Jira Cloud, reached through `curl` and `jq`, and `JIRA_EMAIL` and `JIRA_API_TOKE
 ## Verified
 
 - None: no command in `project-tracker.blueprints.jira.work` has run against a Jira site yet; it follows Atlassian's documentation.
+
+## Hierarchy levels
+
+Each issue type has a hierarchy level: standard issue types are level 0, `Epic` is level 1, and a subtask is level -1. An item has one parent, exactly one level up. The blueprint's `Kinds` section reads them from the project.
+
+## Custom hierarchy
+
+**Partial.** A level above epics, level 2, needs a custom hierarchy, which is Jira Premium or Enterprise. Without it the project has no initiative.
+
+Mark this **Unsupported.** in a repository's own copy for a project on a plan without it.
+
+## Issue links
+
+Related, blocking, and blocked-by links between issues, through the `issueLink` API. Link type names are the site's, so a team may have renamed them.

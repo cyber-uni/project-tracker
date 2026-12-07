@@ -111,6 +111,41 @@ describe('project-tracker.blueprints.interface', () => {
 	})
 })
 
+describe('a feature a repository marks Unsupported', () => {
+	// A repository's own capability reference patches one feature section; the blueprints that
+	// need the feature then warn on check, one warning per section that names it. A warning never fails.
+	const unsupported = async (system: string, feature: string, sentence: string) => {
+		const repo = mkdtempSync(join(tmpdir(), 'project-tracker-references-repo-'))
+		try {
+			mkdirSync(join(repo, '.agents', 'references'), { recursive: true })
+			writeFileSync(
+				join(repo, '.agents', 'references', `${system}.capabilities.md`),
+				`---\ndescription: ${system} in this repository.\nextends: [project-tracker]\n---\n\n## ${feature}\n\n**Unsupported.** ${sentence}\n`,
+			)
+			const layers = await referenceLayers({ ...base, root: repo, plugin, platform: process.platform })
+			const entry = checkReferences(layers).find(({ name }) => name === `project-tracker.blueprints.${system}.work`)
+			return { status: entry?.status, warnings: entry?.warnings ?? [] }
+		} finally {
+			rmSync(repo, { recursive: true, force: true })
+		}
+	}
+
+	it.each([
+		['github', 'Sub-issues', ['Create', 'Link', 'Retype', 'Sync body']],
+		['github', 'Issue dependencies', ['Link', 'Depend']],
+		['gitlab', 'Group epics', ['Kinds', 'Search', 'Create', 'Link', 'Retype', 'Close']],
+		['jira', 'Custom hierarchy', ['Retype']],
+	])('warns %s blueprints that need %s, in %j', async (system, feature, sections) => {
+		const resolved = await unsupported(system, feature, 'This repository has none.')
+		expect(resolved.status).toBe('passed')
+		const warnings = resolved.warnings.filter(({ code }) => code === 'feature-unsupported')
+		for (const section of sections) {
+			expect(warnings.some(({ message }) => message.includes(section) && message.includes(feature))).toBe(true)
+		}
+		expect(warnings).toHaveLength(sections.length)
+	})
+})
+
 describe('project-tracker.intake.interface', () => {
 	const name = 'project-tracker.intake.interface'
 

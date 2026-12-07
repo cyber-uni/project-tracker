@@ -21,9 +21,10 @@ interface:
     - {heading: Depend, holds: "How to add and remove blocked-by links in a batch, and read them back"}
     - {heading: Sync body, holds: "How to rewrite a parent's child list in its body from the native child tree"}
 ---
+
 ## Version
 
-This is the `project-tracker.blueprints` interface, version **1**. It was named `project-tracker.capabilities.interface`, and before that `project-tracker.contract`; both names still load it, with a `reference-renamed` warning. A blueprints reference is named `project-tracker.blueprints.<tracker>.work` and declares the version it follows in its frontmatter as `implements: project-tracker.blueprints@1`. A reference written before the interface declares `contract: 1` instead; project-tracker's own references declare both, so skills older than the interface still read them. A skill reads the version from `implements`, or from `contract` when there is no `implements`, loads a reference with version 1, and stops on any other value or on none, saying which tracker and which version. A change that adds a section or an optional field keeps the number; a change that renames or removes a section, or changes the item ref, raises it.
+This is the `project-tracker.blueprints` interface, version **1**. It was named `project-tracker.capabilities.interface`, and before that `project-tracker.contract`; both names still load it, with a `reference-renamed` warning. A blueprints reference is named `project-tracker.blueprints.<tracker>.work` and declares the version it follows in its frontmatter as `implements: project-tracker.blueprints@1`. A reference written before the interface declares `contract: 1` instead, and a team's override of one may still do so; project-tracker's own references declare `implements` only. A skill reads the version from `implements`, or from `contract` when there is no `implements`, loads a reference with version 1, and stops on any other value or on none, saying which tracker and which version. A change that adds a section or an optional field keeps the number; a change that renames or removes a section, or changes the item ref, raises it.
 
 `reference check project-tracker.blueprints.<tracker>.work` verifies a reference that declares `implements` against this interface: its sections, their order, and that `Tracker` and `Detect` are present and not `**Unsupported.**`.
 
@@ -47,6 +48,8 @@ A blueprints reference has these `##` sections, in this order. Heading text is A
 | `Transfer` | Optional. How to move an item to another repository or project, what happens to its number, URL, and links, and how to re-link it from its parent's body | yes |
 | `Depend` | Optional. How to add and remove blocked-by links for many items from one list, without a shell loop, and read the result back | yes |
 | `Sync body` | Optional. How to rewrite a parent's `Child Issues` list in its body from the native child tree | yes |
+
+A section that relies on a feature of the tracker opens with a `Needs:` line naming the feature sections of the tracker's capability reference (`<tracker>.capabilities`), comma-separated, as their headings read: `Needs: Sub-issues, Issue dependencies`. A repository that marks a needed feature `**Unsupported.**` in its own copy of that reference gets a `feature-unsupported` warning from `reference check`, naming the section and the feature.
 
 A skill confirms with the user before any section marked as writing. The one exception is a create that the skill's own workflow lets run without a confirmation turn because `Ownership` answered `owned`. A skill with no such rule always confirms.
 
