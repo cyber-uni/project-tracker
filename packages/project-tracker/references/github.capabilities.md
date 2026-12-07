@@ -15,7 +15,7 @@ GitHub, reached through `gh` 2.98.0 or later. General behavior is in the [docume
 
 ## Verified
 
-- `gh` 2.98.0: the version `project-tracker.blueprints.github.work` is written against (`--type`, `--parent`, and `--add-sub-issue` arrived in 2.94.0; `--search-type` in 2.98.0).
+- `gh` 2.98.0: the version `project-tracker.blueprints.github` is written against (`--type`, `--parent`, and `--add-sub-issue` arrived in 2.94.0; `--search-type` in 2.98.0).
 
 ## Issue types
 

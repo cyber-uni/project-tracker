@@ -82,26 +82,26 @@ describe('project-tracker.blueprints.interface', () => {
 		const layers = await referenceLayers({ ...base, plugin, platform: process.platform })
 		const entries = checkReferences(layers)
 		expect(entries.filter((entry) => entry.kind === 'implementation').map((entry) => entry.name)).toEqual([
-			'project-tracker.blueprints.github.work',
-			'project-tracker.blueprints.gitlab.work',
-			'project-tracker.blueprints.jira.work',
+			'project-tracker.blueprints.github',
+			'project-tracker.blueprints.gitlab',
+			'project-tracker.blueprints.jira',
 		])
 		expect(entries.filter((entry) => entry.status !== 'passed' || entry.warnings.length > 0)).toEqual([])
 		expect(
 			referenceImplementations('project-tracker.blueprints', layers).implementations.map(({ pin }) => pin),
 		).toEqual([
-			'project-tracker/project-tracker.blueprints.github.work',
-			'project-tracker/project-tracker.blueprints.gitlab.work',
-			'project-tracker/project-tracker.blueprints.jira.work',
+			'project-tracker/project-tracker.blueprints.github',
+			'project-tracker/project-tracker.blueprints.gitlab',
+			'project-tracker/project-tracker.blueprints.jira',
 		])
 	})
 
 	it.each([
 		['project-tracker.contract', name],
 		['project-tracker.capabilities.interface', name],
-		['project-tracker.capabilities.github', 'project-tracker.blueprints.github.work'],
-		['project-tracker.capabilities.gitlab', 'project-tracker.blueprints.gitlab.work'],
-		['project-tracker.capabilities.jira', 'project-tracker.blueprints.jira.work'],
+		['project-tracker.capabilities.github', 'project-tracker.blueprints.github'],
+		['project-tracker.capabilities.gitlab', 'project-tracker.blueprints.gitlab'],
+		['project-tracker.capabilities.jira', 'project-tracker.blueprints.jira'],
 	])('still loads %s as %s, with a reference-renamed warning', async (old, current) => {
 		const resolved = await loadReference(old, { ...base, plugin })
 		const target = await loadReference(current, { ...base, plugin })
@@ -123,7 +123,7 @@ describe('a feature a repository marks Unsupported', () => {
 				`---\ndescription: ${system} in this repository.\nextends: [project-tracker]\n---\n\n## ${feature}\n\n**Unsupported.** ${sentence}\n`,
 			)
 			const layers = await referenceLayers({ ...base, root: repo, plugin, platform: process.platform })
-			const entry = checkReferences(layers).find(({ name }) => name === `project-tracker.blueprints.${system}.work`)
+			const entry = checkReferences(layers).find(({ name }) => name === `project-tracker.blueprints.${system}`)
 			return { status: entry?.status, warnings: entry?.warnings ?? [] }
 		} finally {
 			rmSync(repo, { recursive: true, force: true })

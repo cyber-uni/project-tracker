@@ -22,8 +22,8 @@ It replaces `file-issue` ([ADR 0003](../../design/decisions/0003-split-file-issu
 rename is breaking and ships with a major changeset.
 
 **The skill owns the workflow; a capabilities reference owns the tracker.** The tracker's commands
-live in `project-tracker.blueprints.<tracker>.work`, found by listing that name prefix. This unit ships
-`project-tracker.blueprints.github.work` and `project-tracker.blueprints.gitlab.work`, and loads the one for
+live in `project-tracker.blueprints.<tracker>`, found by listing that name prefix. This unit ships
+`project-tracker.blueprints.github` and `project-tracker.blueprints.gitlab`, and loads the one for
 the `origin` host from its own folder when nothing installed matches; Bitbucket is dropped because its
 native tracker is gone.
 
@@ -57,7 +57,7 @@ suggestion.
 **An issue about a dependency uses the intake its plugin ships.** `issue` first decides whether the
 issue is about the current repository or a dependency (the user names one, or the failure leads into its
 code). For a dependency it lists `project-tracker.intake.<key>` documents (interface:
-`project-tracker.intake.interface`, a keyed set like `project-tracker.blueprints.<tracker>.work`) and loads the one
+`project-tracker.intake.interface`, a keyed set like `project-tracker.blueprints.<tracker>`) and loads the one
 whose `Applies to` names the package. For that one filing the document replaces the routing: its `Tracker`
 pin and destination choose the tracker, its `Before filing` steps run before the summary, its `Criteria` are
 checked before the create, and its `Template` sections are added to the category's template. With no

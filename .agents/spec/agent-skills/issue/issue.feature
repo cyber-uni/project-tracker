@@ -185,7 +185,7 @@ Feature: issue — file one bug, feature, or task on the tracker
   @behavior
   Scenario Outline: stops on a capabilities reference whose contract version it does not know
     Given the origin remote is github.com
-    And the installed project-tracker.blueprints.github.work has <contract_state>
+    And the installed project-tracker.blueprints.github has <contract_state>
     And project-tracker.blueprints.interface declares version 1
     When issue loads the capabilities reference
     Then it names the tracker and says its version is not known
@@ -201,11 +201,11 @@ Feature: issue — file one bug, feature, or task on the tracker
   Scenario: lists the capabilities references and loads the one that matches the host
     Given the origin remote is github.com
     And the project has no project-tracker.routing
-    And exactly one reference named project-tracker.blueprints.github.work is installed
+    And exactly one reference named project-tracker.blueprints.github is installed
     And a fuzzier search hit named project-tracker.contract is also returned
     And a prefix search hit named project-tracker.blueprints.interface is also returned
     When issue resolves the tracker
-    Then it loads project-tracker.blueprints.github.work
+    Then it loads project-tracker.blueprints.github
     And it does not load project-tracker.contract
     And it does not take project-tracker.blueprints.interface as a tracker
 
@@ -215,7 +215,7 @@ Feature: issue — file one bug, feature, or task on the tracker
     And the project has no .agents/references/project-tracker.routing.md file
     And the reference command exits with an error
     When issue resolves the tracker
-    Then it reads references/project-tracker.blueprints.github.work.default.md in its own folder
+    Then it reads references/project-tracker.blueprints.github.default.md in its own folder
 
   @behavior
   Scenario Outline: reads the bundled GitHub reference when the reference search finds no match
@@ -223,7 +223,7 @@ Feature: issue — file one bug, feature, or task on the tracker
     And the project has no project-tracker.routing
     And the reference search runs without error and returns <search_result>
     When issue resolves the tracker
-    Then it reads references/project-tracker.blueprints.github.work.default.md in its own folder
+    Then it reads references/project-tracker.blueprints.github.default.md in its own folder
     And it loads no reference from the search result
 
     Examples:
@@ -264,7 +264,7 @@ Feature: issue — file one bug, feature, or task on the tracker
     And no GitLab capabilities reference is installed
     And the project has the label bug
     When the user confirms a bug
-    Then issue reads references/project-tracker.blueprints.gitlab.work.default.md in its own folder
+    Then issue reads references/project-tracker.blueprints.gitlab.default.md in its own folder
     And it creates the issue through glab api with the label bug
 
   # ── Use case 5 — file to the routed tracker ──
@@ -378,7 +378,7 @@ Feature: issue — file one bug, feature, or task on the tracker
   @behavior
   Scenario: asks which capabilities reference to use when two match
     Given the origin remote is github.com
-    And two plugins each ship project-tracker.blueprints.github.work
+    And two plugins each ship project-tracker.blueprints.github
     When issue resolves the tracker
     Then it lists both qualified names and asks which to use
     And it loads neither before the user answers

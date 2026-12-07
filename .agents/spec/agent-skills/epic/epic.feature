@@ -55,7 +55,7 @@ Feature: epic — plan an epic and its children, and move work into the epic lev
 
   @behavior
   Scenario: stops when the epic level has no route
-    Given the project has the route "issue, any, repobuddy/project-tracker.blueprints.github.work" and no other
+    Given the project has the route "issue, any, repobuddy/project-tracker.blueprints.github" and no other
     When epic resolves the tracker for an epic of category feature
     Then it names epic and feature as the unrouted pair
     And it suggests project-tracker change

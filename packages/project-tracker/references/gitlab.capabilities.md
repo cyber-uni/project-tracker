@@ -15,7 +15,7 @@ GitLab, reached through `glab`, logged in to the host. General behavior is in th
 
 ## Verified
 
-- None: no command in `project-tracker.blueprints.gitlab.work` has run against a GitLab instance yet; it follows GitLab's documentation.
+- None: no command in `project-tracker.blueprints.gitlab` has run against a GitLab instance yet; it follows GitLab's documentation.
 
 ## Group epics
 

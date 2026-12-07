@@ -27,7 +27,7 @@ everything, so specific rows go first and a catch-all last. `Moves` has the colu
 `To` tracker, `moved` (close the source as moved) or `mirror` (keep it open). A pair with no row
 means `moved`, except that a move from a private tracker to a public one is never allowed, with a row
 or without: a level skill that meets that pair stops. Every `Tracker`, `From`, and `To` cell holds a
-pin. Each tracker is **pinned** as `<plugin>/project-tracker.blueprints.<tracker>.work`,
+pin. Each tracker is **pinned** as `<plugin>/project-tracker.blueprints.<tracker>`,
 so two plugins that ship the same tracker never get mixed up. A tracker that only the project itself
 defines has no plugin and is pinned by its bare name. The table formats are in
 `project-tracker.blueprints.interface`, which `issue` reads as well; the skill ships its own copy of that file as

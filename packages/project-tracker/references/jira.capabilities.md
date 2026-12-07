@@ -15,7 +15,7 @@ Jira Cloud, reached through `curl` and `jq`, and `JIRA_EMAIL` and `JIRA_API_TOKE
 
 ## Verified
 
-- None: no command in `project-tracker.blueprints.jira.work` has run against a Jira site yet; it follows Atlassian's documentation.
+- None: no command in `project-tracker.blueprints.jira` has run against a Jira site yet; it follows Atlassian's documentation.
 
 ## Hierarchy levels
 

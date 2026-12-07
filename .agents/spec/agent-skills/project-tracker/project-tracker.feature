@@ -28,7 +28,7 @@ Feature: project-tracker — set up, show, change, and check which tracker holds
   @behavior
   Scenario: lists installed capabilities by prefix and drops the fuzzier matches
     Given no project-tracker.routing exists
-    And the reference search for project-tracker.blueprints returns project-tracker.blueprints.github.work with match prefix
+    And the reference search for project-tracker.blueprints returns project-tracker.blueprints.github with match prefix
     And it also returns project-tracker.blueprints.interface with match prefix
     And it also returns project-tracker.contract with match description
     When project-tracker sets up the routing
@@ -39,7 +39,7 @@ Feature: project-tracker — set up, show, change, and check which tracker holds
   Scenario: leaves out a capabilities reference whose contract version it does not know
     Given no project-tracker.routing exists
     And project-tracker.blueprints.interface declares version 1
-    And the installed project-tracker.blueprints.github.work declares contract: 1
+    And the installed project-tracker.blueprints.github declares contract: 1
     And the installed project-tracker.blueprints.gamma declares implements: project-tracker.blueprints@1 and no contract
     And the installed project-tracker.blueprints.beta declares contract: 2
     And the installed project-tracker.blueprints.epsilon has neither implements nor contract in its frontmatter
@@ -51,7 +51,7 @@ Feature: project-tracker — set up, show, change, and check which tracker holds
   Scenario: writes no routing when the host's tracker is the only signal
     Given no project-tracker.routing exists
     And the origin remote is github.com
-    And the search returns only repobuddy/project-tracker.blueprints.github.work with match prefix, declaring contract: 1
+    And the search returns only repobuddy/project-tracker.blueprints.github with match prefix, declaring contract: 1
     And AGENTS.md names no tracker
     When project-tracker sets up the routing
     Then it says GitHub is already used by default
@@ -62,10 +62,10 @@ Feature: project-tracker — set up, show, change, and check which tracker holds
   Scenario: writes a routing when work is split between the host's tracker and another
     Given no project-tracker.routing exists
     And the origin remote is github.com
-    And the search returns repobuddy/project-tracker.blueprints.github.work and prov-a/project-tracker.blueprints.alpha, both with match prefix and contract: 1
+    And the search returns repobuddy/project-tracker.blueprints.github and prov-a/project-tracker.blueprints.alpha, both with match prefix and contract: 1
     When the user routes epics to alpha and everything else to github and confirms the summary
     Then project-tracker.routing exists in the project's .agents/references folder
-    And its Routes table has a row sending epics to prov-a/project-tracker.blueprints.alpha above a catch-all to repobuddy/project-tracker.blueprints.github.work
+    And its Routes table has a row sending epics to prov-a/project-tracker.blueprints.alpha above a catch-all to repobuddy/project-tracker.blueprints.github
 
   @behavior
   Scenario: says no capabilities are installed and writes nothing

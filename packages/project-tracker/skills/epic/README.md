@@ -23,7 +23,7 @@ Plans an epic, judges the plan against named criteria before anything is filed, 
 - **Demote** shows the initiative's metric and warns that an epic drops it, then asks about each child epic: keep it attached or detach it.
 - **Moves.** When the routing from [`project-tracker`](../project-tracker/README.md) puts epics on another tracker, it creates the epic there, links the two, and closes the source as moved or keeps it open as a mirror, as the routing says.
 
-The planning criteria (`project-tracker.criteria.epic`), what a person and an agent can do (`project-tracker.executors`), and how research runs (`research.method`, which uses `research-workbench`'s `deep-research` by default) are references your team can override. How a level change happens on each tracker (in place or a new item, what the children do, the limits) comes from the tracker's `project-tracker.blueprints.<tracker>.work` reference, which your team can override.
+The planning criteria (`project-tracker.criteria.epic`), what a person and an agent can do (`project-tracker.executors`), and how research runs (`research.method`, which uses `research-workbench`'s `deep-research` by default) are references your team can override. How a level change happens on each tracker (in place or a new item, what the children do, the limits) comes from the tracker's `project-tracker.blueprints.<tracker>` reference, which your team can override.
 
 ## Safety
 
