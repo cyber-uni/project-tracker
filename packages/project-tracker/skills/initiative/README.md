@@ -14,7 +14,7 @@ Sets up an initiative on your tracker: a goal, one metric with a baseline and a 
 - **Create** asks for the goal, then the metric: the measure, today's value, the target, and where it is read. It asks for the time horizon and the owners, then the epics as shells, in your priority order. It asks whether finishing every epic reaches the target. It searches for duplicates and files the initiative and its shells after you confirm the whole plan.
 - **Promote** creates the initiative as a new parent and attaches the epic as its first shell. The epic keeps its URL, its body, and its child issues.
 
-How each tracker holds an initiative and attaches an epic comes from the tracker's `project-tracker.capabilities.<tracker>` reference, which your team can override. On GitHub an initiative is an issue labelled `initiative` with its epics as sub-issues. GitLab holds an initiative on Ultimate only, and the Asana capabilities hold none, so the skill stops there.
+How each tracker holds an initiative and attaches an epic comes from the tracker's `project-tracker.blueprints.<tracker>.work` reference, which your team can override. On GitHub an initiative is an issue labelled `initiative` with its epics as sub-issues. GitLab holds an initiative on Ultimate only, and the Asana capabilities hold none, so the skill stops there.
 
 ## Safety
 

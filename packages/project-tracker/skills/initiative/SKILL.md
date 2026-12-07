@@ -26,7 +26,7 @@ Each `reference <subcommand> ...` here is the `reference` command of `cyber-agen
 
 Each reference below loads through the `reference` skill, so a project's own override applies:
 
-- Before any mode: Load `project-tracker.levels` (the level checks), `project-tracker.capabilities.interface` (what a capabilities reference holds, and the routing's format), and `project-tracker.template.initiative` (the initiative's body) with the `reference` skill of `cyber-agentkit`.
+- Before any mode: Load `project-tracker.levels` (the level checks), `project-tracker.blueprints.interface` (what a blueprints reference holds, and the routing's format), and `project-tracker.template.initiative` (the initiative's body) with the `reference` skill of `cyber-agentkit`.
 - For each shell: Load `project-tracker.template.epic` with the `reference` skill of `cyber-agentkit`.
 
 When the command cannot run, the `reference` skill reads each name's `references/<name>.default.md` in this skill's folder instead; say which names have none.
@@ -37,9 +37,9 @@ Keep every section of a template, in order; write `None` under one you have noth
 
 ## Guards
 
-These hold on every tracker and cannot be changed by a capabilities reference or a team override:
+These hold on every tracker and cannot be changed by a blueprints reference or a team override:
 
-- **Confirm before any write.** Show everything that will be created or linked, and wait for a yes. A capabilities section marked as writing in `project-tracker.capabilities.interface` never runs before it.
+- **Confirm before any write.** Show everything that will be created or linked, and wait for a yes. A blueprints section marked as writing in `project-tracker.blueprints.interface` never runs before it.
 - **No metric, no initiative.** An initiative has one measure with a target. Never guess a baseline or a target: an unknown baseline is written as `unmeasured`, and measuring it becomes the first shell.
 - **A shell stays a shell.** Never propose, ask for, or file a shell's child issues here. A promoted epic keeps its body, its children, and its URL.
 - **List every epic the change touches**, by title and URL, with what happens to each.
@@ -49,14 +49,14 @@ These hold on every tracker and cannot be changed by a capabilities reference or
 
 ## Trackers
 
-A tracker's operations live in a capabilities reference named `project-tracker.capabilities.<tracker>`. This skill owns the workflow; the reference owns the commands. Resolve a tracker for a level and a category: the initiative at level initiative, each shell at level epic with its own category, and a Promote source at level epic with its category. Know the category first: a routing chooses by it. A source item given by URL is on the tracker whose `Url` section parses it; when that is not the tracker its route names, say so and stop.
+A tracker's operations live in a blueprints reference named `project-tracker.blueprints.<tracker>.work`. This skill owns the workflow; the reference owns the commands. Resolve a tracker for a level and a category: the initiative at level initiative, each shell at level epic with its own category, and a Promote source at level epic with its category. Know the category first: a routing chooses by it. A source item given by URL is on the tracker whose `Url` section parses it; when that is not the tracker its route names, say so and stop.
 
 1. Look for a routing: `reference load project-tracker.routing --format json`. Status `missing` means no routing: go to step 3. When the command cannot run, read `.agents/references/project-tracker.routing.md` directly: absent means no routing (go to step 3); present means its pins cannot be resolved, so name the first matching pin, say the `reference` command cannot run, suggest `project-tracker` check once it can, and stop.
 2. With a routing, take the first `Routes` row that matches the level and the category. No row matches: name the pair, suggest `project-tracker` change, and stop. Run `reference load <pin> --format json --metadata` on its pin. Its status is `missing` or `ambiguous` (the bare name is held by more than one plugin): name the pin and the problem, suggest `project-tracker` check, and stop. When the command cannot run, name the pin, say so, suggest `project-tracker` check once it can, and stop. Otherwise load that reference and go to step 6.
 3. Read the host of `git remote get-url origin`.
-4. List what is installed: `reference search project-tracker.capabilities`. Keep only hits whose `match` is `prefix`, which may carry a `<plugin>/` qualifier; drop the interface itself, `project-tracker.capabilities.interface`, and fuzzier ones. When the command cannot run, go to step 5.
-5. Load the one whose `Detect` section matches the repository. Two matches, or a name ambiguous between plugins: report both qualified names, ask which, and load neither until answered. When the command cannot run, or nothing is left, use the tracker this skill bundles for the host: Load `project-tracker.capabilities.github` or `project-tracker.capabilities.gitlab` with the `reference` skill of `cyber-agentkit`: the first for `github.com`, the second for `gitlab.com` or a host `glab auth status --hostname <host>` accepts. Otherwise say that no tracker is set up for this repository, suggest `project-tracker` set-up to route its work, and stop.
-6. Read the version in the `metadata` of `reference load <name> --format json --metadata`, or in the frontmatter of a bundled reference: `implements` (`project-tracker.capabilities@<version>`), or `contract` when there is no `implements`. When the command cannot run, read the frontmatter of the bundled reference step 5 loaded. Missing, or not a version `project-tracker.capabilities.interface` declares: name the tracker and the version, and stop.
+4. List what is installed: `reference search project-tracker.blueprints`. Keep only hits whose `match` is `prefix`, which may carry a `<plugin>/` qualifier; drop the interface itself, `project-tracker.blueprints.interface`, and fuzzier ones. When the command cannot run, go to step 5.
+5. Load the one whose `Detect` section matches the repository. Two matches, or a name ambiguous between plugins: report both qualified names, ask which, and load neither until answered. When the command cannot run, or nothing is left, use the tracker this skill bundles for the host: Load `project-tracker.blueprints.github.work` or `project-tracker.blueprints.gitlab.work` with the `reference` skill of `cyber-agentkit`: the first for `github.com`, the second for `gitlab.com` or a host `glab auth status --hostname <host>` accepts. Otherwise say that no tracker is set up for this repository, suggest `project-tracker` set-up to route its work, and stop.
+6. Read the version in the `metadata` of `reference load <name> --format json --metadata`, or in the frontmatter of a bundled reference: `implements` (`project-tracker.blueprints@<version>`), or `contract` when there is no `implements`. When the command cannot run, read the frontmatter of the bundled reference step 5 loaded. Missing, or not a version `project-tracker.blueprints.interface` declares: name the tracker and the version, and stop.
 7. Run its `Detect` checks; when a tool is missing, old, or logged out, say what to install, upgrade, or run, and stop.
 8. Check that the tracker holds the level (`Levels held` in its `Tracker` section). When it does not, say so and stop; do not file the initiative as an epic or a plain issue.
 
@@ -108,7 +108,7 @@ Promote never closes the epic, whatever the tracker. Where the `Retype` row for 
 
 - [ ] The description in the frontmatter is at most 120 characters, and `name` equals the directory name
 - [ ] The request was checked for a security vulnerability before any mode ran
-- [ ] The level checks, the contract, and both templates were loaded, and each capabilities reference's `contract:` was checked
+- [ ] The level checks, the contract, and both templates were loaded, and each blueprints reference's `contract:` was checked
 - [ ] With a routing, every tracker came from a route, and a missing or ambiguous pin or an unmatched route stopped the skill before any search
 - [ ] The goal and the metric (measure, baseline or `unmeasured`, target) were settled before any epic was named, and no number was guessed
 - [ ] No shell was broken down, and a promoted epic kept its URL, body, and children

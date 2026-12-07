@@ -32,7 +32,7 @@ Run `/epic`, or ask in plain words. It has six modes: create, revise, review, ha
 
 The planning criteria (`project-tracker.criteria.epic`), what a person and an agent can do on the tracker (`project-tracker.executors`), and how research runs (`research.method`, `research-workbench`'s `deep-research` by default) are references your team can override. On GitHub, the skill's `epic-plan.mjs` script reads the blocked-by graph, batches blocker changes, syncs the child list, and checks a filed epic.
 
-How each tracker changes a level comes from the `Retype` section of its `project-tracker.capabilities.<tracker>` reference, which your team can override in `.agents/references/`.
+How each tracker changes a level comes from the `Retype` section of its `project-tracker.blueprints.<tracker>.work` reference, which your team can override in `.agents/references/`.
 
 ## Asks before acting
 

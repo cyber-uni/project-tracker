@@ -185,8 +185,8 @@ Feature: issue — file one bug, feature, or task on the tracker
   @behavior
   Scenario Outline: stops on a capabilities reference whose contract version it does not know
     Given the origin remote is github.com
-    And the installed project-tracker.capabilities.github has <contract_state>
-    And project-tracker.capabilities.interface declares version 1
+    And the installed project-tracker.blueprints.github.work has <contract_state>
+    And project-tracker.blueprints.interface declares version 1
     When issue loads the capabilities reference
     Then it names the tracker and says its version is not known
     And it runs no duplicate search and no create command
@@ -195,19 +195,19 @@ Feature: issue — file one bug, feature, or task on the tracker
       | contract_state                                       |
       | contract: 2 in frontmatter                           |
       | no contract in frontmatter                           |
-      | implements: project-tracker.capabilities@2, no contract |
+      | implements: project-tracker.blueprints@2, no contract |
 
   @behavior
   Scenario: lists the capabilities references and loads the one that matches the host
     Given the origin remote is github.com
     And the project has no project-tracker.routing
-    And exactly one reference named project-tracker.capabilities.github is installed
+    And exactly one reference named project-tracker.blueprints.github.work is installed
     And a fuzzier search hit named project-tracker.contract is also returned
-    And a prefix search hit named project-tracker.capabilities.interface is also returned
+    And a prefix search hit named project-tracker.blueprints.interface is also returned
     When issue resolves the tracker
-    Then it loads project-tracker.capabilities.github
+    Then it loads project-tracker.blueprints.github.work
     And it does not load project-tracker.contract
-    And it does not take project-tracker.capabilities.interface as a tracker
+    And it does not take project-tracker.blueprints.interface as a tracker
 
   @behavior
   Scenario: reads the bundled GitHub reference when the reference command cannot run
@@ -215,7 +215,7 @@ Feature: issue — file one bug, feature, or task on the tracker
     And the project has no .agents/references/project-tracker.routing.md file
     And the reference command exits with an error
     When issue resolves the tracker
-    Then it reads references/project-tracker.capabilities.github.default.md in its own folder
+    Then it reads references/project-tracker.blueprints.github.work.default.md in its own folder
 
   @behavior
   Scenario Outline: reads the bundled GitHub reference when the reference search finds no match
@@ -223,14 +223,14 @@ Feature: issue — file one bug, feature, or task on the tracker
     And the project has no project-tracker.routing
     And the reference search runs without error and returns <search_result>
     When issue resolves the tracker
-    Then it reads references/project-tracker.capabilities.github.default.md in its own folder
+    Then it reads references/project-tracker.blueprints.github.work.default.md in its own folder
     And it loads no reference from the search result
 
     Examples:
       | search_result                                                  |
       | no names                                                       |
       | only project-tracker.contract, a fuzzier match                 |
-      | only project-tracker.capabilities.interface, the interface     |
+      | only project-tracker.blueprints.interface, the interface     |
 
   @behavior
   Scenario: writes a bug body with steps, expected, and actual behavior
@@ -264,7 +264,7 @@ Feature: issue — file one bug, feature, or task on the tracker
     And no GitLab capabilities reference is installed
     And the project has the label bug
     When the user confirms a bug
-    Then issue reads references/project-tracker.capabilities.gitlab.default.md in its own folder
+    Then issue reads references/project-tracker.blueprints.gitlab.work.default.md in its own folder
     And it creates the issue through glab api with the label bug
 
   # ── Use case 5 — file to the routed tracker ──
@@ -272,40 +272,40 @@ Feature: issue — file one bug, feature, or task on the tracker
   @behavior
   Scenario: files to the routed tracker instead of the origin host's
     Given the origin remote is github.com
-    And the project has a project-tracker.routing with the route "issue, bug, prov-b/project-tracker.capabilities.beta"
-    And prov-b ships a project-tracker.capabilities.beta that declares contract: 1 and whose Create section runs "beta-cli add"
+    And the project has a project-tracker.routing with the route "issue, bug, prov-b/project-tracker.blueprints.beta"
+    And prov-b ships a project-tracker.blueprints.beta that declares contract: 1 and whose Create section runs "beta-cli add"
     When the user confirms a bug
-    Then issue loads prov-b/project-tracker.capabilities.beta
+    Then issue loads prov-b/project-tracker.blueprints.beta
     And it runs "beta-cli add" to create the item
     And it runs no gh issue create command
 
   @behavior
   Scenario: asks for the category before choosing a route
-    Given the project has a project-tracker.routing with the routes "issue, bug, prov-b/project-tracker.capabilities.beta" and "any, any, prov-a/project-tracker.capabilities.alpha", in that order
+    Given the project has a project-tracker.routing with the routes "issue, bug, prov-b/project-tracker.blueprints.beta" and "any, any, prov-a/project-tracker.blueprints.alpha", in that order
     And the user says "file this" and gives no word that says bug, feature, or task
     When issue starts
     Then it asks which category the item is before it loads any capabilities reference
-    And after the user answers bug it loads prov-b/project-tracker.capabilities.beta
+    And after the user answers bug it loads prov-b/project-tracker.blueprints.beta
 
   @behavior
   Scenario: takes the first matching route over a later catch-all
     Given the origin remote is gitlab.com
-    And the project has a project-tracker.routing with the routes "issue, bug, prov-b/project-tracker.capabilities.beta" and "any, any, prov-a/project-tracker.capabilities.alpha", in that order
+    And the project has a project-tracker.routing with the routes "issue, bug, prov-b/project-tracker.blueprints.beta" and "any, any, prov-a/project-tracker.blueprints.alpha", in that order
     When the user confirms a bug
-    Then issue loads prov-b/project-tracker.capabilities.beta
-    And it does not load prov-a/project-tracker.capabilities.alpha
+    Then issue loads prov-b/project-tracker.blueprints.beta
+    And it does not load prov-a/project-tracker.blueprints.alpha
 
   @behavior
   Scenario: falls through to the catch-all when no earlier row matches
     Given the origin remote is gitlab.com
-    And the project has a project-tracker.routing with the routes "issue, bug, prov-b/project-tracker.capabilities.beta" and "any, any, prov-a/project-tracker.capabilities.alpha", in that order
+    And the project has a project-tracker.routing with the routes "issue, bug, prov-b/project-tracker.blueprints.beta" and "any, any, prov-a/project-tracker.blueprints.alpha", in that order
     When the user confirms a feature
-    Then issue loads prov-a/project-tracker.capabilities.alpha
-    And it does not load prov-b/project-tracker.capabilities.beta
+    Then issue loads prov-a/project-tracker.blueprints.alpha
+    And it does not load prov-b/project-tracker.blueprints.beta
 
   @behavior
   Scenario: stops when no route matches the category
-    Given the project has a project-tracker.routing with only the route "issue, bug, prov-a/project-tracker.capabilities.alpha"
+    Given the project has a project-tracker.routing with only the route "issue, bug, prov-a/project-tracker.blueprints.alpha"
     When the user asks to file a feature
     Then issue says no route matches issue with category feature
     And it suggests running project-tracker change
@@ -322,15 +322,15 @@ Feature: issue — file one bug, feature, or task on the tracker
 
     Examples:
       | pin                                         | error                                   | problem                              |
-      | prov-gone/project-tracker.capabilities.alpha | status missing, code reference-missing  | resolves to no reference             |
-      | project-tracker.capabilities.alpha           | status ambiguous, code reference-ambiguous | is held by more than one plugin      |
+      | prov-gone/project-tracker.blueprints.alpha | status missing, code reference-missing  | resolves to no reference             |
+      | project-tracker.blueprints.alpha           | status ambiguous, code reference-ambiguous | is held by more than one plugin      |
 
   @behavior
   Scenario: stops when a routing exists and the reference command cannot run
-    Given the project has the file .agents/references/project-tracker.routing.md with the route "any, any, prov-a/project-tracker.capabilities.alpha"
+    Given the project has the file .agents/references/project-tracker.routing.md with the route "any, any, prov-a/project-tracker.blueprints.alpha"
     And the reference command exits with an error
     When the user asks to file a bug
-    Then issue names the pin prov-a/project-tracker.capabilities.alpha and says the reference command cannot run
+    Then issue names the pin prov-a/project-tracker.blueprints.alpha and says the reference command cannot run
     And it runs no search and no create command
 
   @behavior
@@ -343,7 +343,7 @@ Feature: issue — file one bug, feature, or task on the tracker
 
   @behavior
   Scenario: adds no suggestion to the report when a routing chose the tracker
-    Given the project has a project-tracker.routing with the route "any, any, prov-a/project-tracker.capabilities.alpha"
+    Given the project has a project-tracker.routing with the route "any, any, prov-a/project-tracker.blueprints.alpha"
     When issue creates a confirmed issue and reports its URL
     Then the report does not mention project-tracker
 
@@ -378,7 +378,7 @@ Feature: issue — file one bug, feature, or task on the tracker
   @behavior
   Scenario: asks which capabilities reference to use when two match
     Given the origin remote is github.com
-    And two plugins each ship project-tracker.capabilities.github
+    And two plugins each ship project-tracker.blueprints.github.work
     When issue resolves the tracker
     Then it lists both qualified names and asks which to use
     And it loads neither before the user answers

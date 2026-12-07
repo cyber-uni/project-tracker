@@ -14,7 +14,7 @@ eval:
 
 The subject is `packages/project-tracker/skills/issue/SKILL.md` together with its `references/` copies: the
 GitHub capabilities reference (the commands the judge follows), `project-tracker.levels`,
-`project-tracker.capabilities.interface`, and the three body templates.
+`project-tracker.blueprints.interface`, and the three body templates.
 
 **All three layers carry signal.** Trigger: the skill sits beside `to-question`, which shares its
 vocabulary ("ticket", "issue"), and an epic-planning skill. Behavior: duplicate search, confirmation,

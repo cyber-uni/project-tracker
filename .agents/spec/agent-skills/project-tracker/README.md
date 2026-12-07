@@ -27,15 +27,15 @@ everything, so specific rows go first and a catch-all last. `Moves` has the colu
 `To` tracker, `moved` (close the source as moved) or `mirror` (keep it open). A pair with no row
 means `moved`, except that a move from a private tracker to a public one is never allowed, with a row
 or without: a level skill that meets that pair stops. Every `Tracker`, `From`, and `To` cell holds a
-pin. Each tracker is **pinned** as `<plugin>/project-tracker.capabilities.<tracker>`,
+pin. Each tracker is **pinned** as `<plugin>/project-tracker.blueprints.<tracker>.work`,
 so two plugins that ship the same tracker never get mixed up. A tracker that only the project itself
 defines has no plugin and is pinned by its bare name. The table formats are in
-`project-tracker.capabilities.interface`, which `issue` reads as well; the skill ships its own copy of that file as
-its default, `references/project-tracker.capabilities.interface.default.md`, written from the canonical one by
+`project-tracker.blueprints.interface`, which `issue` reads as well; the skill ships its own copy of that file as
+its default, `references/project-tracker.blueprints.interface.default.md`, written from the canonical one by
 cyber-agentkit's `reference defaults`.
 
 **Trackers are discovered, not named.** The skill lists the installed capabilities with
-`reference search project-tracker.capabilities` and keeps only hits whose `match` is `prefix`; the
+`reference search project-tracker.blueprints` and keeps only hits whose `match` is `prefix`; the
 search also returns fuzzier hits (the contract, and the routing itself once it exists) that must be dropped. A new tracker
 appears the moment its package is installed, with no change here.
 
@@ -64,7 +64,7 @@ tracker supplies to the level skills.
 Run against `cyber-agentkit` with a scratch project and three fake provider packages
 (2026-10-11):
 
-- `reference search project-tracker.capabilities` returns a tracker one plugin ships by its bare
+- `reference search project-tracker.blueprints` returns a tracker one plugin ships by its bare
   name, a tracker two plugins ship once per plugin with the `<plugin>/` prefix, and the routing
   itself with `match: body`.
 - `reference load <name>` on a bare name two plugins hold exits 0 with status `ambiguous`
@@ -132,7 +132,7 @@ graph TD
     C -->|Set up| D{Does a routing exist?}
     C -->|Show, Change, Check| E{Does a routing exist?}
     D -->|Yes| D2[Show it and offer Change<br/>write nothing]
-    D -->|No| F[Search project-tracker.capabilities<br/>keep match: prefix only]
+    D -->|No| F[Search project-tracker.blueprints<br/>keep match: prefix only]
     F --> G{Contract version known<br/>for each reference?}
     G -->|No| G2[Leave that reference out<br/>and say why]
     G -->|Yes| H{Any reference left?}

@@ -13,9 +13,9 @@ eval:
 # epic — measurement policy
 
 The subject is `packages/project-tracker/skills/epic/SKILL.md` together with its `references/` copies: the GitHub
-capabilities reference (whose `Retype` the judge follows), `project-tracker.capabilities.interface`,
+capabilities reference (whose `Retype` the judge follows), `project-tracker.blueprints.interface`,
 `project-tracker.levels`, and the epic and initiative templates. The Asana scenarios assume
-`project-tracker.capabilities.asana` from `cyber-asana` as published; the fixture supplies it.
+`project-tracker.blueprints.asana` from `cyber-asana` as published; the fixture supplies it.
 
 **Trigger and behavior carry signal; quality does not yet.** Trigger: the skill sits beside `issue` and
 `project-tracker`, which share "issue", "epic", and "tracker". Behavior: asking before naming children,
