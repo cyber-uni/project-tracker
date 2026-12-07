@@ -31,7 +31,7 @@ Each `reference <subcommand> ...` here is the `reference` command of `cyber-agen
 Each reference below loads through the `reference` skill, so a project's own override applies:
 
 - Before any mode: Load `project-tracker.levels` (the level checks), `project-tracker.capabilities.interface` (what a capabilities reference holds, and the routing's format), and `project-tracker.template.epic` (the epic's body) with the `reference` skill of `cyber-agentkit`.
-- For Create, Revise, Review, Handoff, and Promote: Load `project-tracker.criteria.epic` (the planning criteria, EP1 to EP14) and `project-tracker.executors` (what a person and an agent can do on this tracker, and which steps are irreversible) with the `reference` skill of `cyber-agentkit`.
+- For Create, Revise, Review, Handoff, and Promote: Load `project-tracker.criteria.epic` (the planning criteria, EP1 to EP17, each with its tier) and `project-tracker.executors` (what a person and an agent can do on this tracker, and which steps are irreversible) with the `reference` skill of `cyber-agentkit`.
 - For Create and Revise: Load `research.method` (how the research step runs, and where its artifact lives) with the `reference` skill of `cyber-agentkit`.
 - For Handoff: Load `delegation.contract` (how the run order's brief is written, and how a report is checked) with the `reference` skill of `cyber-agentkit`.
 - For Demote: Load `project-tracker.template.initiative` with the `reference` skill of `cyber-agentkit`, to find the initiative's `Metric`.
@@ -41,7 +41,7 @@ When the command cannot run, the `reference` skill reads each name's `references
 
 When a load warns `reference-legacy-format` or `reference-renamed`, a file is in a cyber-agentkit 1 form or under an old name: run `reference migrate` with the `reference` skill in the `cyber-agentkit` plugin, show the user its plan, and run it again with `--write` only on their yes. Then go on with the reference as loaded. When the command cannot run, migrate nothing, tell the user, and go on.
 
-Keep every section of the epic template, in order. Write `None` under a section you have nothing for, or one EP12 says the epic does not need. A section a team adds or rewords is part of the template. Give every list item the ID the template shows (`K1`, `S1`, `N1`, `Q1`, `R1`, `D1`, `F1`). An ID is never reused: a removed item retires its ID, and a new item takes the next number.
+Keep every section of the epic template, in order. Write `None` under a section you have nothing for, or one EP12 says the epic does not need. A section a team adds or rewords is part of the template. List-item IDs (`K1`, `S1`, `N1`, `Q1`, `R1`, `D1`, `F1`) are optional. Where the plan uses them, an ID is never reused: a removed item retires its ID, and a new item takes the next number.
 
 ## Guards
 
