@@ -50,7 +50,7 @@ describe('each skill default', () => {
 // the closing `---`. The copies drop `extends: [default]`, so only the bodies are compared.
 const body = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^\n+/, '')
 
-describe('each skill default', () => {
+describe('each skill default, against its canonical reference', () => {
 	it.each(defaults)('%s: %s matches the canonical reference body', (skill, name) => {
 		const copy = readFileSync(join(skillsDir, skill, 'references', `${name}.default.md`), 'utf8')
 		const canonical = readFileSync(join(pluginRoot, 'references', `${name}.md`), 'utf8')
