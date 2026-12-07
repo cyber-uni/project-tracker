@@ -1,0 +1,69 @@
+.agents/spec/agent-skills/work-references/README.md
+  s_8953973230d0ef::t_39322194e28e18 49,51
+.changeset/blueprints-rename.md
+  s_8953973230d0ef::t_e8c4f13e86dae8 6-7
+packages/project-tracker/references/github.capabilities.md
+  s_8953973230d0ef::t_30c7b035ba5e89 19-44
+packages/project-tracker/references/gitlab.capabilities.md
+  s_8953973230d0ef::t_e3774f988f27c0 19-40
+packages/project-tracker/references/jira.capabilities.md
+  s_8953973230d0ef::t_f5085fddbc69d6 19-32
+packages/project-tracker/references/project-tracker.blueprints.github.work.md
+  s_8953973230d0ef::t_062f15dcf1f50f 25-26,54-55,70-71,79-80,117-118,132-133,145-146,160-161
+packages/project-tracker/references/project-tracker.blueprints.gitlab.work.md
+  s_8953973230d0ef::t_55b86612f993cb 29-30,56-57,76-77,111-112,143-144,163-164
+packages/project-tracker/references/project-tracker.blueprints.interface.md
+  s_8953973230d0ef::t_f8054684646e02 27,52-53
+packages/project-tracker/references/project-tracker.blueprints.jira.work.md
+  s_8953973230d0ef::t_c2e0005259269f 48-49,80-81,100-101,130-131
+packages/project-tracker/skills/epic/references/github.capabilities.default.md
+  s_8953973230d0ef::t_261c6573688006 18-43
+packages/project-tracker/skills/epic/references/gitlab.capabilities.default.md
+  s_8953973230d0ef::t_c34cc4a636d1c0 18-39
+packages/project-tracker/skills/epic/references/project-tracker.blueprints.github.work.default.md
+  s_8953973230d0ef::t_8f3c169333e36c 23-24,52-53,68-69,77-78,115-116,130-131,143-144,158-159
+packages/project-tracker/skills/epic/references/project-tracker.blueprints.gitlab.work.default.md
+  s_8953973230d0ef::t_2c6cdff91cb8b4 27-28,54-55,74-75,109-110,141-142,161-162
+packages/project-tracker/skills/epic/references/project-tracker.blueprints.interface.default.md
+  s_8953973230d0ef::t_89dd2ca8bfebfb 24,27,52-53
+packages/project-tracker/skills/initiative/references/github.capabilities.default.md
+  s_8953973230d0ef::t_4b91a09e32f98f 18-43
+packages/project-tracker/skills/initiative/references/gitlab.capabilities.default.md
+  s_8953973230d0ef::t_047f15203a75a3 18-39
+packages/project-tracker/skills/initiative/references/project-tracker.blueprints.github.work.default.md
+  s_8953973230d0ef::t_90064b761bd205 23-24,52-53,68-69,77-78,115-116,130-131,143-144,158-159
+packages/project-tracker/skills/initiative/references/project-tracker.blueprints.gitlab.work.default.md
+  s_8953973230d0ef::t_b159046cd91871 27-28,54-55,74-75,109-110,141-142,161-162
+packages/project-tracker/skills/initiative/references/project-tracker.blueprints.interface.default.md
+  s_8953973230d0ef::t_e7cbd06f1ba2d4 24,27,52-53
+packages/project-tracker/skills/issue/references/github.capabilities.default.md
+  s_8953973230d0ef::t_affe47c49de1bf 18-43
+packages/project-tracker/skills/issue/references/gitlab.capabilities.default.md
+  s_8953973230d0ef::t_b48e13af6b766a 18-39
+packages/project-tracker/skills/issue/references/project-tracker.blueprints.github.work.default.md
+  s_8953973230d0ef::t_7c2dea8a821e10 23-24,52-53,68-69,77-78,115-116,130-131,143-144,158-159
+packages/project-tracker/skills/issue/references/project-tracker.blueprints.gitlab.work.default.md
+  s_8953973230d0ef::t_de5b3432b58acf 27-28,54-55,74-75,109-110,141-142,161-162
+packages/project-tracker/skills/issue/references/project-tracker.blueprints.interface.default.md
+  s_8953973230d0ef::t_e697bd023295dc 24,27,52-53
+packages/project-tracker/skills/project-tracker/references/project-tracker.blueprints.interface.default.md
+  s_8953973230d0ef::t_e8d43aa9d29b54 24,27,52-53
+packages/project-tracker/src/references.spec.ts
+  s_8953973230d0ef::t_8877b3e9a2d420 114-148
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "3b0465e1572f79988a700ca502e0f8947617500b",
+  "prompts": {},
+  "sessions": {
+    "s_8953973230d0ef": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "30ecd303-74d7-45ce-93bc-5b3e0f85681f",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
