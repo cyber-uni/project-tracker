@@ -1,7 +1,7 @@
 {
 	"$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
 	"name": "project-tracker",
-	"version": "0.1.1",
+	"version": "0.2.0",
 	"description": "Agent skills to file issues and plan epics and initiatives on your project tracker",
 	"author": {
 		"name": "unional"
