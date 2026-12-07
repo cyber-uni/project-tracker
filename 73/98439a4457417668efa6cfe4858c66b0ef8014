@@ -1,0 +1,33 @@
+packages/project-tracker/references/project-tracker.criteria.epic.md
+  s_13ee982f43074a::t_a3d8325ee59dee 2,9,13-19,22,26,30,34-35,39,43-44,48,52-54,58-59,63-65
+.changeset/epic-criteria-tiers.md
+  s_13ee982f43074a::t_37381b3789de96 1-5
+apps/web/src/content/docs/skills/epic.md
+  s_13ee982f43074a::t_7f8bf6033cb210 27
+packages/project-tracker/skills/epic/README.md
+  s_13ee982f43074a::t_daa3cdd95f08dc 20
+packages/project-tracker/skills/epic/SKILL.md
+  s_13ee982f43074a::t_99a59d4bb2da94 34,44
+packages/project-tracker/skills/epic/references/handoff.md
+  s_13ee982f43074a::t_96a1cba95d6913 8
+packages/project-tracker/skills/epic/references/project-tracker.criteria.epic.default.md
+  s_13ee982f43074a::t_55bbaf4024853e 2,7,11-17,20,24,28,32-33,37,41-42,46,50-52,56-57,61-63
+packages/project-tracker/skills/epic/references/review.md
+  s_13ee982f43074a::t_22e6e6fc88d26c 6
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "7398439a4457417668efa6cfe4858c66b0ef8014",
+  "prompts": {},
+  "sessions": {
+    "s_13ee982f43074a": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "535599af-edb8-4006-b7e2-8cfb1488a9b0",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
