@@ -46,6 +46,18 @@ describe('each skill default', () => {
 	})
 })
 
+// The body of a reference: everything after the front matter, whether or not a blank line follows
+// the closing `---`. The copies drop `extends: [default]`, so only the bodies are compared.
+const body = (text: string) => text.replace(/^---\n[\s\S]*?\n---\n/, '').replace(/^\n+/, '')
+
+describe('each skill default', () => {
+	it.each(defaults)('%s: %s matches the canonical reference body', (skill, name) => {
+		const copy = readFileSync(join(skillsDir, skill, 'references', `${name}.default.md`), 'utf8')
+		const canonical = readFileSync(join(pluginRoot, 'references', `${name}.md`), 'utf8')
+		expect(body(copy)).toBe(body(canonical))
+	})
+})
+
 describe('project-tracker.capabilities.interface', () => {
 	const name = 'project-tracker.capabilities.interface'
 
