@@ -1,0 +1,129 @@
+.agents/spec/agent-skills/epic/README.md
+  s_05aa70b7f70b18::t_8cf9e0ff9ff537 64,71
+.agents/spec/agent-skills/epic/epic.feature
+  s_05aa70b7f70b18::t_19ff60d21e25bb 58
+.agents/spec/agent-skills/epic/eval.md
+  s_05aa70b7f70b18::t_19b69af4f2a1f7 16,18
+.agents/spec/agent-skills/initiative/eval.md
+  s_05aa70b7f70b18::t_1c758989e3ab55 17-18
+.agents/spec/agent-skills/issue/README.md
+  s_05aa70b7f70b18::t_835f2f7cec0b53 25-26,34,45,60
+.agents/spec/agent-skills/issue/eval.md
+  s_05aa70b7f70b18::t_fe2b73b2c79f01 17
+.agents/spec/agent-skills/issue/issue.feature
+  s_05aa70b7f70b18::t_0fa4e11977102d 188-189,198,204,206,208,210,218,226,233,267,275-276,278,284,288,293,295-296,301,303-304,308,325-326,330,333,346,381
+.agents/spec/agent-skills/project-tracker/README.md
+  s_05aa70b7f70b18::t_cf637a986baf2f 30,33-34,38,67,135
+.agents/spec/agent-skills/project-tracker/eval.md
+  s_05aa70b7f70b18::t_51f11a65138a8e 16
+.agents/spec/agent-skills/project-tracker/project-tracker.feature
+  s_05aa70b7f70b18::t_00e9bee18c36bd 31-32,36,41-45,54,65,68,73,81,86,91,94,99,103,108-109,114,118-119,122,134-135,138,198-200,208-210,213,215,222,231-232,238-239,248,252,260,271
+.agents/spec/agent-skills/work-references/README.md
+  s_05aa70b7f70b18::t_64d59ea92e2c5c 24,46,49
+.agents/spec/glossary.md
+  s_05aa70b7f70b18::t_6d679adff9a685 16,18
+.changeset/blueprints-rename.md
+  s_33e2461bd01feb::t_93162badfb30c1 1-5
+apps/web/src/content/docs/skills/epic.md
+  s_05aa70b7f70b18::t_b405a815df10d3 35
+apps/web/src/content/docs/skills/initiative.md
+  s_05aa70b7f70b18::t_03fdd3268a7fb9 24
+apps/web/src/content/docs/skills/issue.md
+  s_05aa70b7f70b18::t_2a71b0561911d6 22
+apps/web/src/content/docs/skills/project-tracker.md
+  s_05aa70b7f70b18::t_9b61820669f483 21-22,29,54-55,61,64
+packages/project-tracker/references/github.capabilities.md
+  s_05aa70b7f70b18::t_5251f742b2ca2e 1-18
+packages/project-tracker/references/gitlab.capabilities.md
+  s_05aa70b7f70b18::t_d39e8998291b83 1-18
+packages/project-tracker/references/jira.capabilities.md
+  s_05aa70b7f70b18::t_2649898f09ca72 1-18
+packages/project-tracker/references/project-tracker.blueprints.github.work.md
+  s_05aa70b7f70b18::t_eaff1d37c357cd 4,6
+packages/project-tracker/references/project-tracker.blueprints.gitlab.work.md
+  s_05aa70b7f70b18::t_7f894df52f659b 4,6
+packages/project-tracker/references/project-tracker.blueprints.interface.md
+  s_05aa70b7f70b18::t_8b2c7e8032f4ec 2,4,27,29,33,76,88
+packages/project-tracker/references/project-tracker.blueprints.jira.work.md
+  s_05aa70b7f70b18::t_a768cd4f0a474a 4,6,29,43
+packages/project-tracker/references/project-tracker.intake.interface.md
+  s_05aa70b7f70b18::t_daf5378497d982 28
+packages/project-tracker/skills/epic/README.md
+  s_05aa70b7f70b18::t_6614e59e35451e 26
+packages/project-tracker/skills/epic/SKILL.md
+  s_05aa70b7f70b18::t_762b409c9d23bb 33,48,50,60,65-67,125
+packages/project-tracker/skills/epic/references/create.md
+  s_05aa70b7f70b18::t_2a5136d874e0f5 17
+packages/project-tracker/skills/epic/references/github.capabilities.default.md
+  s_05aa70b7f70b18::t_74bbb347092b48 1-17
+packages/project-tracker/skills/epic/references/gitlab.capabilities.default.md
+  s_05aa70b7f70b18::t_433ba717131ff7 1-17
+packages/project-tracker/skills/epic/references/project-tracker.blueprints.github.work.default.md
+  s_05aa70b7f70b18::t_5047ad1b91a4a8 4,6
+packages/project-tracker/skills/epic/references/project-tracker.blueprints.gitlab.work.default.md
+  s_05aa70b7f70b18::t_a583bef9d463b1 4,6
+packages/project-tracker/skills/epic/references/project-tracker.blueprints.interface.default.md
+  s_05aa70b7f70b18::t_005170ae2f57b3 2,4,26,28,32,75,87
+packages/project-tracker/skills/initiative/README.md
+  s_05aa70b7f70b18::t_675701288cf944 17
+packages/project-tracker/skills/initiative/SKILL.md
+  s_05aa70b7f70b18::t_ed82db341affe4 29,40,42,52,57-59,111
+packages/project-tracker/skills/initiative/references/github.capabilities.default.md
+  s_05aa70b7f70b18::t_5fb91457fd829f 1-17
+packages/project-tracker/skills/initiative/references/gitlab.capabilities.default.md
+  s_05aa70b7f70b18::t_a51028d7f788f8 1-17
+packages/project-tracker/skills/initiative/references/project-tracker.blueprints.github.work.default.md
+  s_05aa70b7f70b18::t_7d8728b1c6f688 4,6
+packages/project-tracker/skills/initiative/references/project-tracker.blueprints.gitlab.work.default.md
+  s_05aa70b7f70b18::t_6a4ed1705e620a 4,6
+packages/project-tracker/skills/initiative/references/project-tracker.blueprints.interface.default.md
+  s_05aa70b7f70b18::t_1845759ff4db9c 2,4,26,28,32,75,87
+packages/project-tracker/skills/issue/README.md
+  s_05aa70b7f70b18::t_f02f97580bce11 16
+packages/project-tracker/skills/issue/SKILL.md
+  s_05aa70b7f70b18::t_5e49a4061f58b2 51,66,68,71-73,103,156,158
+packages/project-tracker/skills/issue/references/github.capabilities.default.md
+  s_05aa70b7f70b18::t_205e7a7fc0d605 1-17
+packages/project-tracker/skills/issue/references/gitlab.capabilities.default.md
+  s_05aa70b7f70b18::t_264a50bbcc2a4a 1-17
+packages/project-tracker/skills/issue/references/project-tracker.blueprints.github.work.default.md
+  s_05aa70b7f70b18::t_c4070e31808974 4,6
+packages/project-tracker/skills/issue/references/project-tracker.blueprints.gitlab.work.default.md
+  s_05aa70b7f70b18::t_7f1cc41a92fab9 4,6
+packages/project-tracker/skills/issue/references/project-tracker.blueprints.interface.default.md
+  s_05aa70b7f70b18::t_44a4e69ac094f6 2,4,26,28,32,75,87
+packages/project-tracker/skills/issue/references/project-tracker.intake.interface.default.md
+  s_05aa70b7f70b18::t_8cbfd9c53bf401 27
+packages/project-tracker/skills/project-tracker/README.md
+  s_05aa70b7f70b18::t_d17db6bada5dd7 14,19,27
+packages/project-tracker/skills/project-tracker/SKILL.md
+  s_05aa70b7f70b18::t_3369499cef86df 10,16,18,37-39,50,52,69,78-79,86
+packages/project-tracker/skills/project-tracker/references/project-tracker.blueprints.interface.default.md
+  s_05aa70b7f70b18::t_76e678a9d35880 1-101
+packages/project-tracker/src/references.spec.ts
+  s_05aa70b7f70b18::t_f66708bc9b03e2 61-62,81,85-87,89,91,93-95,99-107,109,180
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.6.24",
+  "base_commit_sha": "aaa0c32ba938b451d5290f80db564d2abb52c84e",
+  "prompts": {},
+  "sessions": {
+    "s_05aa70b7f70b18": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "049c8cba-9216-4191-99e5-0e11552c92ab",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    },
+    "s_33e2461bd01feb": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "e8ec056c-9f61-419a-98c2-3e97fd965bb2",
+        "model": "claude-sonnet-5-5"
+      },
+      "human_author": "unional <homawong@gmail.com>"
+    }
+  }
+}
