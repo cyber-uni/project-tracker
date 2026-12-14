@@ -1,5 +1,5 @@
 ---
-description: What the GitLab tracker can do for issue, epic, and initiative skills; operations, levels, categories, tiers, and visibility.
+description: What the GitLab tracker can do for the issue, epic, initiative, and pr skills; operations, levels, categories, tiers, and visibility.
 tags: [project-tracker, gitlab, issue]
 implements: project-tracker.blueprints@1
 aliases: [project-tracker.capabilities.gitlab]
@@ -19,7 +19,7 @@ Placeholders used below: `<host>` is the remote's host; `<project>` is the proje
 
 ## Detect
 
-- The `origin` remote host is `gitlab.com`, or `glab auth status --hostname <host>` succeeds for a self-managed host: `git remote get-url origin`. *(untested)*
+- The `origin` remote host is `gitlab.com`, or `glab auth status --hostname <host>` succeeds for a self-managed host: `git remote get-url origin`. For review routed to another remote (the routing's `## Review`), read that remote's URL instead, here and for the project below. *(untested)*
 - `glab auth status --hostname <host>` succeeds. When `glab` is missing or logged out, run the `init-buddy` skill if it is installed; otherwise tell the user to install `glab` and run `glab auth login --hostname <host>`.
 - The project is `<project>` from the remote. The group is `glab api "projects/<project-enc>" | jq -r .namespace.full_path`; when `.namespace.kind` is `user`, the project has no group, so it has no group epics and counts as Free for the epic level. *(untested)*
 - The tier: `glab api "namespaces/<group-enc>" | jq -r .plan` gives `free`, `premium`, or `ultimate` (a trial may print another name, and the field may be missing on some instances). When it is missing or not one of those three, read the work item types (Kinds) instead: an `Epic` type that is listed and `enabled` means Premium or better. Child epics need Ultimate, and only `plan` tells Premium from Ultimate; when it cannot be read, treat the tier as Premium. *(untested)*
@@ -220,3 +220,49 @@ Workaround: add each blocking link by hand, as `Link` says.
 
 **Unsupported.** `epic-plan.mjs sync-body` reads GitHub sub-issues only.
 Workaround: rewrite the `Child Issues` list by hand from `Link`'s tree read.
+
+## Find review
+
+Needs: Merge requests
+
+```bash
+glab api "projects/<project-enc>/merge_requests?state=opened&source_branch=<branch>" | jq '[.[] | {iid, title, draft, web_url, source_branch, target_branch, source_project_id}]'
+```
+
+- Each entry is a review ref *(untested)*: `iid` is the `id`, `source_branch` the `head`, `target_branch` the `base`, `web_url` the `url`; `state` is `draft` when `draft` is true, else `open`.
+- A fork's branch of the same name also matches: keep only entries whose `source_project_id` is the id of the project the branch is pushed to (`glab api "projects/<push-project-enc>" | jq .id`).
+- An empty list means no merge request is open for the branch.
+
+## Publish
+
+Needs: Merge requests
+
+Push the branch, then open its merge request *(untested)*:
+
+```bash
+git push --set-upstream <remote> <branch>
+glab api --method POST "projects/<project-enc>/merge_requests" -f source_branch=<branch> -f target_branch=<base> -f title="<title>" -F description=@<file>
+```
+
+- `<remote>` is `origin`, or the routing's `## Review` remote. When the remote is a fork, call the fork's project (`<push-project-enc>`) and add `-F target_project_id=<id>` with the id of the project under review.
+- `<base>` is the project's default branch unless the user names another: `glab api "projects/<project-enc>" | jq -r .default_branch`.
+- When the project has a merge request template (`.gitlab/merge_request_templates/Default.md`), the body keeps its sections, in order.
+- For a draft, which only the user asks for, start the title with `Draft: `.
+- The response is the merge request: read the review ref from it as `Find review` does. When the call fails, run `Find review` before any retry: a merge request it left behind is the one to report. A `409` means one is already open for the branch.
+- A rejected push (the remote has commits the branch lacks) is not forced: report it and stop.
+
+## Checks
+
+Needs: Pipelines
+
+Read the merge request's latest pipeline, then its jobs *(untested)*:
+
+```bash
+glab api "projects/<project-enc>/merge_requests/<iid>/pipelines" | jq '.[0] | {id, status}'
+glab api "projects/<project-enc>/pipelines/<pipeline id>/jobs?per_page=100" | jq '[.[] | {id, name, stage, status, allow_failure, web_url}]'
+```
+
+- Each job is a check ref: `name` is `<stage> / <name>`, `web_url` the `url`. `status` maps to the `result`: `success` is `pass`; `failed` is `fail` (say "allowed to fail" when `allow_failure` is true); `created`, `waiting_for_resource`, `preparing`, `pending`, `running`, and `scheduled` are `pending`; `skipped` and `manual` are `skipped`; `canceled` is `cancelled`.
+- An empty pipeline list means none has started: right after `Publish`, read again after a minute before reporting none.
+- None is pending when no job maps to `pending`.
+- Log of a failing job: `glab api "projects/<project-enc>/jobs/<job id>/trace"` prints its log as text; report its last lines, from the first error.

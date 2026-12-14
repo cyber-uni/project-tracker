@@ -41,6 +41,7 @@ export default defineConfig({
 						{ label: 'issue', slug: 'skills/issue' },
 						{ label: 'epic', slug: 'skills/epic' },
 						{ label: 'initiative', slug: 'skills/initiative' },
+						{ label: 'pr', slug: 'skills/pr' },
 					],
 				},
 			],

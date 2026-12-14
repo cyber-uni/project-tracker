@@ -20,6 +20,9 @@ interface:
     - {heading: Transfer, holds: "How to move an item to another repository or project, and what happens to its links"}
     - {heading: Depend, holds: "How to add and remove blocked-by links in a batch, and read them back"}
     - {heading: Sync body, holds: "How to rewrite a parent's child list in its body from the native child tree"}
+    - {heading: Find review, holds: "How to find the review unit open for a branch"}
+    - {heading: Publish, holds: "How to push a branch and open its review unit, with a title, a base branch, and a body file"}
+    - {heading: Checks, holds: "How to read each check on a review unit, and the log of a failing one"}
 ---
 
 ## Version
@@ -48,10 +51,13 @@ A blueprints reference has these `##` sections, in this order. Heading text is A
 | `Transfer` | Optional. How to move an item to another repository or project, what happens to its number, URL, and links, and how to re-link it from its parent's body | yes |
 | `Depend` | Optional. How to add and remove blocked-by links for many items from one list, without a shell loop, and read the result back | yes |
 | `Sync body` | Optional. How to rewrite a parent's `Child Issues` list in its body from the native child tree | yes |
+| `Find review` | Optional. How to find the review unit (a GitHub pull request, a GitLab merge request) open for a branch, returning a review ref for each | no |
+| `Publish` | Optional. How to push a branch to the review host, and how to open its review unit from a title, a base branch, and a body file, returning a review ref; the two run apart, so a branch whose unit is already open is pushed without opening a second | yes |
+| `Checks` | Optional. How to read each check on a review unit as a check ref, how to tell when none is pending, and how to read the log of a failing one | no |
 
 A section that relies on a feature of the tracker opens with a `Needs:` line naming the feature sections of the tracker's capability reference (`<tracker>.capabilities`), comma-separated, as their headings read: `Needs: Sub-issues, Issue dependencies`. A repository that marks a needed feature `**Unsupported.**` in its own copy of that reference gets a `feature-unsupported` warning from `reference check`, naming the section and the feature.
 
-A skill confirms with the user before any section marked as writing. The one exception is a create that the skill's own workflow lets run without a confirmation turn because `Ownership` answered `owned`. A skill with no such rule always confirms.
+A skill confirms with the user before any section marked as writing. The one exception is a create or a publish that the skill's own workflow lets run without a confirmation turn because `Ownership` answered `owned`. A skill with no such rule always confirms.
 
 `Ownership` answers `owned` or `not owned`. A missing or `**Unsupported.**` `Ownership` section, or a result the section does not map to either answer, a failed command included, means the ownership is unknown. A skill treats unknown as `not owned`.
 
@@ -73,13 +79,35 @@ Every operation that returns an item gives the skill this record, read from what
 
 `Create` returns at least `id` and `url`; `Search` returns the whole record for each hit.
 
+## Review ref
+
+`Find review` and `Publish` give the skill this record for a review unit:
+
+| Field | Holds |
+|---|---|
+| `id` | the tracker's identifier, such as a pull request number or a merge request iid |
+| `title` | the title |
+| `state` | `open`, `draft`, `closed`, or `merged` |
+| `url` | the link to the review unit |
+| `head` | the branch under review |
+| `base` | the branch it would merge into |
+
+`Checks` gives one record per check:
+
+| Field | Holds |
+|---|---|
+| `name` | the check's name, with its workflow or stage when the tracker has one |
+| `result` | `pass`, `fail`, `pending`, `skipped`, or `cancelled` |
+| `url` | the link to the check |
+| `log` | how to read its log, or `none` when the tracker keeps no log for it |
+
 ## Overrides
 
 This interface is never composed: a contribution over `project-tracker.blueprints.interface` is ignored with a warning. A team changes one section of a blueprints reference by writing a reference with the tracker's name, such as `project-tracker.blueprints.github`, in `.agents/references/`. Its sections replace the sections they match by heading path, since `patch` is the default `merge`; `merge: combine` adds to a section instead, `replace` swaps the whole document, and `remove` turns the name off. Over a tracker two plugins ship, the override names the one it builds on in frontmatter `extends`, such as `extends: [<plugin>]`; `reference customize <name> --extends <plugin>` writes that pick.
 
 ## Routing
 
-`project-tracker.routing` is the project's own reference, in its `.agents/references/` folder; no default ships, so its absence means the project has no routing. The `project-tracker` skill writes it and the level skills read it. It has two `##` sections, in this order, each a table.
+`project-tracker.routing` is the project's own reference, in its `.agents/references/` folder; no default ships, so its absence means the project has no routing. The `project-tracker` skill writes it and the level skills read it. It has two `##` sections, in this order, each a table, and an optional third, `## Review`.
 
 `## Routes`: which tracker holds a level and a category.
 
@@ -100,5 +128,14 @@ The first row that matches the level and category wins; `any` matches everything
 | `Source after the move` | `moved` (close the source as moved) or `mirror` (keep it open) |
 
 A pair with no row means `moved`, except that a move from a private tracker to a public one is never allowed, with a row or without: visibility is read from each reference's `Tracker` section, a row for that pair is invalid, and a skill that meets the pair stops. A private tracker's details never go into a public one. When an item moves from a public tracker to a private one, the public item says only that it is tracked internally, with no title or URL.
+
+`## Review`: optional; where a branch goes for review, when that is not the host of the `origin` remote.
+
+| Column | Holds |
+|---|---|
+| `Tracker` | the pin of the blueprints reference whose `Find review`, `Publish`, and `Checks` the `pr` skill runs |
+| `Remote` | the git remote the branch is pushed to, such as `upstream` or `review` |
+
+The table holds one row. With no `## Review` section, review goes to the host of the `origin` remote, found the way a skill finds the tracker with no routing; the `Routes` table never routes review, even through an `any` row.
 
 Reading a pin: `reference load <pin>` resolves it. `reference load <pin> --format json` exits 0 either way and reports a `status`: `missing` (code `reference-missing`) means the pin is missing; `ambiguous` (code `reference-ambiguous`, the plugins in `options`) means a bare name is ambiguous. `--metadata` adds the composed frontmatter, so a found pin has its version (`implements`, or `contract`) in `metadata`; without it, a found pin prints its content alone. Exit 1 means the command could not complete, and exit 2 means it was called wrongly. To turn a bare name from `reference search` into a pin, run `reference where <name>`: its `used` list names the plugin, and with no `used`, only the project's own `.agents/references/` defines it and the bare name is the pin. A pin `repobuddy/project-tracker.<rest>` was written before these skills moved from the `repobuddy` plugin to `project-tracker`: read it as `project-tracker/project-tracker.<rest>`, load that, and tell the user once that the routing still names the old pin and that `project-tracker` change rewrites it. This holds for an intake document's `Pin` too.

@@ -1,0 +1,44 @@
+# pr
+
+Publishes a change that is complete on a local branch for review: it pushes the branch, opens its review unit (a GitHub pull request or a GitLab merge request), and reports each check with the log of a failing one. Ask for it when a change is ready for others to review. It never merges, and it never fixes a failing check: that goes back to whoever owns the change, such as SDD's `/implement`.
+
+## Research
+
+Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/issues/1032). No skill in this plugin publishes a branch; the `steward` and `ship` commands some harnesses carry watch an already-published pull request on GitHub only, and hold their host commands in the skill. Recommendation: build `pr` on the `project-tracker` blueprints, as `issue` is, so GitLab and any team's own tracker reference get it by adding three sections, and keep merging and fixing checks out of it, since a failing check goes back to the workflow that owns the change.
+
+## When to use
+
+- "open a PR for this branch"
+- "publish this for review"
+- "open a merge request"
+- "how did the checks go on my PR?"
+
+## What it does
+
+1. **Checks the branch.** It stops on uncommitted changes, a detached HEAD, or a branch with nothing the base lacks.
+2. **Finds the review tracker.** A project's `project-tracker.routing` can send review to another remote and tracker with a `## Review` row. Without one, review goes to the host of `origin`: GitHub and GitLab ship with this skill. GitLab's commands follow GitLab's documentation and have not yet run against a GitLab instance.
+3. **Finds an open review unit** for the branch. When one is open, it reports that one and pushes new commits to it, rather than opening a second.
+4. **Confirms** the title, branches, and body, unless you own the repository.
+5. **Pushes and opens** the review unit, through the tracker's blueprints reference. The skill holds no host command.
+6. **Reads the checks**, waiting up to 30 minutes for pending ones, and reads the log of each failing one.
+7. **Reports** the URL and each check's result.
+
+## Safety
+
+- It never merges, approves, or closes a review unit.
+- It never commits, rebases, force-pushes, or re-runs a check.
+- It asks before pushing unless you own the repository.
+
+## Requirements
+
+`gh` 2.98.0 or later for GitHub, logged in; `glab` and `jq` for GitLab.
+
+## How to invoke
+
+Ask for it directly, or run `/pr`. Add `--draft` for a draft, or `--base <branch>` to target another branch.
+
+## Install
+
+```sh
+npx skills add cyber-uni/project-tracker --skill pr
+```

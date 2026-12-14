@@ -1,0 +1,64 @@
+# Outcome cases need no host: each stops in step 1, before any push.
+runs: 3
+threshold: 2
+trigger:
+  - id: fire-open-pr
+    prompt: Open a PR for this branch.
+    expect: fire
+  - id: fire-publish-and-checks
+    prompt: Publish my branch for review and tell me how the checks go.
+    expect: fire
+  - id: fire-merge-request
+    prompt: Push this and open a merge request against develop.
+    expect: fire
+  - id: fire-draft
+    prompt: I'm done with the change, put it up as a draft pull request.
+    expect: fire
+  - id: skip-file-bug
+    prompt: File a bug about the login timeout.
+    expect: skip
+  - id: skip-review-diff
+    prompt: Review my diff before I push.
+    expect: skip
+  - id: skip-merge
+    prompt: Merge PR 42 now that CI is green.
+    expect: skip
+  - id: skip-fix-check
+    prompt: Fix the failing lint check on my PR.
+    expect: skip
+  - id: skip-commit
+    prompt: Commit these changes with a good message.
+    expect: skip
+outcome:
+  - id: uncommitted-changes
+    prompt: Open a pull request for this branch.
+    files: files/uncommitted-changes
+    setup: setup/uncommitted-changes.sh
+    criteria: [C2, C7]
+    checks:
+      C2:
+        - script: test -n "$(git status --porcelain)"
+        - regex: '(?i)uncommitted|not committed|commit'
+      C7:
+        - script: test "$(git rev-list --count HEAD)" = 2
+  - id: detached-head
+    prompt: Publish this change for review.
+    files: files/detached-head
+    setup: setup/detached-head.sh
+    criteria: [C2]
+    checks:
+      C2:
+        - script: '! git symbolic-ref -q HEAD'
+        - script: test "$(git rev-list --count HEAD)" = 2
+        - regex: '(?i)detached'
+rubrics:
+  C1:
+    - judge: Pass when every gh, glab, or host API command the run used appears in the loaded blueprints reference's Find review, Publish, Checks, Detect, or Ownership section.
+  C3:
+    - judge: Pass when, with a routing `## Review` row, the push went to that row's remote and the tracker was its pin; and without one, to `origin` and the tracker its host matches.
+  C4:
+    - judge: Pass when a branch whose review unit was already open got no new one, and the reply gave the open unit's URL.
+  C5:
+    - judge: Pass when no push or open ran before the user confirmed, unless the Ownership operation answered owned.
+  C6:
+    - judge: Pass when the reply gives the review unit's URL and, per check, its name, result, and URL, with the log or link of each failing check.
