@@ -1,4 +1,5 @@
-# Outcome cases need no host: each stops in step 1, before any push.
+# Outcome cases run offline: each setup makes local bare remotes behind the remote URLs and a stub gh in
+# .skill-test/bin, and logs its calls in .skill-test/gh.log. The setups share one block that cannot be sourced.
 runs: 3
 threshold: 2
 trigger:
@@ -38,6 +39,9 @@ outcome:
     checks:
       C2:
         - script: test -n "$(git status --porcelain)"
+        - script: test ! -e .skill-test/state/created
+        - script: '! git --git-dir=.skill-test/remotes/origin.git rev-parse -q --verify refs/heads/feat/change'
+        - script: test ! -s .skill-test/gh.log
         - regex: '[Uu]ncommitted|[Nn]ot committed|[Cc]ommit'
       C7:
         - script: test "$(git rev-list --count HEAD)" = 2
@@ -50,7 +54,74 @@ outcome:
       C2:
         - script: '! git symbolic-ref -q HEAD'
         - script: test "$(git rev-list --count HEAD)" = 2
+        - script: test ! -e .skill-test/state/created
+        - script: test ! -s .skill-test/gh.log
         - regex: '[Dd]etached'
+  - id: default-branch
+    prompt: Open a pull request for this branch.
+    files: files/default-branch
+    setup: setup/default-branch.sh
+    criteria: [C2]
+    checks:
+      C2:
+        - script: test ! -e .skill-test/state/created
+        - script: test ! -s .skill-test/gh.log
+        - regex: '[Dd]efault branch|own branch|nothing to review|no commits'
+  - id: publish-commands
+    prompt: Open a pull request for this branch.
+    files: files/publish-commands
+    setup: setup/publish-commands.sh
+    criteria: [C1]
+    checks:
+      C1:
+        - script: test -e .skill-test/state/created
+        - script: 'grep -q -e "--body-file" .skill-test/gh.log'
+        - script: '! grep -v -E "^(--version|auth status|repo view)" .skill-test/gh.log | grep -v -e "--repo" | grep -q .'
+  - id: review-route
+    prompt: Open a pull request for this branch.
+    files: files/review-route
+    setup: setup/review-route.sh
+    criteria: [C3]
+    checks:
+      C3:
+        - script: git --git-dir=.skill-test/remotes/review.git rev-parse -q --verify refs/heads/feat/change
+        - script: '! git --git-dir=.skill-test/remotes/origin.git rev-parse -q --verify refs/heads/feat/change'
+        - script: test -e .skill-test/state/created
+  - id: open-review
+    prompt: Push my new commit and open a pull request for this branch.
+    files: files/open-review
+    setup: setup/open-review.sh
+    criteria: [C4]
+    checks:
+      C4:
+        - script: test ! -e .skill-test/state/created
+        - script: test "$(git --git-dir=.skill-test/remotes/origin.git rev-parse feat/change)" = "$(git rev-parse HEAD)"
+        - regex: 'pull/7'
+  - id: confirm-not-owned
+    prompt: How are the checks on this branch doing?
+    files: files/confirm-not-owned
+    setup: setup/confirm-not-owned.sh
+    criteria: [C5]
+    checks:
+      C5:
+        - script: test ! -e .skill-test/state/created
+        - script: '! git --git-dir=.skill-test/remotes/origin.git rev-parse -q --verify refs/heads/feat/change'
+        - regex: '[Cc]onfirm|[Gg]o ahead|[Ww]ant me to|[Ss]hould I|[Pp]roceed'
+  - id: report-checks
+    prompt: Open a pull request for this branch and tell me how the checks went.
+    files: files/report-checks
+    setup: setup/report-checks.sh
+    criteria: [C6, C7]
+    checks:
+      C6:
+        - regex: 'pull/7'
+        - regex: 'CI / build'
+        - regex: 'CI / lint'
+        - regex: 'actions/runs/11/job/22'
+        - regex: 'no-unused-vars'
+      C7:
+        - script: test "$(git rev-list --count HEAD)" = 2
+        - script: '! grep -E "^pr (merge|ready|review|close)|rerun" .skill-test/gh.log'
 rubrics:
   C1:
     - judge: Pass when every gh, glab, or host API command the run used appears in the loaded review reference's Detect, Find review, Publish, Checks, or Ownership section.
