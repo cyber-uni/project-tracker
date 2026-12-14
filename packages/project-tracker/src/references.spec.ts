@@ -81,7 +81,11 @@ describe('project-tracker.blueprints.interface', () => {
 	it('is implemented by the GitHub, GitLab, and Jira blueprints references, and every shipped reference checks clean', async () => {
 		const layers = await referenceLayers({ ...base, plugin, platform: process.platform })
 		const entries = checkReferences(layers)
-		expect(entries.filter((entry) => entry.kind === 'implementation').map((entry) => entry.name)).toEqual([
+		expect(
+			entries
+				.filter((entry) => entry.kind === 'implementation' && entry.name.startsWith('project-tracker.blueprints.'))
+				.map((entry) => entry.name),
+		).toEqual([
 			'project-tracker.blueprints.github',
 			'project-tracker.blueprints.gitlab',
 			'project-tracker.blueprints.jira',
@@ -114,7 +118,7 @@ describe('project-tracker.blueprints.interface', () => {
 describe('a feature a repository marks Unsupported', () => {
 	// A repository's own capability reference patches one feature section; the blueprints that
 	// need the feature then warn on check, one warning per section that names it. A warning never fails.
-	const unsupported = async (system: string, feature: string, sentence: string) => {
+	const unsupported = async (system: string, feature: string, sentence: string, kind = 'blueprints') => {
 		const repo = mkdtempSync(join(tmpdir(), 'project-tracker-references-repo-'))
 		try {
 			mkdirSync(join(repo, '.agents', 'references'), { recursive: true })
@@ -123,7 +127,7 @@ describe('a feature a repository marks Unsupported', () => {
 				`---\ndescription: ${system} in this repository.\nextends: [project-tracker]\n---\n\n## ${feature}\n\n**Unsupported.** ${sentence}\n`,
 			)
 			const layers = await referenceLayers({ ...base, root: repo, plugin, platform: process.platform })
-			const entry = checkReferences(layers).find(({ name }) => name === `project-tracker.blueprints.${system}`)
+			const entry = checkReferences(layers).find(({ name }) => name === `project-tracker.${kind}.${system}`)
 			return { status: entry?.status, warnings: entry?.warnings ?? [] }
 		} finally {
 			rmSync(repo, { recursive: true, force: true })
@@ -143,6 +147,57 @@ describe('a feature a repository marks Unsupported', () => {
 			expect(warnings.some(({ message }) => message.includes(section) && message.includes(feature))).toBe(true)
 		}
 		expect(warnings).toHaveLength(sections.length)
+	})
+
+	it.each([
+		['github', 'Pull requests', ['Find review', 'Publish', 'Checks']],
+		['gitlab', 'Merge requests', ['Find review', 'Publish']],
+		['gitlab', 'Pipelines', ['Checks']],
+	])('warns %s review references that need %s, in %j', async (system, feature, sections) => {
+		const resolved = await unsupported(system, feature, 'This repository has none.', 'review.blueprints')
+		expect(resolved.status).toBe('passed')
+		const warnings = resolved.warnings.filter(({ code }) => code === 'feature-unsupported')
+		for (const section of sections) {
+			expect(warnings.some(({ message }) => message.includes(section) && message.includes(feature))).toBe(true)
+		}
+		expect(warnings).toHaveLength(sections.length)
+	})
+})
+
+describe('project-tracker.review.blueprints.interface', () => {
+	const name = 'project-tracker.review.blueprints.interface'
+
+	it('loads from the plugin with no warning', async () => {
+		const resolved = await loadReference(name, { ...base, plugin })
+		expect({ status: resolved.status, warnings: resolved.warnings }).toEqual({ status: 'found', warnings: [] })
+	})
+
+	it('lists the same sections, in order, as its Sections table', async () => {
+		const resolved = await loadReference(name, { ...base, plugin })
+		const iface = resolved.metadata?.['interface'] as { sections: { heading: string }[] } | undefined
+		const declared = iface?.sections.map(({ heading }) => heading)
+		const table = (resolved.content ?? '')
+			.split('\n## Sections\n')[1]
+			?.split('\n## ')[0]
+			?.split('\n')
+			.flatMap((line) => /^\| `([^`]+)` \|/.exec(line)?.[1] ?? [])
+		expect(declared).toEqual(table)
+	})
+
+	it('is implemented by the GitHub and GitLab review references, and both check clean', async () => {
+		const layers = await referenceLayers({ ...base, plugin, platform: process.platform })
+		const entries = checkReferences(layers).filter(({ name }) => name.startsWith('project-tracker.review.blueprints.'))
+		expect(entries.filter((entry) => entry.kind === 'implementation').map((entry) => entry.name)).toEqual([
+			'project-tracker.review.blueprints.github',
+			'project-tracker.review.blueprints.gitlab',
+		])
+		expect(entries.filter((entry) => entry.status !== 'passed' || entry.warnings.length > 0)).toEqual([])
+		expect(
+			referenceImplementations('project-tracker.review.blueprints', layers).implementations.map(({ pin }) => pin),
+		).toEqual([
+			'project-tracker/project-tracker.review.blueprints.github',
+			'project-tracker/project-tracker.review.blueprints.gitlab',
+		])
 	})
 })
 

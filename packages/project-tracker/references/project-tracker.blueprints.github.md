@@ -1,5 +1,5 @@
 ---
-description: What the GitHub tracker can do for the issue, epic, initiative, and pr skills; operations, levels, categories, and visibility.
+description: What the GitHub tracker can do for issue, epic, and initiative skills; operations, levels, categories, and visibility.
 tags: [project-tracker, github, issue]
 implements: project-tracker.blueprints@1
 aliases: [project-tracker.capabilities.github]
@@ -16,7 +16,7 @@ extends: [default]
 
 ## Detect
 
-- The `origin` remote host is `github.com`: `git remote get-url origin`. For review routed to another remote (the routing's `## Review`), read that remote's URL instead, here and for the repository below.
+- The `origin` remote host is `github.com`: `git remote get-url origin`.
 - `gh auth status` succeeds. When `gh` is missing or logged out, run the `init-buddy` skill if it is installed; otherwise tell the user to install and log in.
 - The repository is `<owner>/<repo>` from the remote; pass it as `--repo` on every call.
 
@@ -164,47 +164,3 @@ node <epic skill folder>/scripts/epic-plan.mjs sync-body --repo <owner>/<repo> -
 ```
 
 It rebuilds the `## Child Issues` list from the native sub-issues. It keeps the list's order, checks off closed children, fixes titles, appends new sub-issues, and drops lines for issues that are no longer children. It leaves every other line of the body as it is. Without `--write` it prints the new body and what changed. With `--write` it saves the body with `gh issue edit --body-file`.
-
-## Find review
-
-Needs: Pull requests
-
-```bash
-gh pr list --repo <owner>/<repo> --head <branch> --state open --json number,title,state,isDraft,url,headRefName,baseRefName,headRepositoryOwner
-```
-
-- Each entry is a review ref: `number` is the `id`, `headRefName` the `head`, `baseRefName` the `base`; `state` is `draft` when `isDraft` is true, else `open`.
-- `--head` takes a bare branch name, so a fork's branch of the same name also matches: keep only entries whose `headRepositoryOwner.login` is the owner of the repository the branch is pushed to.
-- An empty list means no review unit is open for the branch.
-
-## Publish
-
-Needs: Pull requests
-
-Push the branch, then open its pull request:
-
-```bash
-git push --set-upstream <remote> <branch>
-gh pr create --repo <owner>/<repo> --base <base> --head <head> --title "<title>" --body-file <file>
-gh pr view <url> --repo <owner>/<repo> --json number,title,state,isDraft,url,headRefName,baseRefName
-```
-
-- `<remote>` is `origin`, or the routing's `## Review` remote. `<head>` is `<branch>` when the remote is the repository itself, and `<fork owner>:<branch>` when it is a fork of it.
-- `<base>` is the repository's default branch unless the user names another: `gh repo view <owner>/<repo> --json defaultBranchRef --jq .defaultBranchRef.name`.
-- When the repository has a pull request template (`.github/pull_request_template.md`, `.github/PULL_REQUEST_TEMPLATE.md`, or `docs/` or the root holding one of those names), the body keeps its sections, in order.
-- Add `--draft` only when the user asks for a draft.
-- `gh pr create` prints the URL; `gh pr view` turns it into the review ref. When it fails, run `Find review` before any retry: a pull request it left behind is the one to report.
-- A rejected push (the remote has commits the branch lacks) is not forced: report it and stop.
-
-## Checks
-
-Needs: Pull requests
-
-```bash
-gh pr checks <number> --repo <owner>/<repo> --json name,workflow,state,bucket,link
-```
-
-- Each entry is a check ref: `name`, prefixed with `workflow` and ` / ` when `workflow` is set. `bucket` maps to the `result`: `pass` is `pass`, `fail` is `fail`, `pending` is `pending`, `skipping` is `skipped`, `cancel` is `cancelled`. `link` is the `url`.
-- The command exits non-zero when a check failed or is pending, and still prints the JSON; only a missing JSON output is an error. `no checks reported` means none has started: right after `Publish`, read again after a minute before reporting none.
-- None is pending when no entry's `bucket` is `pending`.
-- Log of a failing check: when its `link` has the form `https://github.com/<owner>/<repo>/actions/runs/<run>/job/<job>`, read the failed steps with `gh run view --job <job> --repo <owner>/<repo> --log-failed`. Any other link (a check from an app outside GitHub Actions) has no log `gh` can read: its `log` is the link.

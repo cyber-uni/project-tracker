@@ -21,16 +21,18 @@ than the default.
 
 1. Checks the branch: it stops on uncommitted changes, a detached HEAD, or a branch with nothing the
    base lacks.
-2. Finds the review tracker. A `## Review` row in the project's `project-tracker.routing` sends
-   review to another remote and tracker. Without one, review goes to the host of `origin`: GitHub
+2. Finds the review host, which need not be the tracker that holds the project's issues. A
+   `## Review` row in the project's `project-tracker.routing` sends review to another remote and
+   host. Without one, review goes to the host of `origin`: GitHub
    (`gh` 2.98.0 or later) and GitLab (`glab` and `jq`, not yet tested against a GitLab instance)
    ship with the skill.
 3. Looks for a review unit already open for the branch. When one is, it reports that one, pushing
    any new commits, and opens no second.
 4. Shows the remote, the branches, the title, and the body, and waits for your go-ahead unless you
    own the repository.
-5. Pushes the branch and opens the review unit. Every host command comes from the tracker's
-   blueprints reference (`Find review`, `Publish`, `Checks`), none from the skill.
+5. Pushes the branch and opens the review unit. Every host command comes from the host's review
+   reference, `project-tracker.review.blueprints.<host>` (`Find review`, `Publish`, `Checks`), none
+   from the skill.
 6. Reads the checks, waiting up to 30 minutes for pending ones, and reports each check's result and
    URL, with the log of each failing one.
 

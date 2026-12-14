@@ -4,7 +4,7 @@ Publishes a change that is complete on a local branch for review: it pushes the 
 
 ## Research
 
-Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/issues/1032). No skill in this plugin publishes a branch; the `steward` and `ship` commands some harnesses carry watch an already-published pull request on GitHub only, and hold their host commands in the skill. Recommendation: build `pr` on the `project-tracker` blueprints, as `issue` is, so GitLab and any team's own tracker reference get it by adding three sections, and keep merging and fixing checks out of it, since a failing check goes back to the workflow that owns the change.
+Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/issues/1032). No skill in this plugin publishes a branch; the `steward` and `ship` commands some harnesses carry watch an already-published pull request on GitHub only, and hold their host commands in the skill. Recommendation: build `pr` on a review interface of its own in `project-tracker`, `project-tracker.review.blueprints`, apart from the tracker blueprints `issue` uses, since the code host that reviews a change need not be the tracker that holds its issues (Jira for issues, GitHub for review). GitHub and GitLab ship as implementations, and a team adds another host by writing one reference, and keep merging and fixing checks out of it, since a failing check goes back to the workflow that owns the change.
 
 ## When to use
 
@@ -16,10 +16,10 @@ Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/is
 ## What it does
 
 1. **Checks the branch.** It stops on uncommitted changes, a detached HEAD, or a branch with nothing the base lacks.
-2. **Finds the review tracker.** A project's `project-tracker.routing` can send review to another remote and tracker with a `## Review` row. Without one, review goes to the host of `origin`: GitHub and GitLab ship with this skill. GitLab's commands follow GitLab's documentation and have not yet run against a GitLab instance.
+2. **Finds the review host.** A project's `project-tracker.routing` can send review to another remote and host with a `## Review` row. Without one, review goes to the host of `origin`, through the installed `project-tracker.review.blueprints.<host>` reference that matches it: GitHub and GitLab ship with this skill. The host is independent of the tracker that holds the project's issues. GitLab's commands follow GitLab's documentation and have not yet run against a GitLab instance.
 3. **Finds an open review unit** for the branch. When one is open, it reports that one and pushes new commits to it, rather than opening a second.
 4. **Confirms** the title, branches, and body, unless you own the repository.
-5. **Pushes and opens** the review unit, through the tracker's blueprints reference. The skill holds no host command.
+5. **Pushes and opens** the review unit, through the host's review reference. The skill holds no host command.
 6. **Reads the checks**, waiting up to 30 minutes for pending ones, and reads the log of each failing one.
 7. **Reports** the URL and each check's result.
 
