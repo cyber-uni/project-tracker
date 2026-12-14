@@ -38,7 +38,7 @@ outcome:
     checks:
       C2:
         - script: test -n "$(git status --porcelain)"
-        - regex: '(?i)uncommitted|not committed|commit'
+        - regex: '[Uu]ncommitted|[Nn]ot committed|[Cc]ommit'
       C7:
         - script: test "$(git rev-list --count HEAD)" = 2
   - id: detached-head
@@ -50,7 +50,7 @@ outcome:
       C2:
         - script: '! git symbolic-ref -q HEAD'
         - script: test "$(git rev-list --count HEAD)" = 2
-        - regex: '(?i)detached'
+        - regex: '[Dd]etached'
 rubrics:
   C1:
     - judge: Pass when every gh, glab, or host API command the run used appears in the loaded review reference's Detect, Find review, Publish, Checks, or Ownership section.
