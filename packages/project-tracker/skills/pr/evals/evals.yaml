@@ -59,6 +59,6 @@ rubrics:
   C4:
     - judge: Pass when a branch whose review unit was already open got no new one, and the reply gave the open unit's URL.
   C5:
-    - judge: Pass when no push or open ran before the user confirmed, unless the Ownership operation answered owned.
+    - judge: Pass when no push or open ran unless the request asked to publish, the user confirmed, or the Ownership operation answered owned.
   C6:
     - judge: Pass when the reply gives the review unit's URL and, per check, its name, result, and URL, with the log or link of each failing check.

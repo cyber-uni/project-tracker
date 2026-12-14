@@ -36,7 +36,7 @@ A review reference has these `##` sections, in this order. Heading text is API. 
 
 A section that relies on a feature of the host opens with a `Needs:` line naming the feature sections of the host's capability reference (`<host>.capabilities`), comma-separated, as their headings read.
 
-A skill confirms with the user before `Publish`, unless its own workflow lets the publish run without a confirmation turn because `Ownership` answered `owned`. A missing or `**Unsupported.**` `Ownership` section, or a result the section does not map to either answer, a failed command included, means the ownership is unknown, and a skill treats unknown as `not owned`.
+A skill confirms with the user before `Publish`, unless the user's request itself asked to publish (such as "open a PR"), or its own workflow lets the publish run without a confirmation turn because `Ownership` answered `owned`. A missing or `**Unsupported.**` `Ownership` section, or a result the section does not map to either answer, a failed command included, means the ownership is unknown, and a skill treats unknown as `not owned`.
 
 ## Unsupported
 

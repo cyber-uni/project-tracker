@@ -18,7 +18,7 @@ Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/is
 1. **Checks the branch.** It stops on uncommitted changes, a detached HEAD, or a branch with nothing the base lacks.
 2. **Finds the review host.** A project's `project-tracker.routing` can send review to another remote and host with a `## Review` row. Without one, review goes to the host of `origin`, through the installed `project-tracker.review.blueprints.<host>` reference that matches it: GitHub and GitLab ship with this skill. The host is independent of the tracker that holds the project's issues. GitLab's commands follow GitLab's documentation and have not yet run against a GitLab instance.
 3. **Finds an open review unit** for the branch. When one is open, it reports that one and pushes new commits to it, rather than opening a second.
-4. **Confirms** the title, branches, and body, unless you own the repository.
+4. **Shows** the title, branches, and body. Asking it to open a PR is your go-ahead; otherwise it asks first, unless you own the repository.
 5. **Pushes and opens** the review unit, through the host's review reference. The skill holds no host command.
 6. **Reads the checks**, waiting up to 30 minutes for pending ones, and reads the log of each failing one.
 7. **Reports** the URL and each check's result.
@@ -27,7 +27,7 @@ Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/is
 
 - It never merges, approves, or closes a review unit.
 - It never commits, rebases, force-pushes, or re-runs a check.
-- It asks before pushing unless you own the repository.
+- It pushes only when you asked it to publish, confirmed, or own the repository.
 
 ## Requirements
 

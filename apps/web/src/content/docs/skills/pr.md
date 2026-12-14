@@ -28,8 +28,8 @@ than the default.
    ship with the skill.
 3. Looks for a review unit already open for the branch. When one is, it reports that one, pushing
    any new commits, and opens no second.
-4. Shows the remote, the branches, the title, and the body, and waits for your go-ahead unless you
-   own the repository.
+4. Shows the remote, the branches, the title, and the body. Asking it to open a PR is your
+   go-ahead; otherwise it waits for one, unless you own the repository.
 5. Pushes the branch and opens the review unit. Every host command comes from the host's review
    reference, `project-tracker.review.blueprints.<host>` (`Find review`, `Publish`, `Checks`), none
    from the skill.

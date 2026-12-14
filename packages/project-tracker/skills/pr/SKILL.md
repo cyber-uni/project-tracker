@@ -51,14 +51,14 @@ Run `Find review` for the branch.
 - **More than one**: list them and ask which is the branch's; open nothing.
 - **None**: go on. The base is `--base`, else the default branch `Publish` reads. When the branch has no commits the base lacks (`git log <remote>/<base>..HEAD` is empty), say there is nothing to review, and stop.
 
-### 4. Summarize, and confirm unless the user owns the repository
+### 4. Summarize, and confirm unless the request already did
 
 Write the body to a file, never through the shell. Default to the repository's review template when `Publish` names one, keeping its sections in order; else write a short summary of what changed and why, from the commits. When the user names an issue the change resolves, add its closing line, such as `Closes <owner>/<repo>#<n>` on GitHub. Keep secrets and anything from a private tracker out of a public repository's body. The title is the user's, else the subject of the single commit, else a summary of the commits.
 
-Show the remote, the head and base branches, the title, whether it is a draft, and the body. Then run `Ownership` (its format is in `project-tracker.review.blueprints.interface`):
+Show the remote, the head and base branches, the title, whether it is a draft, and the body. Then:
 
-- **`owned`**: show the summary and go to step 5 in the same turn.
-- **`not owned`**, or unknown: ask for confirmation, and do not go on without it.
+- **The request asked to publish**, such as "open a PR", "publish this for review", or "push and open a merge request": that request is the confirmation. Show the summary and go to step 5 in the same turn.
+- **Otherwise**, such as a request only to read a review unit's checks, or a run another workflow started without the user's words: run `Ownership` (its format is in `project-tracker.review.blueprints.interface`). On `owned`, show the summary and go to step 5 in the same turn. On `not owned`, or unknown, ask for confirmation, and do not go on without it.
 
 ### 5. Publish
 
@@ -87,6 +87,6 @@ Give the review unit's URL, whether this run opened it or found it open, and whe
 - **C2.** Uncommitted changes, a detached HEAD, or a branch with nothing to review stopped the skill before any push.
 - **C3.** With a routing `## Review` row, the branch went to its pin's host and its remote; without one, to the host of `origin`.
 - **C4.** A branch with an open review unit got no second one, and the report named the open one.
-- **C5.** Nothing was pushed or opened without the user's confirmation unless `Ownership` answered `owned`.
+- **C5.** Nothing was pushed or opened unless the request asked to publish, the user confirmed, or `Ownership` answered `owned`.
 - **C6.** The report gave the review unit's URL and each check's name, result, and URL, with the log of each failing one.
 - **C7.** No code changed, no check re-ran, and nothing merged.
