@@ -38,3 +38,11 @@ A task is a work item that sits under an issue, in the same project, on every ti
 ## Issue links
 
 **Partial.** Related links work on every tier; blocking and blocked-by links may need Premium.
+
+## Merge requests
+
+Merge requests, reached with `glab api "projects/<project-enc>/merge_requests"`.
+
+## Pipelines
+
+GitLab CI/CD pipelines and their jobs, read per merge request with `glab api "projects/<project-enc>/merge_requests/<iid>/pipelines"`. A project with CI/CD turned off has none: mark this **Unsupported.** in its own copy.

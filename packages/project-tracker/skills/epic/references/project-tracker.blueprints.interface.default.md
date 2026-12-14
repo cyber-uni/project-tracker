@@ -79,7 +79,7 @@ This interface is never composed: a contribution over `project-tracker.blueprint
 
 ## Routing
 
-`project-tracker.routing` is the project's own reference, in its `.agents/references/` folder; no default ships, so its absence means the project has no routing. The `project-tracker` skill writes it and the level skills read it. It has two `##` sections, in this order, each a table.
+`project-tracker.routing` is the project's own reference, in its `.agents/references/` folder; no default ships, so its absence means the project has no routing. The `project-tracker` skill writes it and the level skills read it. It has two `##` sections, in this order, each a table. A third, optional `## Review` section says where a branch goes for review; its format is in `project-tracker.review.blueprints.interface`, and the `Routes` table never routes review.
 
 `## Routes`: which tracker holds a level and a category.
 

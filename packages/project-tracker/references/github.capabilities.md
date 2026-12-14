@@ -42,3 +42,7 @@ GitHub Projects boards, reached with `gh project`. The token needs the `project`
 ## Issue transfer
 
 Moves an issue to another repository with the same owner, with `gh issue transfer`. The issue gets a new number and URL, and a private repository's issue cannot move to a public one.
+
+## Pull requests
+
+Pull requests and the checks on them, reached with `gh pr`. `gh pr checks` reports check runs and commit statuses from every source; `gh run view --log-failed` reads the log of a GitHub Actions job only.
