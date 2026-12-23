@@ -10,6 +10,7 @@ interface:
     - {heading: Find review, required: true, holds: "How to find the review unit open for a branch"}
     - {heading: Publish, required: true, holds: "How to push a branch and open its review unit, with a title, a base branch, and a body file"}
     - {heading: Checks, holds: "How to read each check on a review unit, and the log of a failing one"}
+    - {heading: Auto-merge, holds: "How to read a review unit's merge state, and turn the host's auto-merge on and off without ever merging directly"}
     - {heading: Ownership, holds: "How to tell whether the logged-in user owns the scope Detect resolved"}
 ---
 
@@ -32,6 +33,7 @@ A review reference has these `##` sections, in this order. Heading text is API. 
 | `Find review` | How to find the review unit (a GitHub pull request, a GitLab merge request) open for a branch, returning a review ref for each | no |
 | `Publish` | How to push a branch to the remote, and how to open its review unit from a title, a base branch, and a body file, returning a review ref; the two run apart, so a branch whose unit is already open is pushed without opening a second. It names the host's review template, when the host has one | yes |
 | `Checks` | Optional. How to read each check on a review unit as a check ref, how to tell when none is pending, and how to read the log of a failing one | no |
+| `Auto-merge` | Optional. How to read a review unit's merge state as a merge state record, and how to turn the host's auto-merge on for an approved head commit and off again. Turning it on only ever asks the host to merge once its own required checks and reviews pass, through the branch's merge queue or train when it has one, else by a method the repository allows; it never merges directly or bypasses a rule, and says so when the host refuses or nothing is left to wait for | yes |
 | `Ownership` | Optional. How to tell whether the logged-in user owns the scope `Detect` resolved: the command, and which of its answers mean `owned` and `not owned` | no |
 
 A section that relies on a feature of the host opens with a `Needs:` line naming the feature sections of the host's capability reference (`<host>.capabilities`), comma-separated, as their headings read.
@@ -40,7 +42,7 @@ A skill confirms with the user before `Publish`, unless the user's request itsel
 
 ## Unsupported
 
-A section the host cannot honor starts with the line `**Unsupported.**`, then one sentence saying why, then an optional `Workaround:` line. A skill reads that first line before anything else in the section. A section that is absent counts as unsupported with no workaround. With no `Checks`, a skill reports the review unit's URL and says it cannot read the checks.
+A section the host cannot honor starts with the line `**Unsupported.**`, then one sentence saying why, then an optional `Workaround:` line. A skill reads that first line before anything else in the section. A section that is absent counts as unsupported with no workaround. With no `Checks`, a skill reports the review unit's URL and says it cannot read the checks. With no `Auto-merge`, a skill says it cannot auto-merge on that host, and does the rest as usual.
 
 ## Review ref
 
@@ -65,6 +67,16 @@ A section the host cannot honor starts with the line `**Unsupported.**`, then on
 | `result` | `pass`, `fail`, `pending`, `skipped`, or `cancelled` |
 | `url` | the link to the check |
 | `log` | how to read its log, or `none` when the host keeps no log for it |
+
+## Merge state record
+
+`Auto-merge` gives this record for a review unit:
+
+| Field | Holds |
+|---|---|
+| `auto_merge` | `on` (auto-merge set, or waiting in a merge queue or train), `off`, or `merged` |
+| `head` | the head commit |
+| `waiting_for` | while `on`, what the host still waits for, such as checks, a review, or its place in a queue |
 
 ## Overrides
 

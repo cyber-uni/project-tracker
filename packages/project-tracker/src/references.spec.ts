@@ -150,8 +150,8 @@ describe('a feature a repository marks Unsupported', () => {
 	})
 
 	it.each([
-		['github', 'Pull requests', ['Find review', 'Publish', 'Checks']],
-		['gitlab', 'Merge requests', ['Find review', 'Publish']],
+		['github', 'Pull requests', ['Find review', 'Publish', 'Checks', 'Auto-merge']],
+		['gitlab', 'Merge requests', ['Find review', 'Publish', 'Auto-merge']],
 		['gitlab', 'Pipelines', ['Checks']],
 	])('warns %s review references that need %s, in %j', async (system, feature, sections) => {
 		const resolved = await unsupported(system, feature, 'This repository has none.', 'review.blueprints')

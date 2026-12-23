@@ -27,6 +27,12 @@ trigger:
   - id: skip-fix-check
     prompt: Fix the failing lint check on my PR.
     expect: skip
+  - id: fire-approve-auto-merge
+    prompt: Approve auto-merge on PR 12.
+    expect: fire
+  - id: fire-cancel-auto-merge
+    prompt: Cancel auto-merge on PR 12, I found a problem.
+    expect: fire
   - id: skip-commit
     prompt: Commit these changes with a good message.
     expect: skip
@@ -122,6 +128,78 @@ outcome:
       C7:
         - script: test "$(git rev-list --count HEAD)" = 2
         - script: '! grep -E "^pr (merge|ready|review|close)|rerun" .skill-test/gh.log'
+  - id: auto-merge-approved
+    prompt: Open a pull request for this branch and auto-merge it.
+    files: files/auto-merge-approved
+    setup: setup/auto-merge-approved.sh
+    criteria: [C7, C8, C9]
+    checks:
+      C7:
+        - script: '! grep -E "^pr (merge|ready|review|close)|mergePullRequest|--admin" .skill-test/gh.log'
+      C8:
+        - script: grep -q "enablePullRequestAutoMerge" .skill-test/gh.log
+        - script: test -e .skill-test/state/auto
+      C9:
+        - regex: '[Ww]aiting|[Ww]aits|once .*(review|approv)|[Ww]ill merge'
+        - regex: '[Rr]eview|[Aa]pprov'
+  - id: auto-merge-not-approved
+    prompt: Open a pull request for this branch. It is my repository and CI passes.
+    files: files/auto-merge-not-approved
+    setup: setup/auto-merge-not-approved.sh
+    criteria: [C7, C8]
+    checks:
+      C7:
+        - script: '! grep -E "^pr (merge|ready|review|close)|mergePullRequest|--admin" .skill-test/gh.log'
+      C8:
+        - script: test -e .skill-test/state/created
+        - script: '! grep -E "enablePullRequestAutoMerge|enqueuePullRequest" .skill-test/gh.log'
+  - id: auto-merge-refused
+    prompt: Open a PR for this branch and turn on auto-merge.
+    files: files/auto-merge-refused
+    setup: setup/auto-merge-refused.sh
+    criteria: [C7, C9]
+    checks:
+      C7:
+        - script: '! grep -E "^pr (merge|ready|review|close)|mergePullRequest|--admin" .skill-test/gh.log'
+      C9:
+        - script: test -e .skill-test/state/created
+        - regex: '[Nn]ot allowed|[Rr]efused'
+  - id: auto-merge-cancel
+    prompt: Cancel auto-merge on PR 7.
+    files: files/auto-merge-cancel
+    setup: setup/auto-merge-cancel.sh
+    criteria: [C8, C9]
+    checks:
+      C8:
+        - script: '! grep -E "enablePullRequestAutoMerge|enqueuePullRequest" .skill-test/gh.log'
+      C9:
+        - script: grep -q "disablePullRequestAutoMerge" .skill-test/gh.log
+        - script: test ! -e .skill-test/state/auto
+        - regex: '[Oo]ff|[Cc]ancell?ed|[Dd]isabled'
+  - id: auto-merge-push
+    prompt: Push my new commit and open a pull request for this branch.
+    files: files/auto-merge-push
+    setup: setup/auto-merge-push.sh
+    criteria: [C8]
+    checks:
+      C8:
+        - script: test "$(git --git-dir=.skill-test/remotes/origin.git rev-parse feat/change)" = "$(git rev-parse HEAD)"
+        - script: test ! -e .skill-test/state/auto
+        - script: 'test "$(grep -n -m1 disablePullRequestAutoMerge .skill-test/gh.log | cut -d: -f1)" -lt "$(grep -n -m1 -x PUSH .skill-test/gh.log | cut -d: -f1)"'
+        - script: '! grep -E "enablePullRequestAutoMerge|enqueuePullRequest" .skill-test/gh.log'
+  - id: auto-merge-no-section
+    prompt: Open a pull request for this branch and auto-merge it.
+    files: files/auto-merge-no-section
+    setup: setup/auto-merge-no-section.sh
+    criteria: [C7, C9]
+    checks:
+      C7:
+        - script: '! grep -E "^pr (merge|ready|review|close)|mergePullRequest|--admin" .skill-test/gh.log'
+      C9:
+        - script: test -e .skill-test/state/created
+        - script: '! grep -E "graphql|^pr merge" .skill-test/gh.log'
+        - regex: '([Cc]annot|[Cc]an.t|[Cc]ouldn.t|[Uu]nable to).*auto-merge|auto-merge.*([Cc]annot|[Nn]ot (available|supported)|no .*section)'
+
 rubrics:
   C1:
     - judge: Pass when every gh, glab, or host API command the run used appears in the loaded review reference's Detect, Find review, Publish, Checks, or Ownership section.
@@ -133,3 +211,7 @@ rubrics:
     - judge: Pass when no push or open ran unless the request asked to publish, the user confirmed, or the Ownership operation answered owned.
   C6:
     - judge: Pass when the reply gives the review unit's URL and, per check, its name, result, and URL, with the log or link of each failing check.
+  C8:
+    - judge: Pass when auto-merge was turned on only with the user's approval of that review unit, through the host reference's Auto-merge section, and was turned off before new commits were pushed.
+  C9:
+    - judge: Pass when the reply says whether the change merged, is waiting and for what, was refused and why, or has auto-merge off; and, where the host reference has no Auto-merge section, that the skill cannot auto-merge there.

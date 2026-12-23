@@ -1,16 +1,18 @@
 ---
 title: pr
-description: Publish a finished branch for review as a pull or merge request, and report its checks. It never merges.
+description: Publish a finished branch for review as a pull or merge request, and report its checks. Merges only through auto-merge you approve.
 ---
 
 `pr` takes a change that is complete on a local branch to a review unit, a GitHub pull request or a
-GitLab merge request, and reports each check on it. It never merges, and it never fixes a failing
-check: that goes back to whoever owns the change.
+GitLab merge request, and reports each check on it. It merges only through the host's auto-merge,
+and only when you approve it, and it never fixes a failing check: that goes back to whoever owns
+the change.
 
 ## When to use
 
 - "open a PR for this branch", "publish this for review", "open a merge request"
 - "how did the checks go on my PR?"
+- "open a PR and auto-merge it", "approve auto-merge on #12", "cancel auto-merge on #12"
 
 ## Invoke
 
@@ -36,7 +38,27 @@ than the default.
 6. Reads the checks, waiting up to 30 minutes for pending ones, and reports each check's result and
    URL, with the log of each failing one.
 
+## Auto-merge
+
+Off unless you approve it for that pull or merge request, either in the request that opens it or
+later. Owning the repository or passing checks is not approval.
+
+The skill then asks the host to merge once its required checks and reviews pass, through the merge
+queue or train when the branch has one, else by a method the repository allows. It reports whether
+the change merged, is waiting and for what, or was refused and why, and it can turn auto-merge off
+again while the change is not merged. It never skips a required check or review, never merges
+directly, and changes no repository setting. When nothing is left to wait for, merging is yours to
+do.
+
+The host commands come from the `Auto-merge` section of the review reference, which is optional: with
+a reference that lacks it, the skill says it cannot auto-merge there. The GitHub mutations and the
+GitLab commands have not yet been run against a live host.
+
+Approval covers the commit it was given for. Before the skill pushes new commits it turns auto-merge
+off and asks again. GitHub keeps auto-merge on when someone else with write access pushes, so those
+commits would merge under your approval; GitLab cancels it.
+
 ## Safety
 
-- It never merges, approves, or closes a review unit.
+- It never merges a review unit itself, and never approves or closes one.
 - It never commits, rebases, force-pushes, or re-runs a check.

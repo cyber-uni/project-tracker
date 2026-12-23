@@ -60,6 +60,44 @@ gh pr checks <number> --repo <owner>/<repo> --json name,workflow,state,bucket,li
 - None is pending when no entry's `bucket` is `pending`.
 - Log of a failing check: when its `link` has the form `https://github.com/<owner>/<repo>/actions/runs/<run>/job/<job>`, read the failed steps with `gh run view --job <job> --repo <owner>/<repo> --log-failed`. Any other link (a check from an app outside GitHub Actions) has no log `gh` can read: its `log` is the link.
 
+## Auto-merge
+
+Needs: Pull requests
+
+Read the pull request's merge state. The read was tested against GitHub; the mutations below follow GitHub's GraphQL schema and have not been run.
+
+```bash
+gh api graphql -f query='query($owner:String!,$repo:String!,$number:Int!){repository(owner:$owner,name:$repo){viewerDefaultMergeMethod mergeCommitAllowed squashMergeAllowed rebaseMergeAllowed pullRequest(number:$number){id state isDraft headRefOid mergeStateStatus mergeable reviewDecision isMergeQueueEnabled autoMergeRequest{mergeMethod enabledBy{login}} mergeQueueEntry{state position}}}}' -f owner=<owner> -f repo=<repo> -F number=<number>
+```
+
+- `state` `MERGED` is `merged`. Else a non-null `autoMergeRequest` or `mergeQueueEntry` is `on`, and `off` when both are null.
+- What it waits for: `reviewDecision` `REVIEW_REQUIRED` or `CHANGES_REQUESTED` is a review; `mergeStateStatus` `BEHIND` is a branch behind its base, and `DIRTY` a merge conflict, neither of which the host fixes by itself; `isDraft` true is the draft; otherwise the checks still `pending`. A `mergeQueueEntry` is waiting in the merge queue, at its `position`.
+
+Turn on. `<id>` is the pull request's `id`, and `<sha>` the approved head commit:
+
+```bash
+gh api graphql -f query='mutation($id:ID!,$sha:GitObjectID!,$method:PullRequestMergeMethod){enablePullRequestAutoMerge(input:{pullRequestId:$id,expectedHeadOid:$sha,mergeMethod:$method}){pullRequest{autoMergeRequest{mergeMethod}}}}' -f id=<id> -f sha=<sha> -f method=<method>
+```
+
+- `<method>` is `MERGE`, `SQUASH`, or `REBASE`: the one the user named, when the repository allows it (`mergeCommitAllowed`, `squashMergeAllowed`, `rebaseMergeAllowed`), else `viewerDefaultMergeMethod`.
+- When `isMergeQueueEnabled` is true the queue picks the method: leave out `-f method=<method>`. When also `mergeStateStatus` is `CLEAN` or `HAS_HOOKS`, nothing is left to wait for before the queue, so add the pull request to it instead:
+
+```bash
+gh api graphql -f query='mutation($id:ID!,$sha:GitObjectID!){enqueuePullRequest(input:{pullRequestId:$id,expectedHeadOid:$sha}){mergeQueueEntry{state position}}}' -f id=<id> -f sha=<sha>
+```
+
+- Never turn it on with `gh pr merge`, `--auto` included: it merges at once when nothing is left to wait for.
+- A refusal is a non-zero exit with GitHub's message, which is the reason. `Auto merge is not allowed for this repository` means the repository's "Allow auto-merge" setting is off. A message naming a `clean` or `unstable` status means nothing GitHub requires is left to wait for, so there is nothing to turn on; merging is the user's to do.
+
+Turn off, the first when `autoMergeRequest` is set, the second when `mergeQueueEntry` is:
+
+```bash
+gh api graphql -f query='mutation($id:ID!){disablePullRequestAutoMerge(input:{pullRequestId:$id}){pullRequest{state}}}' -f id=<id>
+gh api graphql -f query='mutation($id:ID!){dequeuePullRequest(input:{id:$id}){mergeQueueEntry{state}}}' -f id=<id>
+```
+
+- GitHub keeps auto-merge on when someone with write access pushes to the branch, and turns it off when someone without it does.
+
 ## Ownership
 
 ```bash

@@ -66,6 +66,43 @@ glab api "projects/<project-enc>/pipelines/<pipeline id>/jobs?per_page=100" | jq
 - None is pending when no job maps to `pending`.
 - Log of a failing job: `glab api "projects/<project-enc>/jobs/<job id>/trace"` prints its log as text; report its last lines, from the first error.
 
+## Auto-merge
+
+Needs: Merge requests
+
+Read the merge request's merge state, and whether the project uses merge trains *(untested)*:
+
+```bash
+glab api "projects/<project-enc>/merge_requests/<iid>" | jq '{state, draft, sha, detailed_merge_status, merge_when_pipeline_succeeds, merge_error, pipeline: .head_pipeline.status}'
+glab api "projects/<project-enc>" | jq '.merge_trains_enabled // false'
+glab api version | jq -r .version
+```
+
+- `state` `merged` is `merged`. Else `merge_when_pipeline_succeeds` true is `on`, and false is `off`.
+- What it waits for: `detailed_merge_status`, such as `ci_still_running` (the pipeline), `not_approved` (an approval), `discussions_not_resolved`, `draft_status`, or `conflict`; a `pipeline` still pending or running is waited for too.
+
+Turn on *(untested)*:
+
+- Needs GitLab 17.11 or later, the first with `auto_merge`. On an older one, report a refusal and make no call.
+- When `detailed_merge_status` is `mergeable` and `pipeline` is none of `created`, `waiting_for_resource`, `preparing`, `pending`, `running`, and `scheduled`, nothing is left to wait for, and the call would merge at once: make no call, and report that there is nothing to turn on; merging is the user's to do.
+- Otherwise run the first, or the second when the project uses merge trains. `<sha>` is the approved head commit. Pass no squash flag and no method: the project's settings decide both.
+
+```bash
+glab api --method PUT "projects/<project-enc>/merge_requests/<iid>/merge" -F auto_merge=true -f sha=<sha>
+glab api --method POST "projects/<project-enc>/merge_trains/merge_requests/<iid>" -F auto_merge=true -f sha=<sha>
+```
+
+- A refusal is a non-zero exit; report its message. `401` means the user may not merge, `405` that the merge request cannot be merged this way, `409` that the head moved from `<sha>`, and `422` that the merge failed.
+
+Turn off *(untested)*. It also removes the merge request from a merge train:
+
+```bash
+glab api --method POST "projects/<project-enc>/merge_requests/<iid>/cancel_auto_merge"
+```
+
+- Before GitLab 19.5, call `cancel_merge_when_pipeline_succeeds` instead. It answers `201` for a failure too: read `status` in the body, and report `error` as a refusal.
+- GitLab cancels auto-merge when new commits are pushed to the branch.
+
 ## Ownership
 
 Read the logged-in user's id, then that user's access level on the project, counting access inherited from its groups *(untested)*:
