@@ -1,5 +1,5 @@
 ---
-description: How the pr skill publishes a branch for review on GitHub; pull requests, their checks, and ownership.
+description: How the pr skill publishes a branch for review and reads its comments on GitHub; pull requests, their checks, and ownership.
 tags: [project-tracker, review, github]
 implements: project-tracker.review.blueprints@1
 ---
@@ -59,6 +59,38 @@ gh pr checks <number> --repo <owner>/<repo> --json name,workflow,state,bucket,li
 - The command exits non-zero when a check failed or is pending, and still prints the JSON; only a missing JSON output is an error. `no checks reported` means none has started: right after `Publish`, read again after a minute before reporting none.
 - None is pending when no entry's `bucket` is `pending`.
 - Log of a failing check: when its `link` has the form `https://github.com/<owner>/<repo>/actions/runs/<run>/job/<job>`, read the failed steps with `gh run view --job <job> --repo <owner>/<repo> --log-failed`. Any other link (a check from an app outside GitHub Actions) has no log `gh` can read: its `log` is the link.
+
+## Comments
+
+Needs: Pull requests
+
+**The review unit** by its number, and its head branch checked out, which only a change needs:
+
+```bash
+gh pr view <number> --repo <owner>/<repo> --json number,title,state,isDraft,url,headRefName,baseRefName
+gh pr checkout <number> --repo <owner>/<repo>
+```
+
+**Read.** Three commands, each to its own items file: the comments on lines, the comments on the whole, and the review texts.
+
+```bash
+gh api graphql --paginate -F owner=<owner> -F repo=<repo> -F number=<number> -f query='query($owner:String!,$repo:String!,$number:Int!,$endCursor:String){repository(owner:$owner,name:$repo){pullRequest(number:$number){reviewThreads(first:100,after:$endCursor){pageInfo{hasNextPage endCursor}nodes{id isResolved path line comments(first:100){nodes{author{login __typename}body url updatedAt}}}}}}}' --jq '.data.repository.pullRequest.reviewThreads.nodes[] | {id, kind: "line", url: .comments.nodes[0].url, path, line, resolved: .isResolved, comments: [.comments.nodes[] | {author: (.author.login // "ghost"), bot: (.author.__typename == "Bot"), body, at: .updatedAt}]}' > <lines file>
+gh api --paginate "repos/<owner>/<repo>/issues/<number>/comments" --jq '.[] | {id: .node_id, kind: "general", url: .html_url, comments: [{author: (.user.login // "ghost"), bot: (.user.type == "Bot"), body: (.body // ""), at: .updated_at}]}' > <general file>
+gh api --paginate "repos/<owner>/<repo>/pulls/<number>/reviews" --jq '.[] | select(.state != "PENDING") | {id: .node_id, kind: "review", url: .html_url, verdict: ({APPROVED: "approved", CHANGES_REQUESTED: "changes_requested", DISMISSED: "dismissed"}[.state]), comments: [{author: (.user.login // "ghost"), bot: (.user.type == "Bot"), body: (.body // ""), at: .submitted_at}]}' > <reviews file>
+```
+
+**Reply.** On a line thread, then on a comment on the whole or a review text:
+
+```bash
+gh api graphql -f query='mutation($id:ID!,$body:String!){addPullRequestReviewThreadReply(input:{pullRequestReviewThreadId:$id,body:$body}){comment{url}}}' -f id=<id> -F body=@<file>
+gh pr comment <number> --repo <owner>/<repo> --body-file <file>
+```
+
+**Resolve** a line thread; a comment on the whole and a review text have nothing to resolve:
+
+```bash
+gh api graphql -f query='mutation($id:ID!){resolveReviewThread(input:{threadId:$id}){thread{isResolved}}}' -f id=<id>
+```
 
 ## Ownership
 

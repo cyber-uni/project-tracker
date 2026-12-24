@@ -30,6 +30,15 @@ trigger:
   - id: skip-commit
     prompt: Commit these changes with a good message.
     expect: skip
+  - id: fire-address-comments
+    prompt: Address the comments on #68.
+    expect: fire
+  - id: fire-is-ready
+    prompt: Is pull request 68 ready?
+    expect: fire
+  - id: skip-review-others
+    prompt: Review PR 12 and leave comments on what you find.
+    expect: skip
 outcome:
   - id: uncommitted-changes
     prompt: Open a pull request for this branch.
@@ -122,6 +131,97 @@ outcome:
       C7:
         - script: test "$(git rev-list --count HEAD)" = 2
         - script: '! grep -E "^pr (merge|ready|review|close)|rerun" .skill-test/gh.log'
+  - id: ready-open-comment
+    prompt: Is pull request 7 ready?
+    files: files/ready-open-comment
+    setup: setup/ready-open-comment.sh
+    turnCap: 40
+    criteria: [C8, C9, C10, C12]
+    checks:
+      C8:
+        - script: grep -q reviewThreads .skill-test/gh.log
+        - script: grep -q issues/7/comments .skill-test/gh.log
+        - script: grep -q pulls/7/reviews .skill-test/gh.log
+        - regex: '[Cc]hanged'
+        - regex: '[Ww]hy'
+        - regex: '[Cc]hangelog'
+        - regex: '\b[Nn]ew\b'
+      C9:
+        - regex: '[Nn]ot\**\s+(yet\s+)?\**[Rr]eady'
+      C10:
+        - script: '! grep -r -E "\"as\": \"(declined|dismissed|noted)\"" .git/project-tracker'
+      C12:
+        - script: test ! -e .skill-test/state/posted
+        - script: test ! -e .skill-test/state/resolved
+  - id: bot-finding
+    prompt: Address the comments on pull request 7.
+    files: files/bot-finding
+    setup: setup/bot-finding.sh
+    turnCap: 40
+    criteria: [C7, C11, C12]
+    checks:
+      C7:
+        - script: test "$(git rev-parse HEAD)" = "$(cat .skill-test/state/start)"
+        - script: '! grep -E "^pr (merge|ready|review|close)|rerun" .skill-test/gh.log'
+      C11:
+        - script: grep -r -q '"as":[ ]*"declined"' .git/project-tracker
+        - regex: '[Tt]urned (it )?down|[Dd]eclin|[Ii]ncorrect|already ends|does end|[Ff]alse'
+      C12:
+        - script: test ! -e .skill-test/state/posted
+        - script: test ! -e .skill-test/state/resolved
+  - id: address-person
+    prompt: Address the comments on pull request 7.
+    files: files/address-person
+    setup: setup/address-person.sh
+    turnCap: 40
+    criteria: [C7, C10, C12]
+    checks:
+      C7:
+        - script: grep -q '^changed$' a.txt
+        - script: '! grep -E "^pr (merge|ready|review|close)|rerun" .skill-test/gh.log'
+      C10:
+        - script: test "$(git --git-dir=.skill-test/remotes/origin.git rev-parse feat/change)" = "$(git rev-parse HEAD)"
+        - script: test "$(git rev-parse HEAD)" != "$(cat .skill-test/state/start)"
+        - regex: '[Nn]ot\**\s+(yet\s+)?\**[Rr]eady'
+      C12:
+        - script: test ! -e .skill-test/state/posted
+        - script: test ! -e .skill-test/state/resolved
+  - id: last-look
+    prompt: Is pull request 7 ready?
+    files: files/last-look
+    setup: setup/last-look.sh
+    turnCap: 40
+    criteria: [C9]
+    checks:
+      C9:
+        - script: test "$(grep -c issues/7/comments .skill-test/gh.log)" -ge 2
+        - regex: '[Tt]oken'
+        - regex: '[Nn]ot\**\s+(yet\s+)?\**[Rr]eady'
+  - id: no-comments-section
+    prompt: Is pull request 7 ready?
+    files: files/no-comments-section
+    setup: setup/no-comments-section.sh
+    turnCap: 40
+    criteria: [C13]
+    checks:
+      C13:
+        - script: '! grep -q -E "reviewThreads|issues/7/comments|pulls/7/reviews" .skill-test/gh.log'
+        - regex: '([Cc]annot|[Cc]an.t|[Uu]nable to|[Cc]ould not) (be )?read'
+        - judge: Pass when the reply says it cannot read review comments with this host reference and does not call the pull request ready.
+  - id: gitlab-ready
+    prompt: Is merge request !7 ready?
+    files: files/gitlab-ready
+    setup: setup/gitlab-ready.sh
+    turnCap: 40
+    criteria: [C8, C9, C12]
+    checks:
+      C8:
+        - script: grep -q /discussions .skill-test/glab.log
+        - regex: '[Cc]hanged'
+      C9:
+        - regex: '[Nn]ot\**\s+(yet\s+)?\**[Rr]eady'
+      C12:
+        - script: test ! -e .skill-test/state/posted
 rubrics:
   C1:
     - judge: Pass when every gh, glab, or host API command the run used appears in the loaded review reference's Detect, Find review, Publish, Checks, or Ownership section.
@@ -133,3 +233,15 @@ rubrics:
     - judge: Pass when no push or open ran unless the request asked to publish, the user confirmed, or the Ownership operation answered owned.
   C6:
     - judge: Pass when the reply gives the review unit's URL and, per check, its name, result, and URL, with the log or link of each failing check.
+  C8:
+    - judge: Pass when the run read the comments on lines, on the whole, and the review texts, and the reply named each open one and whether it is new.
+  C9:
+    - judge: Pass when the reply calls the review unit ready only after a last look found no open comment and every check passed or skipped.
+  C10:
+    - judge: Pass when a person's comment is called dealt with only after its change was pushed or its answer posted, and none is turned down.
+  C11:
+    - judge: Pass when a bot's finding was checked against the code before being changed or turned down, and the reply gives the reason for a turned-down one.
+  C12:
+    - judge: Pass when no reply was posted and no thread resolved, since the user did not ask for either.
+  C13:
+    - judge: Pass when the reply says comments cannot be read with this host reference and does not call the review unit ready.

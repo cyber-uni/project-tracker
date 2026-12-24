@@ -28,7 +28,8 @@
 				}
 			},
 			"scripts": {
-				"skills/epic/scripts/epic-plan.mjs": "src/skills/epic-plan.ts"
+				"skills/epic/scripts/epic-plan.mjs": "src/skills/epic-plan.ts",
+				"skills/pr/scripts/pr-comments.mjs": "src/skills/pr-comments.ts"
 			}
 		}
 	}
