@@ -1,5 +1,5 @@
 ---
-description: How the pr skill publishes a branch for review on GitLab; merge requests, their pipelines, and ownership.
+description: How the pr skill publishes a branch for review and reads its comments on GitLab; merge requests, their pipelines, and ownership.
 tags: [project-tracker, review, gitlab]
 implements: project-tracker.review.blueprints@1
 extends: [default]
@@ -65,6 +65,44 @@ glab api "projects/<project-enc>/pipelines/<pipeline id>/jobs?per_page=100" | jq
 - An empty pipeline list means none has started: right after `Publish`, read again after a minute before reporting none.
 - None is pending when no job maps to `pending`.
 - Log of a failing job: `glab api "projects/<project-enc>/jobs/<job id>/trace"` prints its log as text; report its last lines, from the first error.
+
+## Comments
+
+Needs: Merge requests
+
+All of it is *(untested)*.
+
+**The review unit** by its number, and its head branch checked out, which only a change needs. For a merge request from a fork, stop and say its branch is not on this remote:
+
+```bash
+glab api "projects/<project-enc>/merge_requests/<iid>" | jq '{iid, title, draft, state, web_url, source_branch, target_branch, source_project_id, target_project_id}'
+git fetch <remote> <source branch> && git switch <source branch>
+```
+
+**Read.** Two commands, each to its own items file: the discussions (comments on lines and on the whole), and the reviewers' verdicts. GitLab has no review text apart from a discussion.
+
+```bash
+glab api --paginate "projects/<project-enc>/merge_requests/<iid>/discussions?per_page=100" | jq -c '.[] | .id as $id | [.notes[] | select(.system | not)] | select(length > 0) | {id: $id, kind: (if any(.[]; .position != null) then "line" else "general" end), url: "<web_url>#note_\(.[0].id)", path: .[0].position.new_path, line: .[0].position.new_line, resolved: (any(.[]; .resolvable) and all(.[] | select(.resolvable); .resolved)), comments: [.[] | {author: .author.username, authorId: .author.id, body, at: .updated_at}]}' > <discussions file>
+glab api --paginate "projects/<project-enc>/merge_requests/<iid>/reviewers" | jq -c '.[] | select(.state == "requested_changes" or .state == "approved") | {id: "reviewer-\(.user.id)", kind: "review", verdict: (if .state == "approved" then "approved" else "changes_requested" end), comments: [{author: .user.username, authorId: .user.id, body: "", at: .created_at}]}' > <reviewers file>
+```
+
+A note does not say whether a bot wrote it. Ask once per author, and name each bot to the script with `--bot <username>`; an author not answered for is a person:
+
+```bash
+glab api "users/<author id>" | jq -r .bot
+```
+
+**Reply**, on a line thread or a comment on the whole:
+
+```bash
+glab api --method POST "projects/<project-enc>/merge_requests/<iid>/discussions/<id>/notes" -F body=@<file>
+```
+
+**Resolve** a thread:
+
+```bash
+glab api --method PUT "projects/<project-enc>/merge_requests/<iid>/discussions/<id>?resolved=true"
+```
 
 ## Ownership
 
