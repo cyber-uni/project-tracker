@@ -16,10 +16,14 @@
  * `<!-- pr-reply:<id> -->` is newer than it. A mark holds only for what was seen: a new or edited comment
  * opens it again.
  *
+ * `commentsClear` is true only on a second look: every --items file written since the previous `report`, which
+ * ran in the last ten minutes. Otherwise `next` says to read again. Running `report` again on files already
+ * read is no new look.
+ *
  * stdout is JSON only. Exit 0 on success, 1 when a file cannot be read or a mark is refused, 2 on bad usage.
  */
 
-import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
+import { mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs'
 import { dirname } from 'node:path'
 
 interface Comment {
@@ -66,6 +70,8 @@ interface Status {
 export interface Report {
 	/** No comment is open, and no person's review still requests changes. */
 	commentsClear: boolean
+	/** What to do before the unit can be called ready. */
+	next?: string
 	new: string[]
 	open: (Status & { path?: string | null; line?: number | null; comments: Comment[] })[]
 	dealtWith: Status[]
@@ -170,6 +176,18 @@ export function mark(state: State, id: string, as: string, note: string): State 
 class UsageError extends Error {}
 class RunError extends Error {}
 
+const SECOND_LOOK_MS = 10 * 60 * 1000
+const LOOK_AGAIN = 'Run every Read command again, then report on what they print. One look never says ready.'
+
+/** When the previous `report` ran, kept apart from the state so that `mark` does not count as a look. */
+function lookedAt(file: string): number | undefined {
+	try {
+		return statSync(`${file}.looked`).mtimeMs
+	} catch {
+		return undefined
+	}
+}
+
 const USAGE = `usage: pr-comments.mjs report --state <file> --items <file>... [--bot <login>]...
        pr-comments.mjs mark --state <file> --id <id> --as <changed|declined|noted|dismissed> --note <text>
 `
@@ -217,7 +235,17 @@ export function run(argv: string[]): { code: number; stdout: string; stderr: str
 				}
 			})
 			const out = report(items, readState(stateFile), options['bot'])
+			const before = lookedAt(stateFile)
+			const secondLook =
+				before !== undefined &&
+				Date.now() - before < SECOND_LOOK_MS &&
+				files.every((file) => statSync(file).mtimeMs > before)
+			if (out.report.commentsClear && !secondLook) {
+				out.report.commentsClear = false
+				out.report.next = LOOK_AGAIN
+			}
 			writeState(stateFile, out.state)
+			writeFileSync(`${stateFile}.looked`, '')
 			return { code: 0, stdout: `${JSON.stringify(out.report)}\n`, stderr: '' }
 		}
 		if (command === 'mark') {

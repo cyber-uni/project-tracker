@@ -1,4 +1,4 @@
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, rmSync, utimesSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { afterAll, describe, expect, it } from 'vitest'
@@ -127,5 +127,29 @@ describe('the command', () => {
 		expect(run(['report', '--state', state, '--items', join(dir, 'none')]).code).toBe(1)
 		expect(run(['report', '--state', state]).code).toBe(2)
 		expect(run(['mark', '--state', state, '--id', 'a', '--as', 'declined', '--note', 'no']).code).toBe(1)
+	})
+
+	it('says comments are clear only on a second look that read the host again', () => {
+		const items = join(dir, 'clear.json')
+		const at = join(dir, 'clear-state.json')
+		const age = (file: string, seconds: number) => {
+			const time = new Date(Date.now() - seconds * 1000)
+			utimesSync(file, time, time)
+		}
+		const look = () => JSON.parse(run(['report', '--state', at, '--items', items]).stdout)
+		const read = (secondsAgo: number) => {
+			writeFileSync(items, '[]')
+			age(items, secondsAgo)
+		}
+		read(60)
+		expect(look()).toMatchObject({ commentsClear: false, next: expect.stringContaining('again') })
+		age(`${at}.looked`, 30)
+		expect(look().commentsClear).toBe(false)
+		age(`${at}.looked`, 30)
+		read(0)
+		expect(look()).toMatchObject({ commentsClear: true })
+		age(`${at}.looked`, 3600)
+		read(0)
+		expect(look().commentsClear).toBe(false)
 	})
 })

@@ -20,7 +20,7 @@ node <this skill's folder>/scripts/pr-comments.mjs report \
   --items <file>...
 ```
 
-It prints `open` (each comment not yet dealt with, with its text), `new` (the ids added or edited since the last look), `dealtWith`, `changesRequested` (reviewers whose requested changes still stand), and `commentsClear`. It keeps what it saw in `--state`, so pass the same path every time.
+It prints `open` (each comment not yet dealt with, with its text), `new` (the ids added or edited since the last look), `dealtWith`, `changesRequested` (reviewers whose requested changes still stand), `commentsClear`, and at times `next`, which you do before answering. It keeps what it saw in `--state`, so pass the same path every time.
 
 For a question such as "is it ready?" or "what did they say?", change nothing, push nothing, and go to step 5, which looks a second time.
 
@@ -55,9 +55,9 @@ Resolve no thread unless the user asks: whoever wrote the comment closes it.
 
 ## 5. Look again, then report
 
-Always look twice. Right before the report, run all of step 2 again, every **Read** command and then `report`, even when the first look was seconds ago and found nothing: reviewers write while you work. Never answer **Ready** from one look. Then read the checks as step 6 of `SKILL.md` does, without waiting on pending ones for a readiness question. A comment that arrived meanwhile is open: go back to step 3 when the request was to address comments, else report it.
+Right before the report, do all of step 2 again: every **Read** command, into a new folder, and then `report`. Reviewers write while you work. Running `report` again on files already read is no new look: `commentsClear` stays `false`. Then read the checks as step 6 of `SKILL.md` does, without waiting on pending ones for a readiness question. A comment that arrived meanwhile is open: go back to step 3 when the request was to address comments, else report it.
 
-**Ready** means that second or later look printed `commentsClear: true` and every check is `pass` or `skipped`. A pending, failing, or unreadable check, an open comment, or a person's requested change is **not ready**.
+**Ready** means that last look printed `commentsClear: true` and every check is `pass` or `skipped`. A pending, failing, or unreadable check, an open comment, or a person's requested change is **not ready**.
 
 Report:
 

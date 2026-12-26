@@ -1,6 +1,6 @@
 // Compiled by `universal-plugin plugin build` from src/skills/pr-comments.ts. Edit the source, not this file.
 globalThis.__SKILL_SCRIPT__ = {"package":"@cyber-uni/project-tracker","bin":null,"version":"0.3.0","entry":"skills/pr/scripts/pr-comments.mjs","commands":{}};
-import { mkdirSync, readFileSync, writeFileSync } from "node:fs";
+import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 // src/skills/pr-comments.ts
 const REPLY_RE = /(?:^|\n)<!-- pr-reply:(\S+) -->\s*$/;
@@ -114,6 +114,16 @@ function mark(state, id, as, note) {
 }
 var UsageError = class extends Error {};
 var RunError = class extends Error {};
+const SECOND_LOOK_MS = 6e5;
+const LOOK_AGAIN = "Run every Read command again, then report on what they print. One look never says ready.";
+/** When the previous `report` ran, kept apart from the state so that `mark` does not count as a look. */
+function lookedAt(file) {
+	try {
+		return statSync(`${file}.looked`).mtimeMs;
+	} catch {
+		return;
+	}
+}
 const USAGE = `usage: pr-comments.mjs report --state <file> --items <file>... [--bot <login>]...
        pr-comments.mjs mark --state <file> --id <id> --as <changed|declined|noted|dismissed> --note <text>
 `;
@@ -155,7 +165,14 @@ function run(argv) {
 					throw new RunError(`cannot read the items ${file}: ${error.message}`);
 				}
 			}), readState(stateFile), options["bot"]);
+			const before = lookedAt(stateFile);
+			const secondLook = before !== void 0 && Date.now() - before < SECOND_LOOK_MS && files.every((file) => statSync(file).mtimeMs > before);
+			if (out.report.commentsClear && !secondLook) {
+				out.report.commentsClear = false;
+				out.report.next = LOOK_AGAIN;
+			}
 			writeState(stateFile, out.state);
+			writeFileSync(`${stateFile}.looked`, "");
 			return {
 				code: 0,
 				stdout: `${JSON.stringify(out.report)}\n`,
