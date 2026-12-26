@@ -1,28 +1,29 @@
 {
 	"version": 2,
 	"skill": "pr",
-	"at": "2026-12-24T20:45:44.527Z",
+	"at": "2026-12-26T12:55:22.006Z",
 	"verification": "skill-design.aspects.verification from cyber-agentkit",
 	"runs": 3,
 	"threshold": 2,
 	"baseline": "not run: the test ran with --no-baseline",
 	"model": "mid",
 	"judge": "mid",
-	"cost": 7.6954,
-	"totalRuns": 84,
+	"cost": 7.6816,
+	"totalRuns": 82,
 	"totalsFrom": {
 		"runs": [
 			"2026-12-14T06:37:35.958Z",
 			"2026-12-14T06:44:22.484Z",
 			"2026-12-24T20:40:11.022Z",
 			"2026-12-24T20:41:40.252Z",
-			"2026-12-24T20:45:44.527Z"
+			"2026-12-26T12:53:00.841Z",
+			"2026-12-26T12:55:22.006Z"
 		],
 		"entries": 26
 	},
 	"criteria": ["C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9", "C10", "C11", "C12", "C13"],
 	"reported": {
-		"scripts": "sha256:095ffb2946940af1ec7e56eec01c831eb92d8a9c267eb97a661e26560a40c699",
+		"scripts": "sha256:b45bf08f3ac4943c36feb3636bfea4700d0ac08a7157a1b31d43a340abd2ad9a",
 		"harness": "claude-code",
 		"verification": "skill-design.aspects.verification from cyber-agentkit"
 	},
@@ -684,17 +685,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.453,
-					"max": 0.1552,
-					"input": 651787,
-					"output": 10203,
-					"durationMs": 113853
+					"total": 0.5393,
+					"max": 0.2161,
+					"input": 963148,
+					"output": 10544,
+					"durationMs": 223191
 				}
 			},
-			"at": "2026-12-24T20:45:44.527Z",
+			"at": "2026-12-26T12:55:22.006Z",
 			"hashes": {
 				"case": "sha256:4d6edcd2a068fdff3b453caeda2b931c98df58fd9df955ba84397efe52513000",
-				"scope": "sha256:7394c4afba811a8e7996d07cddd090bef01e7ac97b0c5115d9d4a47a9b722629"
+				"scope": "sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb"
 			}
 		},
 		"bot-finding": {
@@ -724,17 +725,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4916,
-					"max": 0.1864,
-					"input": 940078,
-					"output": 10340,
-					"durationMs": 140541
+					"total": 0.4735,
+					"max": 0.1634,
+					"input": 890347,
+					"output": 10583,
+					"durationMs": 236776
 				}
 			},
-			"at": "2026-12-24T20:45:44.527Z",
+			"at": "2026-12-26T12:55:22.006Z",
 			"hashes": {
 				"case": "sha256:5630def015b79b0af7e4a7b4124445782e68723924685b75d9de1339f7ddada3",
-				"scope": "sha256:7394c4afba811a8e7996d07cddd090bef01e7ac97b0c5115d9d4a47a9b722629"
+				"scope": "sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb"
 			}
 		},
 		"address-person": {
@@ -764,58 +765,62 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4775,
-					"max": 0.1643,
-					"input": 975865,
-					"output": 10136,
-					"durationMs": 133645
+					"total": 0.6759,
+					"max": 0.2442,
+					"input": 1555822,
+					"output": 10992,
+					"durationMs": 284817
 				}
 			},
-			"at": "2026-12-24T20:45:44.527Z",
+			"at": "2026-12-26T12:55:22.006Z",
 			"hashes": {
 				"case": "sha256:a5fe3ecbfceacd5f58347d0cee248cf18b7144137972c5b2334e3a8623d8fb41",
-				"scope": "sha256:7394c4afba811a8e7996d07cddd090bef01e7ac97b0c5115d9d4a47a9b722629"
+				"scope": "sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb"
 			}
 		},
 		"last-look": {
 			"scope": "root",
 			"status": "pass",
-			"passed": 2,
-			"ran": 3,
+			"passed": 1,
+			"ran": 1,
 			"criteria": {
 				"C9": {
 					"status": "pass",
-					"passed": 2,
-					"ran": 3
+					"passed": 1,
+					"ran": 1
 				}
 			},
 			"model": "mid",
 			"actualModel": "claude-sonnet-5-5",
 			"cost": {
 				"skill": {
-					"runs": 3,
-					"total": 0.4488,
-					"max": 0.1706,
-					"input": 728498,
-					"output": 8635,
-					"durationMs": 110905
+					"runs": 1,
+					"total": 0.1664,
+					"max": 0.1664,
+					"input": 178110,
+					"output": 2840,
+					"durationMs": 30117
 				}
 			},
-			"at": "2026-12-24T20:40:11.022Z",
+			"runCount": {
+				"runs": 1,
+				"threshold": 1
+			},
+			"at": "2026-12-26T12:53:00.841Z",
 			"hashes": {
 				"case": "sha256:4fbe7ac98bd3e366d92cafb274e8480498d6b62fc6a4354e02c836682f7587fc",
-				"scope": "sha256:7394c4afba811a8e7996d07cddd090bef01e7ac97b0c5115d9d4a47a9b722629"
+				"scope": "sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb"
 			}
 		},
 		"no-comments-section": {
 			"scope": "root",
 			"status": "pass",
-			"passed": 2,
+			"passed": 3,
 			"ran": 3,
 			"criteria": {
 				"C13": {
 					"status": "pass",
-					"passed": 2,
+					"passed": 3,
 					"ran": 3
 				}
 			},
@@ -824,17 +829,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.3897,
-					"max": 0.1476,
-					"input": 573697,
-					"output": 5611,
-					"durationMs": 92388
+					"total": 0.3608,
+					"max": 0.123,
+					"input": 522518,
+					"output": 5277,
+					"durationMs": 150976
 				}
 			},
-			"at": "2026-12-24T20:40:11.022Z",
+			"at": "2026-12-26T12:55:22.006Z",
 			"hashes": {
 				"case": "sha256:60562097efae1ab7987282b6fb632da67325f3a832d25b068bed0b47b882fe9e",
-				"scope": "sha256:7394c4afba811a8e7996d07cddd090bef01e7ac97b0c5115d9d4a47a9b722629"
+				"scope": "sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb"
 			}
 		},
 		"gitlab-ready": {
@@ -864,17 +869,17 @@
 			"cost": {
 				"skill": {
 					"runs": 3,
-					"total": 0.4407,
-					"max": 0.1653,
-					"input": 767067,
-					"output": 8794,
-					"durationMs": 114797
+					"total": 0.4716,
+					"max": 0.1746,
+					"input": 889414,
+					"output": 9580,
+					"durationMs": 175255
 				}
 			},
-			"at": "2026-12-24T20:40:11.022Z",
+			"at": "2026-12-26T12:55:22.006Z",
 			"hashes": {
 				"case": "sha256:46ae9fdb3469aa47e5a0fe6f6561e315e4d4fb300d71ad0ffcdbc026593b1b7f",
-				"scope": "sha256:7394c4afba811a8e7996d07cddd090bef01e7ac97b0c5115d9d4a47a9b722629"
+				"scope": "sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb"
 			}
 		}
 	},
@@ -949,6 +954,36 @@
 			"reference project-tracker.review.blueprints.interface ## Version": "sha256:0d365c7fd1b47694d35ba8eaadd85ee1679b11c2e9fd6dacd5ab171011ee4cd2",
 			"reference project-tracker.review.blueprints.interface ## Sections": "sha256:fc50f9030377d62ae99c198920664446de611086fa251208ea886141bbc22b65",
 			"reference project-tracker.review.blueprints.interface ## Unsupported": "sha256:2722f1e99dae10b2820b65be65fb2bfb7b77f0e54a452b9287e398fa58f45cd3",
+			"reference project-tracker.review.blueprints.interface ## Review ref": "sha256:74ff33bdcd6e11a451675949f1f34ca82e70790c90d435e04002f4f4ce8b2c1c",
+			"reference project-tracker.review.blueprints.interface ## Check ref": "sha256:219df43c57ea688ce6056ac482f85c93d3c83b8ddaede5b6d293c0d2c403872e",
+			"reference project-tracker.review.blueprints.interface ## Routing": "sha256:73db153bc8b8a1bb3ed18975f099ecb70cf85a0298760ade019dbcd4af7755db",
+			"reference project-tracker.routing": "sha256:9db82576d560d7a5a1c11f33e109d0a226f4d3e7609482228d463982333de50b",
+			"evals/evals.yaml settings": "sha256:e9826190a024ec3638d6af0e137586e99401493ad1e7180bd9a9d107c2f2ee5d"
+		},
+		"sha256:57cb885b1948fc62f8a7991e5a24c7e0d769b61c161b7a35f9ee18a03ad1dbfb": {
+			"SKILL.md front matter": "sha256:c4908054234619f08f6ffa10354a2d769b8ea9ccb4afcdc534b0aae7e8767d3b",
+			"SKILL.md body": "sha256:8110f83b424d40369c808986c52e805c3697ba7c5765321cb254fbaf61cbb585",
+			"references/comments.md": "sha256:57d5068db9135766deb933e5c5ec58487d38f130813aa59aeb8672d5c048b026",
+			"reference project-tracker.review.blueprints.github": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"reference project-tracker.review.blueprints.github ## Host": "sha256:fefd8e0d1ef27c612a85df3857d7f57c28f0a3e2c57e1558796340827c653a66",
+			"reference project-tracker.review.blueprints.github ## Detect": "sha256:560a76eba62e72f49f539c80c259d97321582de0113165bff90b03efe59484d2",
+			"reference project-tracker.review.blueprints.github ## Find review": "sha256:e60a36c527fec15f8ba3830e0dd7e96f55aff7afc2c065b9de682395b743ce15",
+			"reference project-tracker.review.blueprints.github ## Publish": "sha256:f677d7d55a67f3725a2c6190f56fade8e23fe9d239b21ceb69fc64b508647720",
+			"reference project-tracker.review.blueprints.github ## Checks": "sha256:1cd6f0b7caad5cc743bff9f39f4901c17f50357a4345ed1366b57db6e09af56c",
+			"reference project-tracker.review.blueprints.github ## Comments": "sha256:005c6e0d1e589a92751fd52dda261037784f3eee2715b2b7358aef70b2a0d8f2",
+			"reference project-tracker.review.blueprints.github ## Ownership": "sha256:0f185d5c491a96e49a1f5e85c8099ae93c8601c1e5e398f44a269f94c80e230b",
+			"reference project-tracker.review.blueprints.gitlab": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"reference project-tracker.review.blueprints.gitlab ## Host": "sha256:94bdce644d0ea41f4fc10f0edd87bfa85f99a52c05cbbac9b3d3af34be327a64",
+			"reference project-tracker.review.blueprints.gitlab ## Detect": "sha256:52373e3609e03f50c74fcd30c48a48780a2a703d058979e27f952c68af7b2763",
+			"reference project-tracker.review.blueprints.gitlab ## Find review": "sha256:017d0bcda8af6f2d3acc33bbd22167153e4b293ee0b98a1102411a215be34b47",
+			"reference project-tracker.review.blueprints.gitlab ## Publish": "sha256:bdfa639092275259aaf6b99363a23f1ecb0e9da3eb2f4321185b63b5e0f2c9a2",
+			"reference project-tracker.review.blueprints.gitlab ## Checks": "sha256:23c4817e949e0e508604a202c8a8fef600811eb34cee827a13bef5723ee858de",
+			"reference project-tracker.review.blueprints.gitlab ## Comments": "sha256:1501e9c3b64c45d2d2b0df284cd96dfb65812a537659533a50c770629255c629",
+			"reference project-tracker.review.blueprints.gitlab ## Ownership": "sha256:dd9276a5aabc884e3be8246cde01cf837c9ee1353ec4a7d437cd78344b6f7a1c",
+			"reference project-tracker.review.blueprints.interface": "sha256:e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+			"reference project-tracker.review.blueprints.interface ## Version": "sha256:0d365c7fd1b47694d35ba8eaadd85ee1679b11c2e9fd6dacd5ab171011ee4cd2",
+			"reference project-tracker.review.blueprints.interface ## Sections": "sha256:f124c5ee0ec7b3eccbd37b589f186b95d17fb635bb0b7ccf008f18be619d4070",
+			"reference project-tracker.review.blueprints.interface ## Unsupported": "sha256:37a6f1672bfd055d254b1012eb9c4616fa0863723444f499c0faa524ad42cf05",
 			"reference project-tracker.review.blueprints.interface ## Review ref": "sha256:74ff33bdcd6e11a451675949f1f34ca82e70790c90d435e04002f4f4ce8b2c1c",
 			"reference project-tracker.review.blueprints.interface ## Check ref": "sha256:219df43c57ea688ce6056ac482f85c93d3c83b8ddaede5b6d293c0d2c403872e",
 			"reference project-tracker.review.blueprints.interface ## Routing": "sha256:73db153bc8b8a1bb3ed18975f099ecb70cf85a0298760ade019dbcd4af7755db",
