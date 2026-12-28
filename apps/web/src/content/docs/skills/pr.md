@@ -1,6 +1,6 @@
 ---
 title: pr
-description: Publish a finished branch for review as a pull or merge request, and report its checks. It never merges.
+description: Open a pull or merge request, deal with its review comments, and say whether it is ready. It never merges.
 ---
 
 `pr` takes a change that is complete on a local branch to a review unit, a GitHub pull request or a
@@ -11,6 +11,7 @@ check: that goes back to whoever owns the change.
 
 - "open a PR for this branch", "publish this for review", "open a merge request"
 - "how did the checks go on my PR?"
+- "address the comments on #68", "is #68 ready?"
 
 ## Invoke
 
@@ -36,7 +37,20 @@ than the default.
 6. Reads the checks, waiting up to 30 minutes for pending ones, and reports each check's result and
    URL, with the log of each failing one.
 
+## Review comments
+
+On an open pull or merge request, `pr` reads the comments on lines, the comments on the whole, and the
+text of each review, and says which are new since it last looked. Each gets a change or an answer. A
+person's comment blocks until its change is pushed or its answer posted; a bot's finding is checked
+first, and may be turned down with a reason. Before it says **Ready** it looks again, and needs no open
+comment and every check passed or skipped.
+
+The host commands are in the optional `Comments` section of the review reference. With a reference
+that lacks it, `pr` says it cannot read comments on that host.
+
 ## Safety
 
 - It never merges, approves, or closes a review unit.
-- It never commits, rebases, force-pushes, or re-runs a check.
+- It never rebases, force-pushes, or re-runs a check. It commits only the changes a review comment asks for.
+- It posts a reply, under your login, only when you asked for replies or approved the draft, and resolves
+  a thread only when you ask.

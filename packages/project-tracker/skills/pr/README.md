@@ -1,6 +1,6 @@
 # pr
 
-Publishes a change that is complete on a local branch for review: it pushes the branch, opens its review unit (a GitHub pull request or a GitLab merge request), and reports each check with the log of a failing one. Ask for it when a change is ready for others to review. It never merges, and it never fixes a failing check: that goes back to whoever owns the change, such as SDD's `/implement`.
+Takes a change from a local branch through review: it opens its review unit (a GitHub pull request or a GitLab merge request), reports each check, deals with every comment reviewers wrote, and says whether the unit is ready. Ask for it when a change is ready for others to review, or once they have commented. It never merges, and while publishing it never fixes a failing check: that goes back to whoever owns the change, such as SDD's `/implement`.
 
 ## Research
 
@@ -12,6 +12,8 @@ Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/is
 - "publish this for review"
 - "open a merge request"
 - "how did the checks go on my PR?"
+- "address the comments on #68"
+- "is #68 ready?"
 
 ## What it does
 
@@ -23,11 +25,22 @@ Quick. The request is [repobuddy#1032](https://github.com/repobuddy/repobuddy/is
 6. **Reads the checks**, waiting up to 30 minutes for pending ones, and reads the log of each failing one.
 7. **Reports** the URL and each check's result.
 
+## Review comments
+
+For a review unit that is already open:
+
+1. **Reads everything**: comments on lines, comments on the whole, and the text of each review, and says which are new since it last looked. It keeps that record in the repository's git directory.
+2. **Deals with each one.** It makes the change asked for, or drafts an answer. A person's comment blocks until its change is pushed or its answer posted. A bot's finding is checked against the code, and may be turned down with a reason.
+3. **Looks again** right before saying the unit is ready.
+
+A host reference without a `Comments` section still publishes; the skill then says it cannot read comments there.
+
 ## Safety
 
 - It never merges, approves, or closes a review unit.
-- It never commits, rebases, force-pushes, or re-runs a check.
-- It pushes only when you asked it to publish, confirmed, or own the repository.
+- It never rebases, force-pushes, or re-runs a check. It commits only the changes a review comment asks for.
+- It pushes only when you asked it to publish or to address comments, confirmed, or own the repository.
+- It posts a reply, under your login, only when you asked for replies or approved the draft, and resolves a thread only when you ask.
 
 ## Requirements
 

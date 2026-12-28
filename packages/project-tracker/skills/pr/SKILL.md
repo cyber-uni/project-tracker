@@ -1,21 +1,27 @@
 ---
 name: pr
-description: "Publishes a finished branch for review as a pull or merge request, and reports its checks. Never merges."
-argument-hint: "[--base <branch>] [--draft] [title]"
+description: "Opens a pull or merge request, deals with its review comments, and says if it is ready. Never merges."
+argument-hint: "[--base <branch>] [--draft] [title] | [#<number>]"
 metadata:
   references: "project-tracker.routing project-tracker.review.blueprints.interface project-tracker.review.blueprints.github project-tracker.review.blueprints.gitlab"
 ---
 # PR
 
-Use when asked to open a pull request, open a merge request, publish a branch for review, push and open a PR, or check how a PR's checks went.
+Use when asked to open a pull request, open a merge request, publish a branch for review, push and open a PR, check how a PR's checks went, address the comments on a PR or merge request, or say whether it is ready.
 
-Takes a change that is complete on a local branch to a review unit (a GitHub pull request, a GitLab merge request) and reports its checks. It does not commit, merge, fix a failing check, or re-run one.
+Takes a change that is complete on a local branch to a review unit (a GitHub pull request, a GitLab merge request), reports its checks, and deals with what reviewers wrote on it. It never merges, and never re-runs a check.
+
+## Which job
+
+- **Publish**, or report checks: steps 1 to 7 below. They do not commit or fix a failing check.
+- **Review comments**, on a unit that is already open (address the comments, what the reviewers said, is it ready, or going on until reviewers have nothing open): follow [comments.md](references/comments.md), which uses steps 2 and 6.
 
 ## Arguments
 
 - `--base <branch>`: the branch to merge into. Without it, the host's default branch.
 - `--draft`: open the review unit as a draft.
 - `title`: the review unit's title. Without it, the title comes from the commits (step 4).
+- `#<number>`: the review unit whose comments to deal with. Without it, the current branch's.
 
 ## References
 
@@ -76,10 +82,11 @@ Give the review unit's URL, whether this run opened it or found it open, and whe
 
 ## What not to do
 
+
 - Do not merge, approve, close, or mark ready a review unit, even when every check passes.
 - Do not open a second review unit for a branch that has one open.
-- Do not commit, amend, rebase, or force-push.
-- Do not fix or re-run a failing check.
+- Do not amend, rebase, or force-push.
+- While publishing, do not commit or fix a failing check. Never re-run one.
 
 ## Done when
 
@@ -89,4 +96,10 @@ Give the review unit's URL, whether this run opened it or found it open, and whe
 - **C4.** A branch with an open review unit got no second one, and the report named the open one.
 - **C5.** Nothing was pushed or opened unless the request asked to publish, the user confirmed, or `Ownership` answered `owned`.
 - **C6.** The report gave the review unit's URL and each check's name, result, and URL, with the log of each failing one.
-- **C7.** No code changed, no check re-ran, and nothing merged.
+- **C7.** No check re-ran, nothing merged, and no code changed except a change a review comment asked for.
+- **C8.** The comments on lines, the comments on the whole, and the review texts were all read, and each open one was named, with whether it is new since the last look.
+- **C9.** A review unit was called ready only after a last look, right before saying so, found no open comment and every check passed or skipped.
+- **C10.** A person's comment counted as dealt with only when the change it asked for was pushed or its answer posted; it was never turned down.
+- **C11.** A bot's finding was checked against the code before it was changed or turned down, and a turned-down one had a reason in the report.
+- **C12.** No reply was posted and no thread resolved without the user's say.
+- **C13.** With a host reference that has no `Comments` section, the reply said comments cannot be read there, and did not call the unit ready.

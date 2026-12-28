@@ -1,5 +1,5 @@
 ---
-description: The interface a project-tracker.review.blueprints.<host> reference implements, so the pr skill can publish a branch for review on that code host, and the format of the routing's Review section.
+description: The interface a project-tracker.review.blueprints.<host> reference implements, so the pr skill can publish a branch for review and deal with its comments on that code host, and the format of the routing's Review section.
 tags: [project-tracker, review, interface]
 interface:
   cardinality: many
@@ -10,6 +10,7 @@ interface:
     - {heading: Find review, required: true, holds: "How to find the review unit open for a branch"}
     - {heading: Publish, required: true, holds: "How to push a branch and open its review unit, with a title, a base branch, and a body file"}
     - {heading: Checks, holds: "How to read each check on a review unit, and the log of a failing one"}
+    - {heading: Comments, holds: "How to read one review unit and every comment on it, how to reply, and how to resolve a thread"}
     - {heading: Ownership, holds: "How to tell whether the logged-in user owns the scope Detect resolved"}
 ---
 
@@ -32,6 +33,7 @@ A review reference has these `##` sections, in this order. Heading text is API. 
 | `Find review` | How to find the review unit (a GitHub pull request, a GitLab merge request) open for a branch, returning a review ref for each | no |
 | `Publish` | How to push a branch to the remote, and how to open its review unit from a title, a base branch, and a body file, returning a review ref; the two run apart, so a branch whose unit is already open is pushed without opening a second. It names the host's review template, when the host has one | yes |
 | `Checks` | Optional. How to read each check on a review unit as a check ref, how to tell when none is pending, and how to read the log of a failing one | no |
+| `Comments` | Optional. How to read one review unit by its number and check its branch out; how to read every comment on it (on lines, on the whole, and the text and verdict of a review) as comment items; how to reply; and how to resolve a thread | yes |
 | `Ownership` | Optional. How to tell whether the logged-in user owns the scope `Detect` resolved: the command, and which of its answers mean `owned` and `not owned` | no |
 
 A section that relies on a feature of the host opens with a `Needs:` line naming the feature sections of the host's capability reference (`<host>.capabilities`), comma-separated, as their headings read.
@@ -40,7 +42,7 @@ A skill confirms with the user before `Publish`, unless the user's request itsel
 
 ## Unsupported
 
-A section the host cannot honor starts with the line `**Unsupported.**`, then one sentence saying why, then an optional `Workaround:` line. A skill reads that first line before anything else in the section. A section that is absent counts as unsupported with no workaround. With no `Checks`, a skill reports the review unit's URL and says it cannot read the checks.
+A section the host cannot honor starts with the line `**Unsupported.**`, then one sentence saying why, then an optional `Workaround:` line. A skill reads that first line before anything else in the section. A section that is absent counts as unsupported with no workaround. With no `Checks`, a skill reports the review unit's URL and says it cannot read the checks. With no `Comments`, a skill says it cannot read comments on that host, and never calls a review unit ready.
 
 ## Review ref
 
@@ -65,6 +67,20 @@ A section the host cannot honor starts with the line `**Unsupported.**`, then on
 | `result` | `pass`, `fail`, `pending`, `skipped`, or `cancelled` |
 | `url` | the link to the check |
 | `log` | how to read its log, or `none` when the host keeps no log for it |
+
+## Comment item
+
+`Comments` prints one JSON object per line for each thread, comment, or review text, which the `pr` skill's `pr-comments.mjs` reads:
+
+| Field | Holds |
+|---|---|
+| `id` | the host's identifier, the one its reply and resolve commands take |
+| `kind` | `line`, `general`, or `review` |
+| `url` | the link to it |
+| `path`, `line` | for `line`, the file and the line |
+| `resolved` | whether the thread is resolved; leave it out where nothing can be |
+| `verdict` | for `review`, `approved`, `changes_requested`, `dismissed`, or `null` |
+| `comments` | the thread, first comment first: `author`, `bot` (true only when the host says so), `body`, and `at` (when it was last edited, as the host writes it) |
 
 ## Overrides
 
