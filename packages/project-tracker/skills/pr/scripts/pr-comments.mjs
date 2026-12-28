@@ -1,5 +1,5 @@
 // Compiled by `universal-plugin plugin build` from src/skills/pr-comments.ts. Edit the source, not this file.
-globalThis.__SKILL_SCRIPT__ = {"package":"@cyber-uni/project-tracker","bin":null,"version":"0.3.0","entry":"skills/pr/scripts/pr-comments.mjs","commands":{}};
+globalThis.__SKILL_SCRIPT__ = {"package":"@cyber-uni/project-tracker","bin":null,"version":"0.4.0","entry":"skills/pr/scripts/pr-comments.mjs","commands":{}};
 import { mkdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
 // src/skills/pr-comments.ts
